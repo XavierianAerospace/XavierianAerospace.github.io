@@ -74,8 +74,8 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .logo-text {
-  font-family: $font-titles;
-  font-size: 1.3rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 1.7rem;
   font-weight: 700;
   letter-spacing: 1px;
   background: $accent-primary;
@@ -105,9 +105,9 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     a {
       color: $text-primary;
       text-decoration: none;
-      font-family: $font-body;
+      font-family: 'Doto', sans-serif;
       font-weight: 500;
-      font-size: 0.9rem;
+      font-size: 1.2rem;
       padding: 0.5rem 0;
       position: relative;
       transition: color $transition-standard;
@@ -176,8 +176,8 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .status-text {
-    font-family: $font-tech;
-    font-size: 0.65rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 0.85rem;
     color: $fail;
     letter-spacing: 1px;
   }
@@ -214,8 +214,8 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border: 2px solid $accent-primary;
     color: $accent-primary;
     padding: 0.5rem 1.2rem;
-    font-family: $font-body;
-    font-size: 0.85rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
     border-radius: 4px;
@@ -313,7 +313,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .avatar-initials {
-    font-family: $font-titles;
+    font-family: 'Doto', sans-serif;
     font-size: 0.8rem;
     color: $accent-primary;
     font-weight: 700;
@@ -326,7 +326,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   align-items: flex-start;
 
   .user-name {
-    font-family: $font-body;
+    font-family: 'Doto', sans-serif;
     font-size: 0.85rem;
     font-weight: 600;
     color: $text-primary;
@@ -334,7 +334,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .user-role {
-    font-family: $font-tech;
+    font-family: 'Doto', sans-serif;
     font-size: 0.65rem;
     color: $accent-primary;
     letter-spacing: 0.5px;
@@ -381,7 +381,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border-bottom: 1px solid $borders;
 
     .dropdown-email {
-      font-family: $font-tech;
+      font-family: 'Doto', sans-serif;
       font-size: 0.75rem;
       color: $text-secondary;
     }
@@ -400,7 +400,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         padding: 0.75rem 1rem;
         color: $text-primary;
         text-decoration: none;
-        font-family: $font-body;
+        font-family: 'Doto', sans-serif;
         font-size: 0.85rem;
         transition: all $transition-standard;
         cursor: pointer;
@@ -525,7 +525,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         color: $text-primary;
         text-decoration: none;
         padding: 1rem;
-        font-family: $font-body;
+        font-family: 'Doto', sans-serif;
         font-weight: 500;
         font-size: 1rem;
         transition: all $transition-standard;
@@ -562,7 +562,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   .btn-logout-movil {
     width: 100%;
     padding: 0.85rem;
-    font-family: $font-body;
+    font-family: 'Doto', sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
@@ -648,7 +648,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .avatar-initials {
-    font-family: $font-titles;
+    font-family: 'Doto', sans-serif;
     font-size: 1rem;
     color: $accent-primary;
     font-weight: 700;
@@ -660,14 +660,14 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   flex-direction: column;
 
   .user-name-movil {
-    font-family: $font-body;
+    font-family: 'Doto', sans-serif;
     font-size: 0.95rem;
     font-weight: 600;
     color: $text-primary;
   }
 
   .user-role-movil {
-    font-family: $font-tech;
+    font-family: 'Doto', sans-serif;
     font-size: 0.7rem;
     color: $accent-primary;
     letter-spacing: 0.5px;

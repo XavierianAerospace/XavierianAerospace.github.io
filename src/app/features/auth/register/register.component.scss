@@ -131,7 +131,7 @@ $success-color: #66ff66;
   }
 
   .register-title {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 1.25rem;
     font-weight: 700;
     color: $text-primary;
@@ -140,7 +140,7 @@ $success-color: #66ff66;
   }
 
   .register-subtitle {
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'Doto', sans-serif;
     font-size: 0.75rem;
     color: $accent-primary;
     margin: 0;
@@ -186,14 +186,14 @@ $success-color: #66ff66;
     justify-content: center;
     border: 2px solid $border-color;
     border-radius: 50%;
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 0.75rem;
     color: $text-secondary;
     transition: all 0.3s ease;
   }
 
   .step-label {
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'Doto', sans-serif;
     font-size: 0.65rem;
     color: $text-secondary;
     letter-spacing: 1px;
@@ -229,7 +229,7 @@ $success-color: #66ff66;
   padding: 0.75rem 1rem;
   border-radius: 4px;
   margin-bottom: 1rem;
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Doto', sans-serif;
   font-size: 0.8rem;
 }
 
@@ -290,7 +290,7 @@ $success-color: #66ff66;
 }
 
 .step-title {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Doto', sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   color: $accent-secondary;
@@ -307,7 +307,7 @@ $success-color: #66ff66;
 }
 
 .form-label {
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Doto', sans-serif;
   font-size: 0.7rem;
   font-weight: 500;
   color: $text-secondary;
@@ -324,7 +324,7 @@ $success-color: #66ff66;
   width: 100%;
   padding: 0.75rem 1rem;
   padding-right: 3rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Doto', sans-serif;
   font-size: 0.9rem;
   color: $text-primary;
   background: rgba(0, 0, 0, 0.3);
@@ -372,14 +372,14 @@ $success-color: #66ff66;
   resize: vertical;
   min-height: 80px;
   padding-right: 1rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Doto', sans-serif;
 }
 
 .input-icon {
   position: absolute;
   right: 1rem;
   color: $text-secondary;
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Doto', sans-serif;
   font-size: 0.7rem;
   pointer-events: none;
 }
@@ -401,7 +401,7 @@ $success-color: #66ff66;
 }
 
 .form-hint {
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Doto', sans-serif;
   font-size: 0.65rem;
   color: $text-secondary;
 
@@ -433,7 +433,7 @@ $success-color: #66ff66;
 }
 
 .strength-label {
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Doto', sans-serif;
   font-size: 0.65rem;
   min-width: 50px;
 }
@@ -446,7 +446,7 @@ $success-color: #66ff66;
   margin-top: 0.5rem;
 
   .req-title {
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'Doto', sans-serif;
     font-size: 0.65rem;
     color: $text-secondary;
     margin: 0 0 0.5rem 0;
@@ -462,7 +462,7 @@ $success-color: #66ff66;
     gap: 0.5rem 1rem;
 
     li {
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'Doto', sans-serif;
       font-size: 0.65rem;
       color: $error-color;
       display: flex;
@@ -494,7 +494,7 @@ $success-color: #66ff66;
   align-items: flex-start;
   gap: 0.5rem;
   cursor: pointer;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Doto', sans-serif;
   font-size: 0.8rem;
   color: $text-secondary;
   line-height: 1.4;
@@ -559,7 +559,7 @@ $success-color: #66ff66;
 .btn-submit {
   flex: 1;
   padding: 0.875rem 1rem;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Doto', sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 1px;
@@ -667,14 +667,14 @@ $success-color: #66ff66;
   border-top: 1px solid $border-color;
 
   p {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 0.85rem;
     color: $text-secondary;
     margin: 0 0 0.5rem 0;
   }
 
   .login-link {
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'Doto', sans-serif;
     font-size: 0.9rem;
     color: $accent-primary;
     text-decoration: none;
@@ -693,7 +693,7 @@ $success-color: #66ff66;
   align-items: center;
   gap: 0.5rem;
   margin-top: 2rem;
-  font-family: 'Roboto Mono', monospace;
+  font-family: 'Doto', sans-serif;
   font-size: 0.85rem;
   color: $text-secondary;
   text-decoration: none;

@@ -28,7 +28,7 @@
     max-width: 900px;
 
     .hero-title {
-      font-family: 'Orbitron', sans-serif;
+      font-family: 'Doto', sans-serif;
       font-size: clamp(2.5rem, 8vw, 4.5rem);
       font-weight: 700;
       color: #00ffff;
@@ -52,7 +52,7 @@
     }
 
     .hero-subtitle {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Doto', sans-serif;
       font-size: clamp(1rem, 2vw, 1.3rem);
       color: #e0e0e0;
       margin-bottom: 2.5rem;
@@ -70,7 +70,7 @@
       .btn-primary,
       .btn-secondary {
         padding: 1rem 2rem;
-        font-family: 'Montserrat', sans-serif;
+        font-family: 'Doto', sans-serif;
         font-size: 1rem;
         font-weight: 600;
         border: none;
@@ -163,7 +163,7 @@
     }
 
     .stat-value {
-      font-family: 'Orbitron', sans-serif;
+      font-family: 'Doto', sans-serif;
       font-size: 2.5rem;
       font-weight: 700;
       color: #00ffff;
@@ -172,7 +172,7 @@
     }
 
     .stat-label {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Doto', sans-serif;
       font-size: 0.9rem;
       color: #888888;
       text-transform: uppercase;
@@ -192,7 +192,7 @@
   }
 
   .section-title {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 2.5rem;
     color: #00ffff;
     text-align: center;
@@ -208,7 +208,7 @@
   }
 
   .section-subtitle {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 1.2rem;
     color: #888888;
     text-align: center;
@@ -216,7 +216,7 @@
   }
 
   .section-text {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 1.1rem;
     line-height: 1.8;
     color: #e0e0e0;
@@ -285,14 +285,14 @@
     }
 
     h3 {
-      font-family: 'Orbitron', sans-serif;
+      font-family: 'Doto', sans-serif;
       font-size: 1.3rem;
       color: #00ffff;
       margin-bottom: 1rem;
     }
 
     p {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Doto', sans-serif;
       font-size: 0.95rem;
       color: #888888;
       line-height: 1.6;
@@ -344,7 +344,7 @@
     right: 1rem;
     z-index: 10;
     padding: 0.25rem 0.75rem;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'Doto', sans-serif;
     font-size: 0.625rem;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -405,7 +405,7 @@
   }
 
   .project-name {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 1.25rem;
     color: #00ffff;
     margin: 0 0 0.75rem 0;
@@ -413,7 +413,7 @@
   }
 
   .project-description {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 0.875rem;
     color: #e0e0e0;
     line-height: 1.6;
@@ -432,7 +432,7 @@
       background: rgba(0, 255, 255, 0.1);
       border: 1px solid #333344;
       color: #888888;
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'Doto', sans-serif;
       font-size: 0.625rem;
       text-transform: uppercase;
     }
@@ -455,7 +455,7 @@
     }
 
     .progress-text {
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'Doto', sans-serif;
       font-size: 0.75rem;
       color: #888888;
     }
@@ -490,7 +490,7 @@
   background: transparent;
   border: 2px solid #00ffff;
   color: #00ffff;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Doto', sans-serif;
   font-size: 1rem;
   text-decoration: none;
   transition: all 0.3s ease;

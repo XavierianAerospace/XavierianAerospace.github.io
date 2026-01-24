@@ -105,7 +105,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .subtitle-tag {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.75rem;
   color: $cyan;
   letter-spacing: 2px;
@@ -115,7 +115,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .page-title {
-  font-family: $font-display;
+  font-family: 'Doto', sans-serif;
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 700;
   color: $text-primary;
@@ -125,8 +125,8 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .page-description {
-  font-family: $font-body;
-  font-size: 1rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 1.5rem;
   color: $text-secondary;
   margin: 0;
   max-width: 500px;
@@ -165,16 +165,16 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .stat-value {
-  font-family: $font-display;
-  font-size: 1.75rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 1.95rem;
   font-weight: 700;
   color: $text-primary;
   display: block;
 }
 
 .stat-label {
-  font-family: $font-mono;
-  font-size: 0.65rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.85rem;
   color: $text-muted;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -245,8 +245,8 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .filter-label {
-  font-family: $font-mono;
-  font-size: 0.7rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 1.2rem;
   color: $text-muted;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -262,8 +262,8 @@ $font-body: 'Montserrat', sans-serif;
 
 .filter-input,
 .filter-select {
-  font-family: $font-mono;
-  font-size: 0.875rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 1.275rem;
   padding: 0.75rem 1rem;
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -304,7 +304,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .clear-filters-btn {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.75rem;
   padding: 0.75rem 1.5rem;
   background: transparent;
@@ -333,15 +333,15 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .count-number {
-  font-family: $font-display;
-  font-size: 1.25rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 1.85rem;
   color: $cyan;
   font-weight: 700;
 }
 
 .count-label {
-  font-family: $font-mono;
-  font-size: 0.75rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 1.35rem;
   color: $text-muted;
   letter-spacing: 1px;
 }
@@ -445,8 +445,8 @@ $font-body: 'Montserrat', sans-serif;
   position: absolute;
   top: 1rem;
   right: 1rem;
-  font-family: $font-mono;
-  font-size: 0.6rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.9rem;
   padding: 0.35rem 0.75rem;
   border-radius: 3px;
   letter-spacing: 1px;
@@ -502,8 +502,8 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .project-id {
-  font-family: $font-mono;
-  font-size: 0.7rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 1.0rem;
   color: $text-muted;
   letter-spacing: 1px;
 }
@@ -514,7 +514,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .project-name {
-  font-family: $font-display;
+  font-family: 'Doto', sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
   color: $text-primary;
@@ -524,7 +524,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .project-description {
-  font-family: $font-body;
+  font-family: 'Doto', sans-serif;
   font-size: 0.875rem;
   color: $text-secondary;
   line-height: 1.6;
@@ -544,8 +544,8 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .tag {
-  font-family: $font-mono;
-  font-size: 0.65rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.95rem;
   padding: 0.3rem 0.6rem;
   background: rgba(0, 255, 255, 0.08);
   border: 1px solid $cyan-dim;
@@ -555,8 +555,8 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .tag-more {
-  font-family: $font-mono;
-  font-size: 0.65rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.85rem;
   padding: 0.3rem 0.6rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -590,7 +590,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .meta-text {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.75rem;
   color: $text-secondary;
 }
@@ -603,14 +603,14 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .date-label {
-  font-family: $font-mono;
-  font-size: 0.65rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.75rem;
   color: $text-muted;
   letter-spacing: 1px;
 }
 
 .date-value {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.7rem;
   color: $text-secondary;
   margin-right: 0.75rem;
@@ -672,7 +672,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .loading-text {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.875rem;
   color: $cyan;
   letter-spacing: 3px;
@@ -710,14 +710,14 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .error-text {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 1rem;
   color: $red;
   text-align: center;
 }
 
 .retry-btn {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.875rem;
   padding: 0.75rem 2rem;
   background: transparent;
@@ -755,14 +755,14 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .empty-text {
-  font-family: $font-display;
+  font-family: 'Doto', sans-serif;
   font-size: 1.25rem;
   color: $text-secondary;
   margin: 0;
 }
 
 .empty-subtext {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.875rem;
   color: $text-muted;
   margin: 0 0 1rem 0;
@@ -786,7 +786,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .footer-text {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.75rem;
   color: $text-muted;
   letter-spacing: 2px;

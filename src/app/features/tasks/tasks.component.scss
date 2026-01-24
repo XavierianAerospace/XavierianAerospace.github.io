@@ -23,7 +23,7 @@ $warning-color: #ffaa00;
   margin-bottom: 2rem;
 
   .page-title {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 2rem;
     font-weight: 700;
     color: $text-primary;
@@ -37,8 +37,8 @@ $warning-color: #ffaa00;
   }
 
   .page-subtitle {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 0.9rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 1.2rem;
     color: $accent-primary;
     margin: 0;
   }
@@ -67,7 +67,7 @@ $warning-color: #ffaa00;
 
   .stat-value {
     display: block;
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 2rem;
     font-weight: 700;
     color: $text-primary;
@@ -75,8 +75,8 @@ $warning-color: #ffaa00;
   }
 
   .stat-label {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 0.75rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 0.95rem;
     color: $text-secondary;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -107,7 +107,7 @@ $warning-color: #ffaa00;
   }
 
   p {
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'Doto', sans-serif;
     font-size: 0.9rem;
   }
 }
@@ -130,8 +130,8 @@ $warning-color: #ffaa00;
   border-bottom: 1px solid $border-color;
 
   .section-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 1.5rem;
     font-weight: 600;
     color: $accent-secondary;
     letter-spacing: 2px;
@@ -139,8 +139,8 @@ $warning-color: #ffaa00;
   }
 
   .task-count {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 0.8rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 1.4rem;
     color: $text-secondary;
   }
 }
@@ -184,16 +184,16 @@ $warning-color: #ffaa00;
   }
 
   .task-project {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 0.7rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 1.7rem;
     color: $accent-primary;
     letter-spacing: 1px;
     text-transform: uppercase;
   }
 
   .task-priority {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 0.65rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 0.95rem;
     padding: 0.25rem 0.5rem;
     border-radius: 3px;
     text-transform: uppercase;
@@ -219,16 +219,16 @@ $warning-color: #ffaa00;
   }
 
   .task-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.1rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 1.4rem;
     font-weight: 600;
     color: $text-primary;
     margin: 0 0 0.5rem 0;
   }
 
   .task-description {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 1.09rem;
     color: $text-secondary;
     margin: 0 0 1rem 0;
     line-height: 1.5;
@@ -241,8 +241,8 @@ $warning-color: #ffaa00;
     margin-bottom: 1rem;
 
     .tag {
-      font-family: 'Roboto Mono', monospace;
-      font-size: 0.65rem;
+      font-family: 'Doto', sans-serif;
+      font-size: 0.95rem;
       padding: 0.25rem 0.5rem;
       background: rgba(0, 255, 255, 0.1);
       border: 1px solid rgba(0, 255, 255, 0.3);
@@ -258,8 +258,8 @@ $warning-color: #ffaa00;
     flex-wrap: wrap;
 
     .meta-item {
-      font-family: 'Roboto Mono', monospace;
-      font-size: 0.75rem;
+      font-family: 'Doto', sans-serif;
+      font-size: 1.1rem;
       color: $text-secondary;
       display: flex;
       align-items: center;
@@ -280,8 +280,8 @@ $warning-color: #ffaa00;
   }
 
   .task-status {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 0.7rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 1.0rem;
     text-transform: uppercase;
     letter-spacing: 1px;
 
@@ -295,8 +295,8 @@ $warning-color: #ffaa00;
 
   .task-due,
   .task-completed {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 0.75rem;
+    font-family: 'Doto', sans-serif;
+    font-size: 1.10rem;
     color: $text-secondary;
 
     &.overdue {
@@ -320,14 +320,14 @@ $warning-color: #ffaa00;
   }
 
   .empty-title {
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 1rem;
     color: $text-primary;
     margin: 0 0 0.5rem 0;
   }
 
   .empty-text {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Doto', sans-serif;
     font-size: 0.85rem;
     color: $text-secondary;
     margin: 0;
@@ -351,7 +351,7 @@ $warning-color: #ffaa00;
   }
 
   p {
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'Doto', sans-serif;
     font-size: 0.8rem;
     color: $text-secondary;
     margin: 0;

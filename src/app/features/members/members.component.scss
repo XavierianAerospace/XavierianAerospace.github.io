@@ -108,7 +108,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .subtitle-tag {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.75rem;
   color: $cyan;
   letter-spacing: 2px;
@@ -118,8 +118,9 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .page-title {
-  font-family: $font-display;
+  font-family: 'Doto', sans-serif;
   font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: bold;
   font-weight: 700;
   color: $text-primary;
   margin: 0 0 0.5rem 0;
@@ -128,7 +129,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .page-description {
-  font-family: $font-body;
+  font-family: 'Doto', sans-serif;
   font-size: 1rem;
   color: $text-secondary;
   margin: 0;
@@ -168,7 +169,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .stat-value {
-  font-family: $font-display;
+  font-family: 'Doto', sans-serif;
   font-size: 1.75rem;
   font-weight: 700;
   color: $text-primary;
@@ -176,7 +177,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .stat-label {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.65rem;
   color: $text-muted;
   letter-spacing: 1px;
@@ -240,7 +241,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .filter-label {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.7rem;
   color: $text-muted;
   letter-spacing: 1px;
@@ -260,8 +261,8 @@ $font-body: 'Montserrat', sans-serif;
   border: 1px solid $border-color;
   border-radius: 4px;
   color: $text-primary;
-  font-family: $font-mono;
-  font-size: 0.875rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.975rem;
   transition: all 0.3s ease;
 
   &:focus {
@@ -286,7 +287,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .clear-filters-btn {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.75rem;
   padding: 0.75rem 1.5rem;
   background: transparent;
@@ -305,8 +306,8 @@ $font-body: 'Montserrat', sans-serif;
 
 .results-count {
   margin-top: 1rem;
-  font-family: $font-mono;
-  font-size: 0.85rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 1.35rem;
   color: $text-muted;
 }
 
@@ -430,7 +431,7 @@ $font-body: 'Montserrat', sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: $font-display;
+    font-family: 'Doto', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
     color: $cyan;
@@ -463,8 +464,8 @@ $font-body: 'Montserrat', sans-serif;
 .role-badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  font-family: $font-mono;
-  font-size: 0.65rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.85rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -497,7 +498,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .member-name {
-  font-family: $font-display;
+  font-family: 'Doto', sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
   color: $text-primary;
@@ -505,15 +506,15 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .member-username {
-  font-family: $font-mono;
-  font-size: 0.8rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.95rem;
   color: $cyan;
   margin: 0 0 0.75rem 0;
 }
 
 .member-bio {
-  font-family: $font-body;
-  font-size: 0.85rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.95rem;
   color: $text-secondary;
   line-height: 1.5;
   margin: 0 0 1rem 0;
@@ -534,8 +535,8 @@ $font-body: 'Montserrat', sans-serif;
 
 .expertise-tag {
   padding: 0.2rem 0.5rem;
-  font-family: $font-mono;
-  font-size: 0.65rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.85rem;
   color: $text-muted;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid $border-color;
@@ -550,15 +551,15 @@ $font-body: 'Montserrat', sans-serif;
 
 .expertise-more {
   padding: 0.2rem 0.5rem;
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.65rem;
   color: $cyan;
 }
 
 // Projects
 .member-projects {
-  font-family: $font-mono;
-  font-size: 0.75rem;
+  font-family: 'Doto', sans-serif;
+  font-size: 0.85rem;
   margin-bottom: 1rem;
   padding: 0.75rem;
   background: rgba(0, 0, 0, 0.2);
@@ -681,7 +682,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .loading-text {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.875rem;
   color: $cyan;
   letter-spacing: 3px;
@@ -719,14 +720,14 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .error-text {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 1rem;
   color: $red;
   text-align: center;
 }
 
 .retry-btn {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.875rem;
   padding: 0.75rem 2rem;
   background: transparent;
@@ -764,14 +765,14 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .empty-text {
-  font-family: $font-display;
+  font-family: 'Doto', sans-serif;
   font-size: 1.25rem;
   color: $text-secondary;
   margin: 0;
 }
 
 .empty-subtext {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.875rem;
   color: $text-muted;
   margin: 0 0 1rem 0;
@@ -795,7 +796,7 @@ $font-body: 'Montserrat', sans-serif;
 }
 
 .footer-text {
-  font-family: $font-mono;
+  font-family: 'Doto', sans-serif;
   font-size: 0.75rem;
   color: $text-muted;
   letter-spacing: 2px;

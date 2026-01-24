@@ -187,7 +187,7 @@
 // Tablets (768px-991px): 3 columnas grid (manejado por parent)
 @media (min-width: 768px) and (max-width: 991px) {
   .card-image {
-    height: 160px;
+    padding: 1.15rem;
   }
 
   .card-content {
