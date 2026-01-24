@@ -1,0 +1,775 @@
+// Mejorado con IA de acuerdo a la especificación XAE
+// Variables
+$bg-primary: var(--color-bg-primary, #0a0a0f);
+$bg-secondary: var(--color-bg-secondary, #1a1a2e);
+$accent-primary: var(--color-accent-primary, #00ffff);
+$accent-secondary: var(--color-accent-secondary, #ffaa00);
+$text-primary: var(--color-text-primary, #e0e0e0);
+$text-secondary: var(--color-text-secondary, #888888);
+$border-color: var(--color-border, #333344);
+$error-color: var(--color-error, #ff3366);
+$success-color: #66ff66;
+
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+// Fondo con efectos
+.register-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $bg-primary;
+  z-index: -1;
+
+  .grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.1) 0px,
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+    animation: scanline 10s linear infinite;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(20px); }
+}
+
+// Card de registro
+.register-card {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(26, 26, 46, 0.95);
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 2rem;
+  position: relative;
+  box-shadow:
+    0 0 40px rgba(0, 255, 255, 0.1),
+    inset 0 0 60px rgba(0, 0, 0, 0.3);
+
+  // Decoraciones de esquinas
+  .corner-decoration {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: $accent-primary;
+    border-style: solid;
+    border-width: 0;
+
+    &.top-left {
+      top: -1px;
+      left: -1px;
+      border-top-width: 2px;
+      border-left-width: 2px;
+    }
+    &.top-right {
+      top: -1px;
+      right: -1px;
+      border-top-width: 2px;
+      border-right-width: 2px;
+    }
+    &.bottom-left {
+      bottom: -1px;
+      left: -1px;
+      border-bottom-width: 2px;
+      border-left-width: 2px;
+    }
+    &.bottom-right {
+      bottom: -1px;
+      right: -1px;
+      border-bottom-width: 2px;
+      border-right-width: 2px;
+    }
+  }
+}
+
+// Header
+.register-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+
+  .logo-container {
+    margin-bottom: 1rem;
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+    }
+  }
+
+  .register-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: 2px;
+  }
+
+  .register-subtitle {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.75rem;
+    color: $accent-primary;
+    margin: 0;
+    letter-spacing: 1px;
+  }
+}
+
+// Progress indicator
+.progress-container {
+  margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $accent-primary, $accent-secondary);
+    transition: width 0.3s ease;
+  }
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+
+  .step-number {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid $border-color;
+    border-radius: 50%;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    color: $text-secondary;
+    transition: all 0.3s ease;
+  }
+
+  .step-label {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.65rem;
+    color: $text-secondary;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+  }
+
+  &.active {
+    .step-number {
+      border-color: $accent-primary;
+      color: $accent-primary;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    }
+    .step-label {
+      color: $accent-primary;
+    }
+  }
+
+  &.completed {
+    .step-number {
+      background: $accent-primary;
+      border-color: $accent-primary;
+      color: $bg-primary;
+    }
+  }
+}
+
+// Messages
+.error-message,
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.8rem;
+}
+
+.error-message {
+  background: rgba(255, 51, 102, 0.1);
+  border: 1px solid $error-color;
+  color: $error-color;
+
+  .error-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $error-color;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+}
+
+.success-message {
+  background: rgba(102, 255, 102, 0.1);
+  border: 1px solid $success-color;
+  color: $success-color;
+
+  .success-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $success-color;
+    color: $bg-primary;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+}
+
+// Form
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-step {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.step-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $accent-secondary;
+  letter-spacing: 2px;
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 170, 0, 0.3);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: $text-secondary;
+  letter-spacing: 1px;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  padding-right: 3rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  color: $text-primary;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s ease;
+
+  &::placeholder {
+    color: rgba(136, 136, 136, 0.5);
+  }
+
+  &:focus {
+    border-color: $accent-primary;
+    box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.form-select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+
+  option {
+    background: $bg-secondary;
+    color: $text-primary;
+  }
+}
+
+.select-container::after {
+  content: '\25BC';
+  position: absolute;
+  right: 1rem;
+  color: $text-secondary;
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  padding-right: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.input-icon {
+  position: absolute;
+  right: 1rem;
+  color: $text-secondary;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: $text-secondary;
+  cursor: pointer;
+  padding: 0.5rem;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $accent-primary;
+  }
+}
+
+.form-hint {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.65rem;
+  color: $text-secondary;
+
+  &.match-indicator {
+    &.match { color: $success-color; }
+    &.no-match { color: $error-color; }
+  }
+}
+
+// Password strength
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+
+  .strength-fill {
+    height: 100%;
+    transition: all 0.3s ease;
+  }
+}
+
+.strength-label {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.65rem;
+  min-width: 50px;
+}
+
+// Password requirements
+.password-requirements {
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  margin-top: 0.5rem;
+
+  .req-title {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.65rem;
+    color: $text-secondary;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: 1px;
+  }
+
+  .req-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+
+    li {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.65rem;
+      color: $error-color;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+
+      &::before {
+        content: '\2717';
+        font-size: 0.75rem;
+      }
+
+      &.met {
+        color: $success-color;
+        &::before {
+          content: '\2713';
+        }
+      }
+    }
+  }
+}
+
+// Checkbox
+.form-options {
+  margin-top: 0.5rem;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  color: $text-secondary;
+  line-height: 1.4;
+
+  input[type="checkbox"] {
+    display: none;
+  }
+
+  .checkmark {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border: 1px solid $border-color;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    margin-top: 2px;
+
+    &::after {
+      content: '\2713';
+      color: $accent-primary;
+      font-size: 0.75rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+  }
+
+  input:checked + .checkmark {
+    border-color: $accent-primary;
+    background: rgba(0, 255, 255, 0.1);
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &:hover .checkmark {
+    border-color: $accent-primary;
+  }
+
+  .link {
+    color: $accent-primary;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Form actions
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-submit {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .btn-arrow {
+    font-size: 1rem;
+  }
+}
+
+.btn-secondary {
+  color: $text-secondary;
+  background: transparent;
+  border: 1px solid $border-color;
+
+  &:hover:not(:disabled) {
+    border-color: $accent-primary;
+    color: $accent-primary;
+  }
+}
+
+.btn-primary {
+  color: $bg-primary;
+  background: $accent-secondary;
+  border: none;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(255, 170, 0, 0.4);
+  }
+}
+
+.btn-submit {
+  color: $bg-primary;
+  background: $accent-primary;
+  border: none;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &.loading {
+    background: $border-color;
+    color: $text-primary;
+  }
+}
+
+.btn-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top-color: $accent-primary;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Footer
+.register-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $border-color;
+
+  p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: $text-secondary;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .login-link {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9rem;
+    color: $accent-primary;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+      text-decoration: underline;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+  }
+}
+
+// Back link
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.85rem;
+  color: $text-secondary;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  .back-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: $accent-primary;
+
+    .back-arrow {
+      transform: translateX(-4px);
+    }
+  }
+}
+
+// ============================================
+// Responsive - Según especificación XAE
+// ============================================
+
+// Tablets (768px-991px): navbar completo, ajustes menores
+@media (min-width: 768px) and (max-width: 991px) {
+  .register-card {
+    max-width: 520px;
+    padding: 2rem;
+  }
+
+  .progress-steps .step-label {
+    font-size: 0.65rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group label {
+    font-size: 0.8rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Móviles grandes (576px-767px): tipografía reducida
+@media (min-width: 576px) and (max-width: 767px) {
+  .register-card {
+    padding: 1.75rem;
+  }
+}
+
+// Móviles pequeños (≤575px): cards apiladas
+@media (max-width: 575px) {
+  .register-container {
+    padding: 1rem;
+  }
+
+  .register-card {
+    padding: 1.5rem;
+  }
+
+  .progress-steps {
+    .step-label {
+      display: none;
+    }
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .password-requirements .req-list {
+    flex-direction: column;
+  }
+}

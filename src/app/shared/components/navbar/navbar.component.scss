@@ -1,3 +1,6 @@
+// Mejorado con IA de acuerdo a la especificación XAE
+
+// Variables de diseño
 $bg-primary: #0a0a0f;
 $bg-secondary: #1a1a2e;
 $accent-primary: #00ffff;
@@ -14,16 +17,21 @@ $font-tech: 'Roboto Mono', monospace;
 
 $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
+// ============================================
+// Navbar Principal
+// ============================================
 .navbar {
   background: rgba(10, 10, 26, 0.95);
   backdrop-filter: blur(10px);
-  padding: 1.5rem 5%;
+  padding: 1rem 5%;
   position: sticky;
   width: 100%;
+  max-width: 100vw;
   top: 0;
   z-index: 1000;
   border-bottom: 2px solid rgba(70, 110, 180, 0.3);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  overflow: visible;
 }
 
 .navbar-container {
@@ -32,18 +40,22 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 3rem;
+  gap: 1rem;
+  position: relative;
 }
 
+// ============================================
+// Logo
+// ============================================
 .navbar-logo {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
+  margin-right: auto;
 
   a {
     display: flex;
     align-items: center;
-    gap: 1rem;
     text-decoration: none;
     transition: transform $transition-standard;
 
@@ -52,7 +64,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     img {
-      height: 80px;
+      height: 50px;
       width: auto;
       object-fit: contain;
       filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
@@ -62,9 +74,8 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .logo-text {
-  padding-left: 5px;
   font-family: $font-titles;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 1px;
   background: $accent-primary;
@@ -73,15 +84,20 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   background-clip: text;
 }
 
+// ============================================
+// Menú Principal
+// ============================================
 .navbar-menu {
   display: flex;
-  gap: 1.9rem;
+  gap: 2rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  flex: 1;
   justify-content: center;
   white-space: nowrap;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 
   li {
     position: relative;
@@ -91,7 +107,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       text-decoration: none;
       font-family: $font-body;
       font-weight: 500;
-      font-size: 1rem;
+      font-size: 0.9rem;
       padding: 0.5rem 0;
       position: relative;
       transition: color $transition-standard;
@@ -125,16 +141,20 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
   }
 
-  @media (max-width: 768px) {
+  // Ocultar menú en móviles pequeños (≤576px) - según spec
+  @media (max-width: 576px) {
     display: none;
   }
 }
 
+// ============================================
+// Estado del Servidor
+// ============================================
 .server-status {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.8rem;
   background: rgba(26, 26, 46, 0.5);
   border: 1px solid $borders;
   border-radius: 20px;
@@ -143,29 +163,32 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
     background: rgba(26, 26, 46, 0.8);
-    border-color: $accent-primary;
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    border-color: $fail;
   }
 
   .status-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    /*background: $success;*/
-    /*box-shadow: 0 0 10px rgba(0, 255, 136, 0.8);*/
     background: $fail;
     box-shadow: 0 0 10px rgba(255, 51, 102, 0.8);
     animation: server-pulse 2s ease-in-out infinite;
   }
 
-  @media (max-width: 992px) {
+  .status-text {
+    font-family: $font-tech;
+    font-size: 0.65rem;
+    color: $fail;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 991px) {
     display: none;
   }
 }
 
 @keyframes server-pulse {
-  0%,
-  100% {
+  0%, 100% {
     opacity: 1;
     transform: scale(1);
   }
@@ -175,19 +198,24 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
+// ============================================
+// Sección de Autenticación
+// ============================================
 .navbar-auth {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
+  position: relative;
+  margin-left: auto;
 
   .btn-login,
-  .btn-profile {
+  .btn-register {
     background: transparent;
     border: 2px solid $accent-primary;
     color: $accent-primary;
-    padding: 0.7rem 1.8rem;
+    padding: 0.5rem 1.2rem;
     font-family: $font-body;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     border-radius: 4px;
@@ -213,8 +241,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     &:hover {
       color: $bg-primary;
-      box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
-      border-color: $accent-primary;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
 
       &::before {
         width: 300px;
@@ -223,17 +250,198 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
   }
 
-  @media (max-width: 768px) {
+  .btn-register {
+    border-color: $text-secondary;
+    color: $text-secondary;
+
+    &::before {
+      background: $text-secondary;
+    }
+
+    &:hover {
+      border-color: $accent-secondary;
+      color: $bg-primary;
+      box-shadow: 0 0 20px rgba(255, 170, 0, 0.3);
+
+      &::before {
+        background: $accent-secondary;
+      }
+    }
+  }
+
+  // Ocultar auth en móviles pequeños (≤576px) - según spec
+  @media (max-width: 576px) {
     display: none;
   }
 }
 
+// ============================================
+// Menú de Usuario (Autenticado)
+// ============================================
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(26, 26, 46, 0.5);
+  border: 1px solid $borders;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all $transition-standard;
+
+  &:hover {
+    background: rgba(26, 26, 46, 0.8);
+    border-color: $accent-primary;
+  }
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid $accent-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $bg-secondary;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .avatar-initials {
+    font-family: $font-titles;
+    font-size: 0.8rem;
+    color: $accent-primary;
+    font-weight: 700;
+  }
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  .user-name {
+    font-family: $font-body;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $text-primary;
+    line-height: 1.2;
+  }
+
+  .user-role {
+    font-family: $font-tech;
+    font-size: 0.65rem;
+    color: $accent-primary;
+    letter-spacing: 0.5px;
+  }
+}
+
+.dropdown-arrow {
+  font-size: 0.7rem;
+  color: $text-secondary;
+  transition: transform $transition-standard;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+// ============================================
+// Dropdown del Usuario
+// ============================================
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+  min-width: 220px;
+  background: $bg-secondary;
+  border: 1px solid $borders;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all $transition-standard;
+  z-index: 1001;
+
+  &.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-header {
+    padding: 1rem;
+    border-bottom: 1px solid $borders;
+
+    .dropdown-email {
+      font-family: $font-tech;
+      font-size: 0.75rem;
+      color: $text-secondary;
+    }
+  }
+
+  .dropdown-menu {
+    list-style: none;
+    padding: 0.5rem 0;
+    margin: 0;
+
+    li {
+      a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        color: $text-primary;
+        text-decoration: none;
+        font-family: $font-body;
+        font-size: 0.85rem;
+        transition: all $transition-standard;
+        cursor: pointer;
+
+        &:hover {
+          background: rgba(0, 255, 255, 0.1);
+          color: $accent-primary;
+        }
+
+        .dropdown-icon {
+          font-size: 1rem;
+          width: 20px;
+          text-align: center;
+        }
+      }
+
+      &.dropdown-divider {
+        height: 1px;
+        background: $borders;
+        margin: 0.5rem 0;
+      }
+    }
+
+    .logout-item {
+      &:hover {
+        background: rgba(255, 51, 102, 0.1) !important;
+        color: $fail !important;
+      }
+    }
+  }
+}
+
+// ============================================
+// Botón Hamburguesa
+// ============================================
 .hamburger {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 30px;
-  height: 24px;
+  width: 28px;
+  height: 22px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -253,7 +461,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   &.active {
     span:nth-child(1) {
-      transform: translateY(10.5px) rotate(45deg);
+      transform: translateY(9.5px) rotate(45deg);
     }
 
     span:nth-child(2) {
@@ -262,7 +470,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     span:nth-child(3) {
-      transform: translateY(-10.5px) rotate(-45deg);
+      transform: translateY(-9.5px) rotate(-45deg);
     }
   }
 
@@ -270,11 +478,15 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
   }
 
-  @media (max-width: 768px) {
+  // Mostrar hamburguesa solo en móviles pequeños (≤576px) - según spec
+  @media (max-width: 576px) {
     display: flex;
   }
 }
 
+// ============================================
+// Menú Móvil
+// ============================================
 .menu-movil {
   display: none;
   position: fixed;
@@ -287,8 +499,9 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: -5px 0 30px rgba(0, 0, 0, 0.8);
   transform: translateX(100%);
   transition: transform $transition-standard;
-  padding-top: 80px;
+  padding-top: 70px;
   overflow-y: auto;
+  z-index: 1000;
 
   &.open {
     transform: translateX(0);
@@ -296,7 +509,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   ul {
     list-style: none;
-    padding: 2rem 1.5rem;
+    padding: 1.5rem 1rem;
     margin: 0;
 
     li {
@@ -311,60 +524,159 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         display: block;
         color: $text-primary;
         text-decoration: none;
-        padding: 1.2rem 1rem;
+        padding: 1rem;
         font-family: $font-body;
         font-weight: 500;
-        font-size: 1.1rem;
+        font-size: 1rem;
         transition: all $transition-standard;
-        position: relative;
 
         &:hover,
         &.active {
           color: $accent-primary;
-          padding-left: 2rem;
+          padding-left: 1.5rem;
           background: rgba(0, 255, 255, 0.05);
-
-          &::before {
-            opacity: 1;
-            transform: translateX(0);
-          }
         }
       }
     }
   }
 
-  .auth.movil {
-    padding: 2rem 1.5rem;
-    border-top: 2px solid $borders;
-
-    .btn-login {
-      width: 100%;
-      background: transparent;
-      border: 2px solid $accent-primary;
-      color: $accent-primary;
-      padding: 1rem;
-      font-family: $font-body;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: all $transition-standard;
-
-      &:hover {
-        background: $accent-primary;
-        color: $bg-primary;
-        box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
-      }
-    }
-  }
-
-  @media (max-width: 768px) {
+  // Mostrar menú móvil solo en móviles pequeños (≤576px) - según spec
+  @media (max-width: 576px) {
     display: block;
   }
 }
 
+// ============================================
+// Auth Móvil
+// ============================================
+.auth-movil {
+  padding: 1.5rem 1rem;
+  border-top: 1px solid $borders;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  .btn-login-movil,
+  .btn-register-movil,
+  .btn-profile-movil,
+  .btn-logout-movil {
+    width: 100%;
+    padding: 0.85rem;
+    font-family: $font-body;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all $transition-standard;
+  }
+
+  .btn-login-movil {
+    background: transparent;
+    border: 2px solid $accent-primary;
+    color: $accent-primary;
+
+    &:hover {
+      background: $accent-primary;
+      color: $bg-primary;
+    }
+  }
+
+  .btn-register-movil {
+    background: transparent;
+    border: 2px solid $text-secondary;
+    color: $text-secondary;
+
+    &:hover {
+      background: $accent-secondary;
+      border-color: $accent-secondary;
+      color: $bg-primary;
+    }
+  }
+
+  .btn-profile-movil {
+    background: transparent;
+    border: 2px solid $accent-primary;
+    color: $accent-primary;
+
+    &:hover {
+      background: $accent-primary;
+      color: $bg-primary;
+    }
+  }
+
+  .btn-logout-movil {
+    background: transparent;
+    border: 2px solid $fail;
+    color: $fail;
+
+    &:hover {
+      background: $fail;
+      color: $bg-primary;
+    }
+  }
+}
+
+// Info de usuario móvil
+.user-info-movil {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(0, 255, 255, 0.05);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.user-avatar-movil {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid $accent-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $bg-secondary;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .avatar-initials {
+    font-family: $font-titles;
+    font-size: 1rem;
+    color: $accent-primary;
+    font-weight: 700;
+  }
+}
+
+.user-details-movil {
+  display: flex;
+  flex-direction: column;
+
+  .user-name-movil {
+    font-family: $font-body;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  .user-role-movil {
+    font-family: $font-tech;
+    font-size: 0.7rem;
+    color: $accent-primary;
+    letter-spacing: 0.5px;
+  }
+}
+
+// ============================================
+// Overlay Móvil
+// ============================================
 .overlay-movil {
   display: none;
   position: fixed;
@@ -384,16 +696,8 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: all;
   }
 
-  @media (max-width: 768px) {
+  // Mostrar overlay solo en móviles pequeños (≤576px) - según spec
+  @media (max-width: 576px) {
     display: block;
-  }
-}
-
-@keyframes scan-line {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
   }
 }

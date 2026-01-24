@@ -1,3 +1,4 @@
+// Mejorado con IA de acuerdo a la especificación XAE
 .footer {
   background: #0a0a0f;
   color: #e0e0e0;
@@ -14,7 +15,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: 
+  background-image:
     linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
@@ -164,9 +165,9 @@
 
   .footer-border {
     height: 2px;
-    background: linear-gradient(90deg, 
-      transparent 0%, 
-      #00ffff 50%, 
+    background: linear-gradient(90deg,
+      transparent 0%,
+      #00ffff 50%,
       transparent 100%);
     margin-bottom: 1.5rem;
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
@@ -181,7 +182,93 @@
   }
 }
 
-@media (max-width: 768px) {
+// ============================================
+// Responsive - Según especificación XAE
+// ============================================
+
+// Tablets (768px-991px): 3 columnas, navbar completo
+@media (min-width: 768px) and (max-width: 991px) {
+  .footer {
+    padding: 2.5rem 1.5rem 1.25rem;
+  }
+
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .footer-section {
+    h3.footer-title {
+      font-size: 1.2rem;
+    }
+
+    h4.section-title {
+      font-size: 1rem;
+    }
+  }
+
+  .social-links .social-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+}
+
+// Móviles grandes (576px-767px): 2 columnas, tipografía reducida
+@media (min-width: 576px) and (max-width: 767px) {
+  .footer {
+    padding: 2rem 1.25rem 1rem;
+  }
+
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .footer-section {
+    h3.footer-title {
+      font-size: 1.1rem;
+    }
+
+    h4.section-title {
+      font-size: 0.95rem;
+    }
+
+    .footer-description {
+      font-size: 0.85rem;
+    }
+  }
+
+  .footer-links li {
+    margin-bottom: 0.6rem;
+
+    a {
+      font-size: 0.85rem;
+    }
+  }
+
+  .contact-list li {
+    font-size: 0.85rem;
+    gap: 0.6rem;
+
+    .contact-icon {
+      font-size: 1rem;
+    }
+  }
+
+  .social-links .social-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .footer-bottom .copyright {
+    font-size: 0.8rem;
+  }
+}
+
+// Móviles pequeños (≤575px): cards apiladas
+@media (max-width: 575px) {
   .footer {
     padding: 2rem 1rem 1rem;
   }
@@ -191,7 +278,46 @@
     gap: 2rem;
   }
 
+  .footer-section {
+    text-align: center;
+
+    h3.footer-title {
+      font-size: 1.1rem;
+    }
+
+    h4.section-title {
+      font-size: 0.9rem;
+    }
+
+    .footer-description {
+      font-size: 0.85rem;
+    }
+  }
+
+  .footer-links {
+    li {
+      margin-bottom: 0.6rem;
+
+      a {
+        font-size: 0.85rem;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .contact-list li {
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+
   .social-links {
     justify-content: center;
+  }
+
+  .footer-bottom .copyright {
+    font-size: 0.75rem;
   }
 }

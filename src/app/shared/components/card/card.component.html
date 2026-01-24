@@ -1,0 +1,41 @@
+<div class="card" [class.clickable]="clickable" [ngClass]="getStatusClass()">
+  <!-- Imagen de la card -->
+  <div class="card-image" *ngIf="imageUrl">
+    <img [src]="imageUrl" [alt]="title" loading="lazy">
+    <div class="card-image-overlay"></div>
+  </div>
+
+  <!-- Contenido de la card -->
+  <div class="card-content">
+    <!-- Status badge -->
+    <div class="card-status" *ngIf="status">
+      <span class="status-badge" [ngClass]="getStatusClass()">
+        {{ status === 'active' ? 'Activo' : 
+           status === 'completed' ? 'Completado' : 
+           status === 'pending' ? 'Pendiente' : 'Inactivo' }}
+      </span>
+    </div>
+
+    <!-- Título -->
+    <h3 class="card-title">{{ title }}</h3>
+
+    <!-- Subtítulo -->
+    <p class="card-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+
+    <!-- Descripción -->
+    <p class="card-description" *ngIf="description">{{ description }}</p>
+
+    <!-- Tags -->
+    <div class="card-tags" *ngIf="tags.length > 0">
+      <span class="tag" *ngFor="let tag of tags">{{ tag }}</span>
+    </div>
+
+    <!-- Slot para contenido adicional -->
+    <div class="card-extra">
+      <ng-content></ng-content>
+    </div>
+  </div>
+
+  <!-- Efecto de borde brillante -->
+  <div class="card-glow"></div>
+</div>

@@ -1,59 +1,150 @@
-# XavierianAerospace.github.io
+# XAE Projects - Xavierian Aerospace Engineering
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+Portal web para la gestión de proyectos del semillero de Ingeniería Aeroespacial de la Pontificia Universidad Javeriana.
 
-## Development server
+## Descripción
 
-To start a local development server, run:
+Aplicación Angular con estética industrial-espacial inspirada en interfaces de los años 80s (estilo Alien, Blade Runner). Permite gestionar proyectos, tareas y miembros del semillero XAE.
 
-```bash
-ng serve
-```
+## Tecnologías
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Framework**: Angular 
+- **Estilos**: SCSS con temática retro-futurista
+- **Fuentes**: Orbitron (títulos) + Roboto Mono (texto)
+- **Colores principales**: Cyan (#00ffff), Amber (#ffaa00)
+- **Arquitectura**: Modular con lazy loading
+- **Mock Server**: json-server con middleware personalizado
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instalación
 
 ```bash
-ng generate --help
+# Instalar dependencias
+npm install
 ```
 
-## Building
-
-To build the project run:
+## Ejecución
 
 ```bash
-ng build
+# Solo Mock Server
+npm run server
+
+# Solo Angular 
+npm start
+
+# Ambos juntos 
+npm run start:full
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- **Angular**: http://localhost:4200
+- **Mock Server API**: http://localhost:3000
 
-## Running unit tests
+## Credenciales de Prueba
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Email | Contraseña | Rol |
+|-------|------------|-----|
+| `demo@javeriana.edu.co` | `demo123` | Miembro |
+| `admin@javeriana.edu.co` | `admin123` | Administrador |
 
-```bash
-ng test
+## Endpoints Implementados (14)
+
+| Método | Endpoint | Descripción | Auth |
+|--------|----------|-------------|------|
+| POST | `/api/v1/auth/login` | Autenticación con email/password | No |
+| POST | `/api/v1/auth/register` | Registro de nuevo usuario | No |
+| POST | `/api/v1/auth/refresh` | Refresh de token JWT | No |
+| GET | `/api/v1/user/profile` | Perfil del usuario autenticado | Sí |
+| PUT | `/api/v1/user/profile` | Actualizar perfil del usuario | Sí |
+| GET | `/api/v1/projects` | Listado de proyectos públicos | No |
+| GET | `/api/v1/projects/:id` | Detalle de proyecto específico | No |
+| GET | `/api/v1/members` | Listado de miembros del semillero | No |
+| GET | `/api/v1/members/:id` | Detalle de miembro específico | No |
+| GET | `/api/v1/tasks` | Listado de tareas | No |
+| GET | `/api/v1/tasks/:id` | Detalle de tarea específica | No |
+| GET | `/api/v1/printer` | Información de la impresora 3D | No |
+| GET | `/api/v1/reservations` | Listado de reservas | No |
+| POST | `/api/v1/reservations` | Crear nueva reserva | No |
+
+## Endpoints Testeados con Postman (7)
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| POST | `/api/v1/auth/login` | Autenticación con email/password |
+| POST | `/api/v1/auth/register` | Registro de nuevo usuario |
+| POST | `/api/v1/auth/refresh` | Refresh de token JWT |
+| GET | `/api/v1/projects` | Listado de proyectos públicos |
+| GET | `/api/v1/projects/:id` | Detalle de proyecto específico |
+| GET | `/api/v1/members` | Listado de miembros del semillero |
+| GET | `/api/v1/user/profile` | Perfil del usuario autenticado |
+
+
+
+## Estructura del Proyecto
+
+```
+xae-web-app/
+├── server/                  # Mock Server
+│   ├── db.json              # Base de datos JSON
+│   ├── routes.json          # Mapeo de rutas
+│   └── middleware.js        # Lógica de autenticación
+├── src/app/
+│   ├── core/                # Servicios singleton, guards, interceptors
+│   │   ├── guards/          # AuthGuard, RoleGuard
+│   │   ├── interceptors/    # Auth, Error interceptors
+│   │   ├── models/          # Interfaces (User, Project, Task)
+│   │   └── services/        # API, Auth, Notification
+│   ├── features/            # Módulos de funcionalidad (lazy loaded)
+│   │   ├── admin/           # Panel de administración
+│   │   ├── auth/            # Login, Register
+│   │   ├── home/            # Página principal con stats
+│   │   ├── members/         # Gestión de miembros
+│   │   ├── printer/         # Reserva de impresora 3D
+│   │   ├── profile/         # Perfil de usuario
+│   │   ├── projects/        # Lista y detalle de proyectos
+│   │   └── tasks/           # Gestión de tareas
+│   ├── layout/              # Componentes de layout
+│   └── shared/              # Componentes reutilizables
+└── package.json
 ```
 
-## Running end-to-end tests
+## Funcionalidades
 
-For end-to-end (e2e) testing, run:
+### Públicas
+- Página de inicio con estadísticas y proyectos destacados
+- Login y registro de usuarios
+- Vista de proyectos públicos
 
-```bash
-ng e2e
-```
+### Autenticadas
+- Dashboard con métricas personalizadas
+- Gestión de proyectos (CRUD)
+- Gestión de tareas
+- Perfil de usuario
+- Listado de miembros
+- Reserva de impresora 3D
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Administrador
+- Panel de administración
+- Gestión de usuarios y roles
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Notas Técnicas
+
+- **Mock Server**: Usa json-server con middleware personalizado para simular autenticación JWT
+- **Tokens JWT**: Se generan tokens simulados con estructura válida
+- **Endpoints Reales**: Todos los endpoints son testables con Postman
+- **Imágenes**: Se usan placeholders de picsum.photos para las imágenes de proyectos
+- **Responsive**: Diseño adaptable a móviles y tablets
+
+## Desarrollo con IA
+
+Este proyecto fue desarrollado con asistencia de IA (Claude/Anthropic) para:
+- Implementación de estilos CSS/SCSS
+- Creación del mock server
+- Debugging y optimización
+
+## Licencia
+
+Proyecto académico - Pontificia Universidad Javeriana, 2025
+
+---
+
+**XAE - Xavierian Aerospace Engineering**  

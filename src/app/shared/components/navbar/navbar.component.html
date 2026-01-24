@@ -1,37 +1,85 @@
 <nav class="navbar">
   <div class="navbar-container">
+    <!-- Logo -->
     <div class="navbar-logo">
       <a routerLink="/">
         <img src="assets/images/logo.svg" alt="XAE Logo">
-
       </a>
       <div class="logo-text">XAE</div>
     </div>
 
+    <!-- Menú principal desktop -->
     <ul class="navbar-menu">
-      <li ></li>
-
-
       <li *ngFor="let item of menuItems">
-        <a [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <a [routerLink]="item.route" 
+           routerLinkActive="active" 
+           [routerLinkActiveOptions]="{exact: item.exact}">
           {{ item.label }}
         </a>
       </li>
     </ul>
 
-    <div class="server-status" title="Estado del servidor">
-      <span class="status-dot"></span>
-    </div>
-
+    <!-- Sección de autenticación desktop -->
     <div class="navbar-auth">
-      <button class="btn-login" *ngIf="!isAuthenticated">
-        Iniciar Sesión
-      </button>
-      <button class="btn-profile" *ngIf="isAuthenticated">
-        Perfil
-      </button>
+      <!-- Indicador de estado del servidor -->
+      <div class="server-status" title="Estado del servidor: Desconectado (Mock Mode)">
+        <span class="status-dot"></span>
+        <span class="status-text">OFFLINE</span>
+      </div>
+      <!-- Usuario NO autenticado -->
+      <ng-container *ngIf="!isAuthenticated">
+        <button class="btn-register" (click)="goToRegister()">
+          Registrarse
+        </button>
+        <button class="btn-login" (click)="goToLogin()">
+          Iniciar Sesión
+        </button>
+      </ng-container>
+
+      <!-- Usuario autenticado -->
+      <ng-container *ngIf="isAuthenticated">
+        <div class="user-menu" (click)="toggleUserDropdown()">
+          <!-- Avatar -->
+          <div class="user-avatar">
+            <img *ngIf="getUserAvatar()" [src]="getUserAvatar()" [alt]="getUserDisplayName()">
+            <span *ngIf="!getUserAvatar()" class="avatar-initials">{{ getUserInitials() }}</span>
+          </div>
+          
+          <!-- Nombre de usuario -->
+          <div class="user-info">
+            <span class="user-name">{{ getUserDisplayName() }}</span>
+            <span class="user-role">{{ getUserRole() }}</span>
+          </div>
+          
+          <!-- Indicador de dropdown -->
+          <span class="dropdown-arrow" [class.open]="userDropdownOpen">&#9662;</span>
+        </div>
+
+        <!-- Dropdown del usuario -->
+        <div class="user-dropdown" [class.open]="userDropdownOpen">
+          <div class="dropdown-header">
+            <span class="dropdown-email">{{ currentUser?.email }}</span>
+          </div>
+          <ul class="dropdown-menu">
+            <li>
+              <a (click)="goToProfile()">
+                <span class="dropdown-icon">&#9881;</span>
+                Mi Perfil
+              </a>
+            </li>
+            <li class="dropdown-divider"></li>
+            <li>
+              <a (click)="logout()" class="logout-item">
+                <span class="dropdown-icon">&#10140;</span>
+                Cerrar Sesión
+              </a>
+            </li>
+          </ul>
+        </div>
+      </ng-container>
     </div>
 
+    <!-- Botón hamburguesa para móvil -->
     <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
       <span></span>
       <span></span>
@@ -39,13 +87,53 @@
     </button>
   </div>
 
+  <!-- Menú móvil -->
   <div class="menu-movil" [class.open]="menuOpen">
     <ul>
       <li *ngFor="let item of menuItems">
-        <a [routerLink]="item.route" (click)="toggleMenu()">
+        <a [routerLink]="item.route" 
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{exact: item.exact}"
+           (click)="closeMenu()">
           {{ item.label }}
         </a>
       </li>
     </ul>
+
+    <!-- Auth móvil -->
+    <div class="auth-movil">
+      <!-- Usuario NO autenticado -->
+      <ng-container *ngIf="!isAuthenticated">
+        <button class="btn-login-movil" (click)="goToLogin()">
+          Iniciar Sesión
+        </button>
+        <button class="btn-register-movil" (click)="goToRegister()">
+          Registrarse
+        </button>
+      </ng-container>
+
+      <!-- Usuario autenticado -->
+      <ng-container *ngIf="isAuthenticated">
+        <div class="user-info-movil">
+          <div class="user-avatar-movil">
+            <img *ngIf="getUserAvatar()" [src]="getUserAvatar()" [alt]="getUserDisplayName()">
+            <span *ngIf="!getUserAvatar()" class="avatar-initials">{{ getUserInitials() }}</span>
+          </div>
+          <div class="user-details-movil">
+            <span class="user-name-movil">{{ getUserDisplayName() }}</span>
+            <span class="user-role-movil">{{ getUserRole() }}</span>
+          </div>
+        </div>
+        <button class="btn-profile-movil" (click)="goToProfile()">
+          Mi Perfil
+        </button>
+        <button class="btn-logout-movil" (click)="logout()">
+          Cerrar Sesión
+        </button>
+      </ng-container>
+    </div>
   </div>
+
+  <!-- Overlay para cerrar menú móvil -->
+  <div class="overlay-movil" [class.open]="menuOpen" (click)="closeMenu()"></div>
 </nav>

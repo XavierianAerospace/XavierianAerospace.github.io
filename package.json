@@ -6,8 +6,11 @@
     "start": "ng serve",
     "build": "ng build",
     "build:prod": "ng build --configuration production",
+    "build:gh-pages": "ng build --configuration production --base-href /",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "server": "node server/middleware.js",
+    "start:full": "concurrently \"npm run server\" \"npm start\""
   },
   "prettier": {
     "printWidth": 100,
@@ -41,6 +44,8 @@
     "@angular/build": "^21.0.4",
     "@angular/cli": "^21.0.4",
     "@angular/compiler-cli": "^21.0.0",
+    "concurrently": "^9.1.2",
+    "json-server": "^0.17.4",
     "jsdom": "^27.1.0",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"

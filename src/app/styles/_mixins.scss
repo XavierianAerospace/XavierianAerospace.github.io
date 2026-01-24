@@ -1,0 +1,228 @@
+/**
+ * Global SCSS Mixins y Variables Responsive
+  GENERADO POR IA
+ */
+
+// ============================================
+// BREAKPOINTS (Según especificación XAE)
+// ============================================
+// ≤576px       - Móviles pequeños: Menú hamburguesa, cards apiladas
+// 576px-768px  - Móviles grandes: 2 columnas, tipografía reducida
+// 768px-992px  - Tablets: 3 columnas, navbar completo
+// 992px-1200px - Laptops: 4 columnas, efectos completos
+// ≥1200px      - Desktop: Máximo ancho 1200px, márgenes amplios
+// ============================================
+$breakpoint-xs: 576px;   // Móviles pequeños (hamburger menu)
+$breakpoint-sm: 768px;   // Móviles grandes (2 columnas)
+$breakpoint-md: 992px;   // Tablets (3 columnas)
+$breakpoint-lg: 1200px;  // Laptops/Desktop (4 columnas, max-width)
+
+// ============================================
+// MIXINS RESPONSIVE
+// ============================================
+
+// ============================================
+// MIXINS RESPONSIVE - Mobile First (min-width)
+// ============================================
+
+// Móviles grandes y superior (≥576px)
+@mixin mobile-large-up {
+  @media (min-width: #{$breakpoint-xs}) {
+    @content;
+  }
+}
+
+// Tablets y superior (≥768px)
+@mixin tablet-up {
+  @media (min-width: #{$breakpoint-sm}) {
+    @content;
+  }
+}
+
+// Laptops y superior (≥992px)
+@mixin laptop-up {
+  @media (min-width: #{$breakpoint-md}) {
+    @content;
+  }
+}
+
+// Desktop (≥1200px)
+@mixin desktop-up {
+  @media (min-width: #{$breakpoint-lg}) {
+    @content;
+  }
+}
+
+// ============================================
+// MIXINS RESPONSIVE - Desktop First (max-width)
+// ============================================
+
+// Solo laptops y menor (<1200px)
+@mixin laptop-down {
+  @media (max-width: #{$breakpoint-lg - 1px}) {
+    @content;
+  }
+}
+
+// Solo tablets y menor (<992px)
+@mixin tablet-down {
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    @content;
+  }
+}
+
+// Solo móviles grandes y menor (<768px)
+@mixin mobile-large-down {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    @content;
+  }
+}
+
+// Solo móviles pequeños (<576px)
+@mixin mobile-small-down {
+  @media (max-width: #{$breakpoint-xs - 1px}) {
+    @content;
+  }
+}
+
+// ============================================
+// MIXINS RESPONSIVE - Rangos específicos
+// ============================================
+
+// Solo móviles grandes (576px - 767px)
+@mixin mobile-large-only {
+  @media (min-width: #{$breakpoint-xs}) and (max-width: #{$breakpoint-sm - 1px}) {
+    @content;
+  }
+}
+
+// Solo tablets (768px - 991px)
+@mixin tablet-only {
+  @media (min-width: #{$breakpoint-sm}) and (max-width: #{$breakpoint-md - 1px}) {
+    @content;
+  }
+}
+
+// Solo laptops (992px - 1199px)
+@mixin laptop-only {
+  @media (min-width: #{$breakpoint-md}) and (max-width: #{$breakpoint-lg - 1px}) {
+    @content;
+  }
+}
+
+// Rango personalizado
+@mixin between($min, $max) {
+  @media (min-width: #{$min}) and (max-width: #{$max - 1px}) {
+    @content;
+  }
+}
+
+// ============================================
+// COLORES DEL TEMA XAE
+// ============================================
+$xae-bg-primary: #0a0a0f;
+$xae-bg-secondary: #1a1a2e;
+$xae-accent-primary: #00ffff;
+$xae-accent-secondary: #ffaa00;
+$xae-text-primary: #e0e0e0;
+$xae-text-secondary: #888888;
+$xae-border: #333344;
+$xae-success: #00ff88;
+$xae-error: #ff3366;
+
+// ============================================
+// FUENTES
+// ============================================
+$font-display: 'Orbitron', sans-serif;
+$font-body: 'Montserrat', sans-serif;
+$font-mono: 'Roboto Mono', monospace;
+
+// ============================================
+// MIXINS DE UTILIDAD
+// ============================================
+
+// Container responsive (max-width 1200px según spec)
+@mixin container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  @include mobile-large-up {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @include laptop-up {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+// Texto truncado con elipsis
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Líneas limitadas con elipsis
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Esconder visualmente pero accesible
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Efecto de glow cyan
+@mixin glow-cyan($intensity: 0.3) {
+  box-shadow: 0 0 20px rgba(0, 255, 255, $intensity);
+}
+
+// Efecto de glow amber
+@mixin glow-amber($intensity: 0.3) {
+  box-shadow: 0 0 20px rgba(255, 170, 0, $intensity);
+}
+
+// Botón base estilo XAE
+@mixin btn-base {
+  font-family: $font-display;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Card base estilo XAE
+@mixin card-base {
+  background: $xae-bg-secondary;
+  border: 1px solid $xae-border;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: $xae-accent-primary;
+    @include glow-cyan(0.1);
+  }
+}

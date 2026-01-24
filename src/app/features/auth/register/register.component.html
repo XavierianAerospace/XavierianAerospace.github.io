@@ -1,0 +1,308 @@
+<div class="register-container">
+  <!-- Fondo con efecto -->
+  <div class="register-background">
+    <div class="grid-overlay"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Card de registro -->
+  <div class="register-card">
+    <!-- Logo y título -->
+    <div class="register-header">
+      <div class="logo-container">
+        <img src="assets/images/logo.svg" alt="XAE Logo" class="logo">
+      </div>
+      <h1 class="register-title">SOLICITUD DE ACCESO</h1>
+      <p class="register-subtitle">Semillero Xavierian Aerospace Engineering</p>
+    </div>
+
+    <!-- Indicador de progreso -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+      </div>
+      <div class="progress-steps">
+        <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+          <span class="step-number">1</span>
+          <span class="step-label">Datos</span>
+        </div>
+        <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+          <span class="step-number">2</span>
+          <span class="step-label">Seguridad</span>
+        </div>
+        <div class="step" [class.active]="currentStep >= 3" [class.completed]="currentStep > 3">
+          <span class="step-number">3</span>
+          <span class="step-label">Perfil</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div class="error-message" *ngIf="errorMessage">
+      <span class="error-icon">!</span>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Mensaje de éxito -->
+    <div class="success-message" *ngIf="successMessage">
+      <span class="success-icon">&#10003;</span>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <!-- Formulario -->
+    <form (ngSubmit)="onSubmit()" class="register-form" *ngIf="!successMessage">
+      
+      <!-- PASO 1: Datos personales -->
+      <div class="form-step" *ngIf="currentStep === 1">
+        <h2 class="step-title">DATOS PERSONALES</h2>
+        
+        <!-- Nombre completo -->
+        <div class="form-group">
+          <label for="fullName" class="form-label">NOMBRE COMPLETO</label>
+          <div class="input-container">
+            <input
+              type="text"
+              id="fullName"
+              [(ngModel)]="form.fullName"
+              name="fullName"
+              class="form-input"
+              placeholder="Tu nombre y apellido"
+              autocomplete="name"
+              [disabled]="isLoading"
+            >
+            <span class="input-icon">ID</span>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">CORREO INSTITUCIONAL</label>
+          <div class="input-container">
+            <input
+              type="email"
+              id="email"
+              [(ngModel)]="form.email"
+              name="email"
+              class="form-input"
+              placeholder="usuario@javeriana.edu.co"
+              autocomplete="email"
+              [disabled]="isLoading"
+            >
+            <span class="input-icon">@</span>
+          </div>
+          <span class="form-hint">Usa tu correo @javeriana.edu.co</span>
+        </div>
+      </div>
+
+      <!-- PASO 2: Seguridad -->
+      <div class="form-step" *ngIf="currentStep === 2">
+        <h2 class="step-title">SEGURIDAD</h2>
+        
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password" class="form-label">CONTRASENA</label>
+          <div class="input-container">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              [(ngModel)]="form.password"
+              name="password"
+              class="form-input"
+              placeholder="Min. 8 caracteres"
+              autocomplete="new-password"
+              [disabled]="isLoading"
+            >
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Ocultar' : 'Mostrar'"
+            >
+              {{ showPassword ? '&#9673;' : '&#9675;' }}
+            </button>
+          </div>
+          
+          <!-- Indicador de fortaleza -->
+          <div class="password-strength" *ngIf="form.password">
+            <div class="strength-bar">
+              <div 
+                class="strength-fill" 
+                [style.width.%]="getPasswordStrength().percentage"
+                [style.background]="getPasswordStrength().color"
+              ></div>
+            </div>
+            <span class="strength-label" [style.color]="getPasswordStrength().color">
+              {{ getPasswordStrength().level }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">CONFIRMAR CONTRASENA</label>
+          <div class="input-container">
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              id="confirmPassword"
+              [(ngModel)]="form.confirmPassword"
+              name="confirmPassword"
+              class="form-input"
+              placeholder="Repite tu contrasena"
+              autocomplete="new-password"
+              [disabled]="isLoading"
+            >
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="toggleConfirmPassword()"
+            >
+              {{ showConfirmPassword ? '&#9673;' : '&#9675;' }}
+            </button>
+          </div>
+          <span class="form-hint match-indicator" *ngIf="form.confirmPassword" 
+                [class.match]="form.password === form.confirmPassword"
+                [class.no-match]="form.password !== form.confirmPassword">
+            {{ form.password === form.confirmPassword ? 'Las contrasenas coinciden' : 'Las contrasenas no coinciden' }}
+          </span>
+        </div>
+
+        <!-- Requisitos de contraseña -->
+        <div class="password-requirements">
+          <p class="req-title">Requisitos:</p>
+          <ul class="req-list">
+            <li [class.met]="form.password.length >= 8">Min. 8 caracteres</li>
+            <li [class.met]="hasUpperCase(form.password)">Una mayuscula</li>
+            <li [class.met]="hasNumber(form.password)">Un numero</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PASO 3: Información académica -->
+      <div class="form-step" *ngIf="currentStep === 3">
+        <h2 class="step-title">PERFIL ACADEMICO</h2>
+        
+        <!-- Carrera -->
+        <div class="form-group">
+          <label for="carrera" class="form-label">CARRERA</label>
+          <div class="input-container select-container">
+            <select
+              id="carrera"
+              [(ngModel)]="form.carrera"
+              name="carrera"
+              class="form-input form-select"
+              [disabled]="isLoading"
+            >
+              <option value="">Selecciona tu carrera</option>
+              <option *ngFor="let c of carreras" [value]="c">{{ c }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Semestre -->
+        <div class="form-group">
+          <label for="semestre" class="form-label">SEMESTRE ACTUAL</label>
+          <div class="input-container">
+            <input
+              type="number"
+              id="semestre"
+              [(ngModel)]="form.semestre"
+              name="semestre"
+              class="form-input"
+              min="1"
+              max="12"
+              [disabled]="isLoading"
+            >
+            <span class="input-icon">SEM</span>
+          </div>
+        </div>
+
+        <!-- Motivación -->
+        <div class="form-group">
+          <label for="motivacion" class="form-label">MOTIVACION</label>
+          <textarea
+            id="motivacion"
+            [(ngModel)]="form.motivacion"
+            name="motivacion"
+            class="form-input form-textarea"
+            placeholder="Cuentanos por que quieres unirte al semillero XAE..."
+            rows="4"
+            [disabled]="isLoading"
+          ></textarea>
+          <span class="form-hint">Min. 50 caracteres ({{ form.motivacion.length }}/50)</span>
+        </div>
+
+        <!-- Términos y condiciones -->
+        <div class="form-options">
+          <label class="checkbox-container">
+            <input
+              type="checkbox"
+              [(ngModel)]="form.aceptaTerminos"
+              name="aceptaTerminos"
+              [disabled]="isLoading"
+            >
+            <span class="checkmark"></span>
+            <span class="checkbox-label">
+              Acepto los <a href="#" class="link">terminos y condiciones</a> y el 
+              <a href="#" class="link">tratamiento de datos</a>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Botones de navegación -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="prevStep()"
+          *ngIf="currentStep > 1"
+          [disabled]="isLoading"
+        >
+          <span class="btn-arrow">&larr;</span> ANTERIOR
+        </button>
+        
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="nextStep()"
+          *ngIf="currentStep < totalSteps"
+          [disabled]="isLoading"
+        >
+          SIGUIENTE <span class="btn-arrow">&rarr;</span>
+        </button>
+
+        <button
+          type="submit"
+          class="btn-submit"
+          *ngIf="currentStep === totalSteps"
+          [disabled]="isLoading"
+          [class.loading]="isLoading"
+        >
+          <span class="btn-text" *ngIf="!isLoading">ENVIAR SOLICITUD</span>
+          <span class="btn-loading" *ngIf="isLoading">
+            <span class="spinner"></span>
+            ENVIANDO...
+          </span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Link a login -->
+    <div class="register-footer">
+      <p>Ya tienes una cuenta?</p>
+      <a routerLink="/login" class="login-link">Iniciar sesion</a>
+    </div>
+
+    <!-- Decoración -->
+    <div class="corner-decoration top-left"></div>
+    <div class="corner-decoration top-right"></div>
+    <div class="corner-decoration bottom-left"></div>
+    <div class="corner-decoration bottom-right"></div>
+  </div>
+
+  <!-- Link para volver -->
+  <a routerLink="/" class="back-link">
+    <span class="back-arrow">&larr;</span>
+    Volver al inicio
+  </a>
+</div>

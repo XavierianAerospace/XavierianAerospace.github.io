@@ -1,0 +1,811 @@
+// ============================================
+// MEMBERS COMPONENT - XAE Aerospace Theme
+// ============================================
+
+// Variables
+$bg-dark: #0a0a0f;
+$bg-card: #1a1a2e;
+$bg-card-hover: #222240;
+$cyan: #00ffff;
+$cyan-dim: rgba(0, 255, 255, 0.3);
+$amber: #ffaa00;
+$amber-dim: rgba(255, 170, 0, 0.3);
+$green: #00ff88;
+$green-dim: rgba(0, 255, 136, 0.3);
+$red: #ff4444;
+$purple: #aa66ff;
+$purple-dim: rgba(170, 102, 255, 0.3);
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.7);
+$text-muted: rgba(255, 255, 255, 0.4);
+$border-color: #333344;
+
+// Fuentes
+$font-display: 'Orbitron', monospace;
+$font-mono: 'Roboto Mono', monospace;
+$font-body: 'Montserrat', sans-serif;
+
+.members-container {
+  min-height: 100vh;
+  background: $bg-dark;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+
+  // Móviles grandes (576px-767px): tipografía reducida
+  @media (min-width: 576px) and (max-width: 767px) {
+    padding: 1.5rem;
+  }
+
+  // Móviles pequeños (≤575px)
+  @media (max-width: 575px) {
+    padding: 1rem;
+  }
+}
+
+// ============================================
+// Background Effects
+// ============================================
+.background-effects {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.scanlines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  animation: scanline-move 8s linear infinite;
+}
+
+@keyframes scanline-move {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(4px); }
+}
+
+// ============================================
+// Header
+// ============================================
+.members-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 2rem;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.title-section {
+  flex: 1;
+  min-width: 280px;
+}
+
+.subtitle-tag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $cyan;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.page-title {
+  font-family: $font-display;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: $text-primary;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 0 20px $cyan-dim;
+  letter-spacing: 4px;
+}
+
+.page-description {
+  font-family: $font-body;
+  font-size: 1rem;
+  color: $text-secondary;
+  margin: 0;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+// Stats Section
+.stats-section {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  min-width: 80px;
+
+  &.stat-active {
+    border-color: $green-dim;
+    .stat-value { color: $green; }
+  }
+
+  &.stat-leader {
+    border-color: $amber-dim;
+    .stat-value { color: $amber; }
+  }
+
+  &.stat-member {
+    border-color: $cyan-dim;
+    .stat-value { color: $cyan; }
+  }
+}
+
+.stat-value {
+  font-family: $font-display;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $text-primary;
+  display: block;
+}
+
+.stat-label {
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  color: $text-muted;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+// Header Line
+.header-line {
+  margin-top: 2rem;
+  height: 2px;
+  background: linear-gradient(90deg, $cyan, transparent 70%);
+  position: relative;
+}
+
+.line-glow {
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 100px;
+  height: 10px;
+  background: $cyan;
+  filter: blur(8px);
+  opacity: 0.5;
+  animation: glow-slide 3s ease-in-out infinite;
+}
+
+@keyframes glow-slide {
+  0%, 100% { left: 0; opacity: 0.5; }
+  50% { left: calc(100% - 100px); opacity: 0.8; }
+}
+
+// ============================================
+// Filters Section
+// ============================================
+.filters-section {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 2rem;
+}
+
+.filters-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid $border-color;
+  border-radius: 8px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &.search-group {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+.filter-label {
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  color: $text-muted;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-icon {
+  color: $cyan;
+}
+
+.filter-input,
+.filter-select {
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  color: $text-primary;
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $cyan;
+    box-shadow: 0 0 10px $cyan-dim;
+  }
+
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+.filter-select {
+  min-width: 160px;
+  cursor: pointer;
+
+  option {
+    background: $bg-dark;
+    color: $text-primary;
+  }
+}
+
+.clear-filters-btn {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: 1px solid $amber;
+  color: $amber;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: $amber;
+    color: $bg-dark;
+  }
+}
+
+.results-count {
+  margin-top: 1rem;
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  color: $text-muted;
+}
+
+.count-number {
+  color: $cyan;
+  font-weight: 600;
+}
+
+// ============================================
+// Members Grid - Columnas según spec
+// ============================================
+.members-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  
+  // Tablets (768px-991px): 3 columnas
+  @media (min-width: 768px) and (max-width: 991px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  // Móviles grandes (576px-767px): 2 columnas
+  @media (min-width: 576px) and (max-width: 767px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  // Móviles pequeños (≤575px): 1 columna (cards apiladas)
+  @media (max-width: 575px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ============================================
+// Member Card
+// ============================================
+.member-card {
+  position: relative;
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  opacity: 0;
+  animation: card-enter 0.5s ease forwards;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $cyan;
+    background: $bg-card-hover;
+    box-shadow: 
+      0 8px 32px rgba(0, 255, 255, 0.1),
+      0 0 0 1px rgba(0, 255, 255, 0.1);
+
+    .card-glow {
+      opacity: 1;
+    }
+
+    .member-avatar .avatar-placeholder {
+      border-color: $cyan;
+      box-shadow: 0 0 20px $cyan-dim;
+    }
+  }
+
+  &.inactive {
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+.card-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.05);
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Avatar
+.member-avatar {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid $border-color;
+  }
+
+  .avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $bg-card 0%, rgba(0, 255, 255, 0.1) 100%);
+    border: 2px solid $border-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: $font-display;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $cyan;
+    transition: all 0.3s ease;
+  }
+
+  .avatar-status {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $text-muted;
+    border: 3px solid $bg-card;
+
+    &.active {
+      background: $green;
+      box-shadow: 0 0 8px $green-dim;
+    }
+  }
+}
+
+// Member Info
+.member-info {
+  text-align: center;
+}
+
+// Role Badge
+.role-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+
+  &[data-role="admin"] {
+    background: rgba(255, 68, 68, 0.15);
+    color: $red;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+  }
+
+  &[data-role="leader"] {
+    background: $amber-dim;
+    color: $amber;
+    border: 1px solid $amber;
+  }
+
+  &[data-role="member"] {
+    background: $cyan-dim;
+    color: $cyan;
+    border: 1px solid $cyan;
+  }
+
+  &[data-role="collaborator"] {
+    background: $purple-dim;
+    color: $purple;
+    border: 1px solid $purple;
+  }
+}
+
+.member-name {
+  font-family: $font-display;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: $text-primary;
+  margin: 0 0 0.25rem 0;
+}
+
+.member-username {
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  color: $cyan;
+  margin: 0 0 0.75rem 0;
+}
+
+.member-bio {
+  font-family: $font-body;
+  font-size: 0.85rem;
+  color: $text-secondary;
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Expertise Tags
+.member-expertise {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.expertise-tag {
+  padding: 0.2rem 0.5rem;
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  color: $text-muted;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: $cyan;
+    border-color: $cyan;
+  }
+}
+
+.expertise-more {
+  padding: 0.2rem 0.5rem;
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  color: $cyan;
+}
+
+// Projects
+.member-projects {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.projects-label {
+  color: $text-muted;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.projects-list {
+  color: $text-secondary;
+  line-height: 1.4;
+}
+
+// Social Links
+.member-social {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.social-link {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid $border-color;
+  color: $text-muted;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+
+    &.github {
+      color: #fff;
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &.linkedin {
+      color: #0077b5;
+      border-color: #0077b5;
+      background: rgba(0, 119, 181, 0.1);
+    }
+
+    &.twitter {
+      color: #fff;
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+// ============================================
+// Loading State
+// ============================================
+.loading-state {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 2rem;
+}
+
+.loader {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.loader-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  
+  &:nth-child(1) {
+    border-top-color: $cyan;
+    animation: spin 1s linear infinite;
+  }
+  
+  &:nth-child(2) {
+    width: 70%;
+    height: 70%;
+    top: 15%;
+    left: 15%;
+    border-right-color: $amber;
+    animation: spin 1.5s linear infinite reverse;
+  }
+  
+  &:nth-child(3) {
+    width: 40%;
+    height: 40%;
+    top: 30%;
+    left: 30%;
+    border-bottom-color: $cyan;
+    animation: spin 2s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  color: $cyan;
+  letter-spacing: 3px;
+  animation: text-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes text-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+// ============================================
+// Error State
+// ============================================
+.error-state {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 1rem;
+}
+
+.error-icon {
+  font-size: 3rem;
+  color: $red;
+  animation: error-pulse 1s ease-in-out infinite;
+}
+
+@keyframes error-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.error-text {
+  font-family: $font-mono;
+  font-size: 1rem;
+  color: $red;
+  text-align: center;
+}
+
+.retry-btn {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  padding: 0.75rem 2rem;
+  background: transparent;
+  border: 1px solid $cyan;
+  color: $cyan;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+  
+  &:hover {
+    background: $cyan;
+    color: $bg-dark;
+    box-shadow: 0 0 20px $cyan-dim;
+  }
+}
+
+// ============================================
+// Empty State
+// ============================================
+.empty-state {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 0.5rem;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  opacity: 0.3;
+}
+
+.empty-text {
+  font-family: $font-display;
+  font-size: 1.25rem;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.empty-subtext {
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  color: $text-muted;
+  margin: 0 0 1rem 0;
+}
+
+// ============================================
+// Footer
+// ============================================
+.members-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  text-align: center;
+}
+
+.footer-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $cyan-dim, transparent);
+  margin-bottom: 1.5rem;
+}
+
+.footer-text {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $text-muted;
+  letter-spacing: 2px;
+}
+
+.blink {
+  animation: blink 1s step-start infinite;
+  color: $cyan;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}

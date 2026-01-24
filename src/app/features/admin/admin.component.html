@@ -1,0 +1,70 @@
+<div class="admin-page">
+  <!-- Header -->
+  <header class="admin-header">
+    <h1 class="page-title">PANEL DE ADMINISTRACION</h1>
+    <p class="page-subtitle">Gestion del sistema XAE</p>
+  </header>
+
+  <!-- Stats Grid -->
+  <section class="stats-section">
+    <div class="stat-card">
+      <span class="stat-icon">&#128100;</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.totalUsers }}</span>
+        <span class="stat-label">Usuarios</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">&#128188;</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.activeProjects }}</span>
+        <span class="stat-label">Proyectos Activos</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">&#9744;</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.pendingTasks }}</span>
+        <span class="stat-label">Tareas Pendientes</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">&#127912;</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.printerQueue }}</span>
+        <span class="stat-label">Cola Impresora</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Actions -->
+  <section class="actions-section">
+    <h2 class="section-title">ACCIONES RAPIDAS</h2>
+    <div class="actions-grid">
+      <button class="action-card" *ngFor="let action of quickActions">
+        <span class="action-icon" [innerHTML]="action.icon"></span>
+        <span class="action-label">{{ action.label }}</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Recent Activity -->
+  <section class="activity-section">
+    <h2 class="section-title">ACTIVIDAD RECIENTE</h2>
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let activity of recentActivity">
+        <span class="activity-dot" [class]="'type-' + activity.type"></span>
+        <div class="activity-content">
+          <p class="activity-message">{{ activity.message }}</p>
+          <span class="activity-time">{{ activity.time }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Banner -->
+  <div class="info-banner">
+    <span class="info-icon">&#9432;</span>
+    <p>Panel de administracion en modo demo. Las funcionalidades completas estaran disponibles cuando se conecte el servidor backend.</p>
+  </div>
+</div>

@@ -1,0 +1,203 @@
+<div class="profile-page">
+  <!-- Header -->
+  <header class="profile-header">
+    <h1 class="page-title">MI PERFIL</h1>
+  </header>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading && !isEditing">
+    <div class="spinner"></div>
+    <p>Cargando perfil...</p>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="profile-card" *ngIf="currentUser && !isLoading">
+    <!-- Avatar Section -->
+    <div class="avatar-section">
+      <div class="avatar-container">
+        <img 
+          *ngIf="currentUser.profile?.avatarUrl" 
+          [src]="currentUser.profile?.avatarUrl" 
+          [alt]="currentUser.profile?.fullName || currentUser.username"
+          class="avatar-image"
+        >
+        <div *ngIf="!currentUser.profile?.avatarUrl" class="avatar-placeholder">
+          {{ getUserInitials() }}
+        </div>
+      </div>
+      <div class="user-info">
+        <h2 class="user-name">{{ currentUser.profile?.fullName || currentUser.username }}</h2>
+        <span class="user-role" [class]="'role-' + currentUser.role">
+          {{ getRoleLabel(currentUser.role) }}
+        </span>
+        <p class="user-email">{{ currentUser.email }}</p>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-row">
+      <div class="mini-stat">
+        <span class="mini-stat-value">{{ userStats.projectsCount }}</span>
+        <span class="mini-stat-label">Proyectos</span>
+      </div>
+      <div class="mini-stat">
+        <span class="mini-stat-value">{{ userStats.tasksCompleted }}</span>
+        <span class="mini-stat-label">Completadas</span>
+      </div>
+      <div class="mini-stat">
+        <span class="mini-stat-value">{{ userStats.tasksInProgress }}</span>
+        <span class="mini-stat-label">En Progreso</span>
+      </div>
+      <div class="mini-stat">
+        <span class="mini-stat-value">{{ userStats.totalTasks }}</span>
+        <span class="mini-stat-label">Total Tareas</span>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Profile Details (View Mode) -->
+    <div class="profile-details" *ngIf="!isEditing">
+      <div class="detail-group">
+        <label class="detail-label">NOMBRE COMPLETO</label>
+        <p class="detail-value">{{ currentUser.profile?.fullName || 'No especificado' }}</p>
+      </div>
+
+      <div class="detail-group">
+        <label class="detail-label">BIOGRAFIA</label>
+        <p class="detail-value bio">{{ currentUser.profile?.bio || 'Sin biografia' }}</p>
+      </div>
+
+      <div class="detail-group">
+        <label class="detail-label">HABILIDADES</label>
+        <div class="skills-list" *ngIf="currentUser.profile?.expertise?.length">
+          <span class="skill-tag" *ngFor="let skill of currentUser.profile?.expertise">
+            {{ skill }}
+          </span>
+        </div>
+        <p class="detail-value" *ngIf="!currentUser.profile?.expertise?.length">
+          No se han agregado habilidades
+        </p>
+      </div>
+
+      <div class="detail-group">
+        <label class="detail-label">MIEMBRO DESDE</label>
+        <p class="detail-value">{{ currentUser.createdAt | date:'longDate' }}</p>
+      </div>
+
+      <button class="btn-edit" (click)="toggleEdit()">
+        <span class="btn-icon">&#9998;</span> EDITAR PERFIL
+      </button>
+    </div>
+
+    <!-- Profile Edit Form -->
+    <form class="profile-form" *ngIf="isEditing" (ngSubmit)="saveProfile()">
+      <div class="form-group">
+        <label for="fullName" class="form-label">NOMBRE COMPLETO</label>
+        <input
+          type="text"
+          id="fullName"
+          [(ngModel)]="editForm.fullName"
+          name="fullName"
+          class="form-input"
+          placeholder="Tu nombre completo"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="bio" class="form-label">BIOGRAFIA</label>
+        <textarea
+          id="bio"
+          [(ngModel)]="editForm.bio"
+          name="bio"
+          class="form-input form-textarea"
+          placeholder="Cuentanos sobre ti..."
+          rows="4"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="expertise" class="form-label">HABILIDADES</label>
+        <input
+          type="text"
+          id="expertise"
+          [(ngModel)]="editForm.expertise"
+          name="expertise"
+          class="form-input"
+          placeholder="CAD, Python, Electronica... (separadas por coma)"
+        >
+        <span class="form-hint">Separa las habilidades con comas</span>
+      </div>
+
+      <div class="form-actions">
+        <button 
+          type="button" 
+          class="btn-cancel" 
+          (click)="toggleEdit()"
+        >
+          CANCELAR
+        </button>
+        <button 
+          type="submit" 
+          class="btn-save"
+        >
+          GUARDAR CAMBIOS
+        </button>
+      </div>
+    </form>
+
+    <!-- Corner decorations -->
+    <div class="corner-decoration top-left"></div>
+    <div class="corner-decoration top-right"></div>
+    <div class="corner-decoration bottom-left"></div>
+    <div class="corner-decoration bottom-right"></div>
+  </div>
+
+  <!-- User Projects Section -->
+  <div class="projects-section" *ngIf="currentUser && !isLoading && userProjects.length > 0">
+    <h3 class="section-title">MIS PROYECTOS ACTIVOS</h3>
+    <div class="projects-grid">
+      <div class="project-mini-card" *ngFor="let project of userProjects">
+        <div class="project-mini-header">
+          <span class="project-status" [class]="'status-' + project.status">
+            {{ project.status === 'active' ? 'Activo' : 'Planificacion' }}
+          </span>
+        </div>
+        <h4 class="project-mini-name">{{ project.name }}</h4>
+        <div class="project-mini-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="project.stats?.progress || 0"></div>
+          </div>
+          <span class="progress-text">{{ project.stats?.progress || 0 }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Info -->
+  <div class="account-section" *ngIf="currentUser && !isLoading">
+    <h3 class="section-title">INFORMACION DE CUENTA</h3>
+    
+    <div class="account-info">
+      <div class="info-row">
+        <span class="info-label">Username:</span>
+        <span class="info-value">{{ currentUser.username }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Email:</span>
+        <span class="info-value">{{ currentUser.email }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Estado:</span>
+        <span class="info-value status-active">Activo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Banner -->
+  <div class="info-banner">
+    <span class="info-icon">&#9432;</span>
+    <p>Datos cargados desde MockDataService. En produccion se conectara al servidor backend.</p>
+  </div>
+</div>

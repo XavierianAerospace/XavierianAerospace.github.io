@@ -11,8 +11,8 @@
         Desarrollando el futuro de la exploración espacial desde la Pontificia Universidad Javeriana
       </p>
       <div class="hero-actions">
-        <button class="btn-primary">Explorar Proyectos</button>
-        <button class="btn-secondary">Únete al Semillero</button>
+        <a routerLink="/proyectos" class="btn-primary">Explorar Proyectos</a>
+        <a routerLink="/integrantes" class="btn-secondary">Conoce al Equipo</a>
       </div>
     </div>
     <div class="hero-scanlines"></div>
@@ -48,12 +48,73 @@
       <div class="section-border"></div>
       <p class="section-subtitle">Conoce los proyectos más recientes del semillero</p>
       
-      <div class="projects-grid ">
+      <!-- Loading state -->
+      <div class="projects-grid" *ngIf="isLoading">
+        <div class="project-placeholder loading-placeholder" *ngFor="let i of [1,2,3]">
+          <div class="placeholder-shimmer"></div>
+        </div>
+      </div>
+      
+      <!-- Proyectos reales -->
+      <div class="projects-grid" *ngIf="!isLoading && featuredProjects.length > 0">
+        <a 
+          *ngFor="let project of featuredProjects" 
+          [routerLink]="['/proyectos', project.id]"
+          class="project-card">
+          
+          <!-- Status badge -->
+          <div class="project-status" [ngClass]="getStatusClass(project.status)">
+            {{ getStatusLabel(project.status) }}
+          </div>
+          
+          <!-- Project image placeholder -->
+          <div class="project-image">
+            <img 
+              [src]="'https://picsum.photos/seed/' + project.id + '/400/250'" 
+              [alt]="project.name"
+              loading="lazy">
+            <div class="image-overlay"></div>
+          </div>
+          
+          <!-- Project info -->
+          <div class="project-info">
+            <h3 class="project-name">{{ project.name }}</h3>
+            <p class="project-description">{{ truncateDescription(project.description) }}</p>
+            
+            <!-- Tags -->
+            <div class="project-tags">
+              <span class="tag" *ngFor="let tag of project.tags.slice(0, 3)">{{ tag }}</span>
+            </div>
+            
+            <!-- Progress bar -->
+            <div class="project-progress" *ngIf="project.stats">
+              <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="project.stats.progress"></div>
+              </div>
+              <span class="progress-text">{{ project.stats.progress }}% completado</span>
+            </div>
+          </div>
+          
+          <!-- Hover effect -->
+          <div class="card-glow"></div>
+        </a>
+      </div>
+      
+      <!-- Empty state -->
+      <div class="projects-grid" *ngIf="!isLoading && featuredProjects.length === 0">
         <div class="project-placeholder" *ngFor="let i of [1,2,3]">
-          <div class="placeholder-icon">img</div>
+          <div class="placeholder-icon">🚀</div>
           <h3>Proyecto {{ i }}</h3>
           <p>Descripción del proyecto disponible próximamente</p>
         </div>
+      </div>
+      
+      <!-- Ver todos button -->
+      <div class="view-all-container" *ngIf="!isLoading && featuredProjects.length > 0">
+        <a routerLink="/proyectos" class="btn-view-all">
+          Ver todos los proyectos
+          <span class="arrow">→</span>
+        </a>
       </div>
     </div>
   </section>

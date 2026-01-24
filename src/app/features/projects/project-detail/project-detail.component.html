@@ -1,0 +1,215 @@
+<div class="project-detail-container" (keydown)="onKeydown($event)" tabindex="0">
+  
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Cargando proyecto...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="errorMessage && !isLoading">
+    <div class="error-icon">!</div>
+    <h2>{{ errorMessage }}</h2>
+    <button class="btn-primary" (click)="goBack()">
+      Volver a Proyectos
+    </button>
+  </div>
+
+  <!-- Project Content -->
+  <div class="project-content" *ngIf="project && !isLoading">
+    
+    <!-- Header -->
+    <header class="project-header">
+      <button class="btn-back" (click)="goBack()">
+        <span class="back-arrow">&larr;</span>
+        <span>Volver a Proyectos</span>
+      </button>
+      
+      <div class="header-content">
+        <div class="title-section">
+          <h1 class="project-title">{{ project.name }}</h1>
+          <span class="project-status" [ngClass]="getStatusClass(project.status)">
+            {{ getStatusLabel(project.status) }}
+          </span>
+        </div>
+        
+        <div class="project-tags">
+          <span class="tag" *ngFor="let tag of project.tags">{{ tag }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="content-grid">
+      
+      <!-- Left Column - Main Info -->
+      <div class="main-column">
+        
+        <!-- Description Section -->
+        <section class="section description-section">
+          <h2 class="section-title">
+            <span class="title-icon">[ ]</span>
+            Descripción
+          </h2>
+          <div class="section-border"></div>
+          <p class="project-description">{{ project.description }}</p>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section gallery-section">
+          <h2 class="section-title">
+            <span class="title-icon">[ ]</span>
+            Galería del Proyecto
+          </h2>
+          <div class="section-border"></div>
+          
+          <div class="gallery-grid">
+            <div 
+              class="gallery-item" 
+              *ngFor="let image of galleryImages; let i = index"
+              (click)="openGallery(i)">
+              <img [src]="image.url" [alt]="image.caption" loading="lazy">
+              <div class="gallery-overlay">
+                <span class="zoom-icon">+</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tasks Section -->
+        <section class="section tasks-section" *ngIf="projectTasks.length > 0">
+          <h2 class="section-title">
+            <span class="title-icon">[ ]</span>
+            Tareas del Proyecto
+          </h2>
+          <div class="section-border"></div>
+          
+          <div class="tasks-list">
+            <div class="task-item" *ngFor="let task of projectTasks">
+              <div class="task-header">
+                <span class="task-status" [ngClass]="getTaskStatusClass(task.status)">
+                  {{ getTaskStatusLabel(task.status) }}
+                </span>
+                <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
+                  {{ task.priority | uppercase }}
+                </span>
+              </div>
+              <h3 class="task-title">{{ task.title }}</h3>
+              <p class="task-description">{{ task.description }}</p>
+              <div class="task-meta">
+                <span *ngIf="task.dueDate">
+                  Fecha límite: {{ formatDate(task.dueDate) }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column - Sidebar -->
+      <aside class="sidebar-column">
+        
+        <!-- Progress Section -->
+        <section class="section progress-section">
+          <h3 class="sidebar-title">Progreso</h3>
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div 
+                class="progress-fill" 
+                [style.width.%]="project.stats?.progress || 0">
+              </div>
+            </div>
+            <span class="progress-text">{{ project.stats?.progress || 0 }}%</span>
+          </div>
+          
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value">{{ project.stats?.totalTasks || 0 }}</span>
+              <span class="stat-label">Tareas Totales</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">{{ project.stats?.completedTasks || 0 }}</span>
+              <span class="stat-label">Completadas</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">{{ project.stats?.totalMembers || 0 }}</span>
+              <span class="stat-label">Miembros</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dates Section -->
+        <section class="section dates-section">
+          <h3 class="sidebar-title">Fechas</h3>
+          <div class="date-item">
+            <span class="date-label">Inicio:</span>
+            <span class="date-value">{{ formatDate(project.startDate) }}</span>
+          </div>
+          <div class="date-item">
+            <span class="date-label">Fin estimado:</span>
+            <span class="date-value">{{ formatDate(project.endDate) }}</span>
+          </div>
+          <div class="date-item">
+            <span class="date-label">Última actualización:</span>
+            <span class="date-value">{{ formatDate(project.updatedAt) }}</span>
+          </div>
+        </section>
+
+        <!-- Repository Link -->
+        <section class="section repo-section" *ngIf="project.repositoryUrl">
+          <h3 class="sidebar-title">Repositorio</h3>
+          <a 
+            [href]="project.repositoryUrl" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="repo-link">
+            <span class="repo-icon">&#128193;</span>
+            Ver en GitHub
+          </a>
+        </section>
+
+        <!-- Members Section -->
+        <section class="section members-section">
+          <h3 class="sidebar-title">Equipo del Proyecto</h3>
+          
+          <div class="members-list" *ngIf="projectMembers.length > 0; else noMembers">
+            <div class="member-item" *ngFor="let member of projectMembers">
+              <img 
+                [src]="member.avatarUrl" 
+                [alt]="member.fullName"
+                class="member-avatar"
+                loading="lazy">
+              <div class="member-info">
+                <span class="member-name">{{ member.fullName }}</span>
+                <span class="member-role">{{ member.role | titlecase }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <ng-template #noMembers>
+            <p class="no-members">Información de miembros no disponible</p>
+          </ng-template>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Gallery Modal -->
+  <div class="gallery-modal" *ngIf="isGalleryOpen" (click)="closeGallery()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeGallery()">&times;</button>
+      <button class="modal-nav prev" (click)="prevImage()">&larr;</button>
+      <button class="modal-nav next" (click)="nextImage()">&rarr;</button>
+      
+      <img 
+        [src]="galleryImages[selectedImageIndex]?.url" 
+        [alt]="galleryImages[selectedImageIndex]?.caption"
+        class="modal-image">
+      
+      <div class="modal-caption">
+        <span class="image-counter">{{ selectedImageIndex + 1 }} / {{ galleryImages.length }}</span>
+        <p>{{ galleryImages[selectedImageIndex]?.caption }}</p>
+      </div>
+    </div>
+  </div>
+</div>

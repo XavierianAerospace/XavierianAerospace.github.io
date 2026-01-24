@@ -1,0 +1,231 @@
+<div class="members-container">
+  <!-- Efecto de fondo -->
+  <div class="background-effects">
+    <div class="grid-overlay"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Header de la página -->
+  <header class="members-header">
+    <div class="header-content">
+      <div class="title-section">
+        <span class="subtitle-tag">&lt;XAE_CREW/&gt;</span>
+        <h1 class="page-title">INTEGRANTES</h1>
+        <p class="page-description">
+          Conoce al equipo del Semillero Xavierian Aerospace Engineering
+        </p>
+      </div>
+      
+      <!-- Estadísticas -->
+      <div class="stats-section">
+        <div class="stat-item">
+          <span class="stat-value">{{ members.length }}</span>
+          <span class="stat-label">TOTAL</span>
+        </div>
+        <div class="stat-item stat-active">
+          <span class="stat-value">{{ countByStatus('active') }}</span>
+          <span class="stat-label">ACTIVOS</span>
+        </div>
+        <div class="stat-item stat-leader">
+          <span class="stat-value">{{ countByRole('leader') }}</span>
+          <span class="stat-label">LÍDERES</span>
+        </div>
+        <div class="stat-item stat-member">
+          <span class="stat-value">{{ countByRole('member') }}</span>
+          <span class="stat-label">MIEMBROS</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Línea decorativa -->
+    <div class="header-line">
+      <div class="line-glow"></div>
+    </div>
+  </header>
+
+  <!-- Sección de filtros -->
+  <section class="filters-section" *ngIf="!isLoading && !errorMessage">
+    <div class="filters-container">
+      <!-- Búsqueda -->
+      <div class="filter-group search-group">
+        <label class="filter-label">
+          <span class="label-icon">&#9906;</span>
+          BUSCAR
+        </label>
+        <input 
+          type="text" 
+          class="filter-input"
+          placeholder="Nombre, usuario o descripción..."
+          [(ngModel)]="searchTerm"
+          (input)="onSearchChange()">
+      </div>
+
+      <!-- Filtro por rol -->
+      <div class="filter-group">
+        <label class="filter-label">ROL</label>
+        <select 
+          class="filter-select"
+          [(ngModel)]="selectedRole"
+          (change)="onRoleChange()">
+          <option *ngFor="let role of roles" [value]="role.value">
+            {{ role.label }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Filtro por expertise -->
+      <div class="filter-group">
+        <label class="filter-label">EXPERTISE</label>
+        <select 
+          class="filter-select"
+          [(ngModel)]="selectedExpertise"
+          (change)="onExpertiseChange()">
+          <option value="all">Todas las áreas</option>
+          <option *ngFor="let area of expertiseAreas" [value]="area">
+            {{ area }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Botón limpiar filtros -->
+      <button 
+        class="clear-filters-btn"
+        *ngIf="searchTerm || selectedRole !== 'all' || selectedExpertise !== 'all'"
+        (click)="clearFilters()">
+        LIMPIAR
+      </button>
+    </div>
+
+    <!-- Contador de resultados -->
+    <div class="results-count">
+      <span class="count-number">{{ filteredMembers.length }}</span>
+      <span class="count-label">
+        {{ filteredMembers.length === 1 ? 'integrante encontrado' : 'integrantes encontrados' }}
+      </span>
+    </div>
+  </section>
+
+  <!-- Estado de carga -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loader">
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+    </div>
+    <p class="loading-text">CARGANDO TRIPULACIÓN...</p>
+  </div>
+
+  <!-- Estado de error -->
+  <div class="error-state" *ngIf="errorMessage && !isLoading">
+    <div class="error-icon">&#9888;</div>
+    <p class="error-text">{{ errorMessage }}</p>
+    <button class="retry-btn" (click)="loadMembers()">
+      REINTENTAR
+    </button>
+  </div>
+
+  <!-- Grid de miembros -->
+  <main class="members-grid" *ngIf="!isLoading && !errorMessage">
+    <div 
+      *ngFor="let member of filteredMembers; let i = index"
+      class="member-card"
+      [class.inactive]="member.status === 'inactive'"
+      [style.animation-delay]="(i * 0.08) + 's'"
+      (click)="onMemberClick(member)">
+      
+      <!-- Avatar -->
+      <div class="member-avatar">
+        <img *ngIf="member.avatarUrl" [src]="member.avatarUrl" [alt]="member.fullName">
+        <div *ngIf="!member.avatarUrl" class="avatar-placeholder">
+          {{ getInitials(member.fullName) }}
+        </div>
+        <div class="avatar-status" [class.active]="member.status === 'active'"></div>
+      </div>
+
+      <!-- Información del miembro -->
+      <div class="member-info">
+        <!-- Rol badge -->
+        <span class="role-badge" [attr.data-role]="member.role">
+          {{ getRoleLabel(member.role) }}
+        </span>
+
+        <!-- Nombre -->
+        <h3 class="member-name">{{ member.fullName }}</h3>
+
+        <!-- Username -->
+        <p class="member-username">&#64;{{ member.username }}</p>
+
+        <!-- Bio -->
+        <p class="member-bio" *ngIf="member.bio">{{ member.bio }}</p>
+
+        <!-- Expertise tags -->
+        <div class="member-expertise">
+          <span class="expertise-tag" *ngFor="let exp of member.expertise.slice(0, 3)">
+            {{ exp }}
+          </span>
+          <span class="expertise-more" *ngIf="member.expertise.length > 3">
+            +{{ member.expertise.length - 3 }}
+          </span>
+        </div>
+
+        <!-- Proyectos -->
+        <div class="member-projects">
+          <span class="projects-label">PROYECTOS:</span>
+          <span class="projects-list">{{ member.projects.join(', ') }}</span>
+        </div>
+
+        <!-- Enlaces sociales -->
+        <div class="member-social" *ngIf="member.socialLinks">
+          <a 
+            *ngIf="member.socialLinks.github" 
+            class="social-link github"
+            (click)="onSocialClick($event, member.socialLinks.github)"
+            title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/>
+            </svg>
+          </a>
+          <a 
+            *ngIf="member.socialLinks.linkedin" 
+            class="social-link linkedin"
+            (click)="onSocialClick($event, member.socialLinks.linkedin)"
+            title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a 
+            *ngIf="member.socialLinks.twitter" 
+            class="social-link twitter"
+            (click)="onSocialClick($event, member.socialLinks.twitter)"
+            title="Twitter/X">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Efecto de borde brillante -->
+      <div class="card-glow"></div>
+    </div>
+  </main>
+
+  <!-- Estado vacío -->
+  <div class="empty-state" *ngIf="!isLoading && !errorMessage && filteredMembers.length === 0">
+    <div class="empty-icon">&#128075;</div>
+    <p class="empty-text">No se encontraron integrantes</p>
+    <p class="empty-subtext">Intenta ajustar los filtros de búsqueda</p>
+    <button class="retry-btn" (click)="clearFilters()">
+      LIMPIAR FILTROS
+    </button>
+  </div>
+
+  <!-- Footer decorativo -->
+  <footer class="members-footer">
+    <div class="footer-line"></div>
+    <p class="footer-text">
+      <span class="blink">&gt;</span> REGISTRO DE TRIPULACIÓN XAE v1.0
+    </p>
+  </footer>
+</div>

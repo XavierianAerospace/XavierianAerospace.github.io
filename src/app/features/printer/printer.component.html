@@ -1,0 +1,168 @@
+<div class="printer-page">
+  <!-- Header -->
+  <header class="printer-header">
+    <h1 class="page-title">IMPRESORA 3D</h1>
+    <p class="page-subtitle">Sistema de reservas del semillero</p>
+  </header>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Cargando información de la impresora...</p>
+  </div>
+
+  <!-- Printer Status Card -->
+  <section class="status-section" *ngIf="!isLoading && printerInfo">
+    <div class="status-card">
+      <div class="printer-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l4.59-4.58L18 11l-6 6z"/>
+        </svg>
+      </div>
+      <div class="printer-info">
+        <h2 class="printer-name">{{ printerInfo.name }}</h2>
+        <span class="printer-model">{{ printerInfo.model }}</span>
+        <span class="printer-status" [class]="'status-' + printerInfo.status">
+          {{ getStatusLabel(printerInfo.status) }}
+        </span>
+      </div>
+      <div class="printer-details">
+        <div class="detail-item">
+          <span class="detail-label">Ubicación</span>
+          <span class="detail-value">{{ printerInfo.location }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Volumen de impresión</span>
+          <span class="detail-value">{{ printerInfo.maxPrintSize || '220x220x250 mm' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Materiales</span>
+          <span class="detail-value">{{ printerInfo.materials.join(', ') || 'PLA, PETG' }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <div class="content-grid" *ngIf="!isLoading">
+    <!-- Calendar Section -->
+    <section class="calendar-section">
+      <h2 class="section-title">HORARIOS DISPONIBLES</h2>
+      
+      <div class="calendar-grid">
+        <div class="day-column" *ngFor="let day of weekSchedule">
+          <div class="day-header" [class.today]="isToday(day.date)">
+            <span class="day-name">{{ getDayName(day.date) }}</span>
+            <span class="day-date">{{ day.date.getDate() }}</span>
+          </div>
+          <div class="slots-list">
+            <button 
+              *ngFor="let slot of day.slots"
+              class="time-slot"
+              [class.available]="slot.available"
+              [class.unavailable]="!slot.available"
+              [class.selected]="selectedSlot === slot"
+              [disabled]="!slot.available"
+              (click)="selectSlot(day, slot)"
+              [title]="!slot.available ? getSlotReservedBy(slot) : 'Disponible'"
+            >
+              <span class="slot-time">{{ slot.time }}</span>
+              <span class="slot-status" *ngIf="!slot.available">{{ getSlotReservedBy(slot) }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation Form -->
+    <section class="reservation-section">
+      <h2 class="section-title">NUEVA RESERVA</h2>
+      
+      <div class="selected-info" *ngIf="selectedSlot && selectedDate">
+        <span class="info-label">Horario seleccionado:</span>
+        <span class="info-value">
+          {{ selectedDate | date:'EEEE d MMMM':'':'es' }} a las {{ selectedSlot.time }}
+        </span>
+      </div>
+
+      <div class="no-selection" *ngIf="!selectedSlot">
+        <p>Selecciona un horario disponible en el calendario</p>
+      </div>
+
+      <form class="reservation-form" *ngIf="selectedSlot" (ngSubmit)="submitReservation()">
+        <div class="form-group">
+          <label for="projectName" class="form-label">NOMBRE DEL PROYECTO</label>
+          <input
+            type="text"
+            id="projectName"
+            [(ngModel)]="reservationForm.projectName"
+            name="projectName"
+            class="form-input"
+            placeholder="Ej: Pieza CANSAT, Soporte sensores..."
+            [disabled]="isSubmitting"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="description" class="form-label">DESCRIPCION</label>
+          <textarea
+            id="description"
+            [(ngModel)]="reservationForm.description"
+            name="description"
+            class="form-input form-textarea"
+            placeholder="Describe brevemente lo que imprimiras..."
+            rows="3"
+            [disabled]="isSubmitting"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="estimatedTime" class="form-label">TIEMPO EST. (hrs)</label>
+            <input
+              type="number"
+              id="estimatedTime"
+              [(ngModel)]="reservationForm.estimatedTime"
+              name="estimatedTime"
+              class="form-input"
+              min="1"
+              max="12"
+              [disabled]="isSubmitting"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="material" class="form-label">MATERIAL</label>
+            <select
+              id="material"
+              [(ngModel)]="reservationForm.material"
+              name="material"
+              class="form-input form-select"
+              [disabled]="isSubmitting"
+            >
+              <option *ngFor="let mat of materials" [value]="mat">{{ mat }}</option>
+            </select>
+          </div>
+        </div>
+
+        <button 
+          type="submit" 
+          class="btn-reserve"
+          [disabled]="isSubmitting"
+          [class.loading]="isSubmitting"
+        >
+          <span *ngIf="!isSubmitting">CONFIRMAR RESERVA</span>
+          <span *ngIf="isSubmitting" class="btn-loading">
+            <span class="spinner"></span> PROCESANDO...
+          </span>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Info Banner -->
+  <div class="info-banner">
+    <span class="info-icon">&#9432;</span>
+    <p>Datos cargados desde el servidor mock. Probables endpoints con Postman.</p>
+  </div>
+</div>
