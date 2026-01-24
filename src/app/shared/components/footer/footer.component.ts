@@ -32,7 +32,8 @@ export class FooterComponent {
     { label: 'Inicio', url: '/' },
     { label: 'Proyectos', url: '/proyectos' },
     { label: 'Integrantes', url: '/integrantes' },
-    { label: 'Comunicaciones', url: '/comunicaciones' }
+    { label: 'Comunicaciones', url: '/comunicaciones' },
+    { label: 'ActLab', url: '/actlab' }
   ];
 
   socialLinks = [

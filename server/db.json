@@ -713,6 +713,103 @@
       ]
     }
   ],
+  "laboratory": {
+    "id": 1,
+    "name": "Laboratorio XAE",
+    "location": "Laboratorio XAE - Edificio 67, Pontificia Universidad Javeriana",
+    "isOpen": true,
+    "openTime": "07:00",
+    "closeTime": "20:00",
+    "currentCapacity": 5,
+    "maxCapacity": 15,
+    "temperature": 22.5,
+    "humidity": 45,
+    "lastUpdated": "2026-01-24T14:30:00.000Z",
+    "activeMembers": [
+      {
+        "id": 1,
+        "username": "carlos_aerospace",
+        "fullName": "Carlos Rodríguez",
+        "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=carlos",
+        "role": "Líder de Proyecto",
+        "checkInTime": "2026-01-24T12:30:00.000Z",
+        "currentProject": "CANSAT 2024",
+        "status": "active"
+      },
+      {
+        "id": 2,
+        "username": "maria_structures",
+        "fullName": "María González",
+        "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=maria",
+        "role": "Miembro",
+        "checkInTime": "2026-01-24T13:00:00.000Z",
+        "currentProject": "Drone de Monitoreo",
+        "status": "active"
+      },
+      {
+        "id": 3,
+        "username": "andres_avionics",
+        "fullName": "Andrés Martínez",
+        "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=andres",
+        "role": "Miembro",
+        "checkInTime": "2026-01-24T13:45:00.000Z",
+        "currentProject": "Sistema de Telemetría",
+        "status": "idle"
+      },
+      {
+        "id": 6,
+        "username": "valentina_aero",
+        "fullName": "Valentina Torres",
+        "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=valentina",
+        "role": "Miembro",
+        "checkInTime": "2026-01-24T11:00:00.000Z",
+        "currentProject": "Análisis Aerodinámico",
+        "status": "active"
+      },
+      {
+        "id": 8,
+        "username": "camila_design",
+        "fullName": "Camila Ramírez",
+        "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=camila",
+        "role": "Colaborador",
+        "checkInTime": "2026-01-24T14:15:00.000Z",
+        "currentProject": "CANSAT 2024 - Diseño",
+        "status": "away"
+      }
+    ],
+    "equipment": [
+      {
+        "id": 1,
+        "name": "Impresora 3D - Ender 3 Pro",
+        "status": "in-use",
+        "currentUser": "María González",
+        "estimatedAvailableTime": "16:30"
+      },
+      {
+        "id": 2,
+        "name": "Osciloscopio Digital",
+        "status": "available"
+      },
+      {
+        "id": 3,
+        "name": "Soldadora BGA",
+        "status": "maintenance"
+      },
+      {
+        "id": 4,
+        "name": "Cortadora Láser",
+        "status": "available"
+      },
+      {
+        "id": 5,
+        "name": "Multímetro de Precisión",
+        "status": "in-use",
+        "currentUser": "Andrés Martínez",
+        "estimatedAvailableTime": "14:45"
+      }
+    ],
+    "announcements": "📢 Recordatorio: Revisión de seguridad programada para el viernes 24 a las 17:00. Por favor, dejar el laboratorio limpio antes de esa hora."
+  },
   "printer": {
     "id": 1,
     "name": "Ender 3 Pro - XAE Lab",

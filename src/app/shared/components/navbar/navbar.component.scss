@@ -38,10 +38,8 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   max-width: 1400px;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  position: relative;
 }
 
 // ============================================
@@ -89,15 +87,13 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 // ============================================
 .navbar-menu {
   display: flex;
-  gap: 2rem;
+  gap: 1.4rem;               // antes 2rem
   list-style: none;
-  margin: 0;
+  margin: 0 auto;            // lo centra SIN absolute
   padding: 0;
-  justify-content: center;
   white-space: nowrap;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  flex-shrink: 1;            // 🔑 permite encogerse
+  min-width: 0;
 
   li {
     position: relative;
@@ -141,8 +137,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
   }
 
-  // Ocultar menú en móviles pequeños (≤576px) - según spec
-  @media (max-width: 576px) {
+  @media (max-width: 1330px) {
     display: none;
   }
 }
@@ -269,8 +264,8 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
   }
 
-  // Ocultar auth en móviles pequeños (≤576px) - según spec
-  @media (max-width: 576px) {
+  // Ocultar auth en pantallas medianas y pequeñas (≤992px) - para evitar superposición
+  @media (max-width: 1330px) {
     display: none;
   }
 }
@@ -446,7 +441,6 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: none;
   cursor: pointer;
   padding: 0;
-  position: relative;
   z-index: 1001;
 
   span {
@@ -478,8 +472,12 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
   }
 
-  // Mostrar hamburguesa solo en móviles pequeños (≤576px) - según spec
-  @media (max-width: 576px) {
+  @media (max-width: 1330px) {
+    display: flex;
+  }
+
+  // Mostrar hamburguesa en pantallas medianas y pequeñas (≤992px)
+  @media (max-width: 992px) {
     display: flex;
   }
 }
@@ -488,7 +486,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 // Menú Móvil
 // ============================================
 .menu-movil {
-  display: none;
+  display: block;
   position: fixed;
   top: 0;
   right: 0;
@@ -540,8 +538,8 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
   }
 
-  // Mostrar menú móvil solo en móviles pequeños (≤576px) - según spec
-  @media (max-width: 576px) {
+  // Mostrar menú móvil en pantallas medianas y pequeñas (≤992px)
+  @media (max-width: 992px) {
     display: block;
   }
 }
@@ -678,7 +676,7 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 // Overlay Móvil
 // ============================================
 .overlay-movil {
-  display: none;
+  display: block;
   position: fixed;
   top: 0;
   left: 0;
@@ -696,8 +694,8 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: all;
   }
 
-  // Mostrar overlay solo en móviles pequeños (≤576px) - según spec
-  @media (max-width: 576px) {
+  // Mostrar overlay en pantallas medianas y pequeñas (≤992px)
+  @media (max-width: 992px) {
     display: block;
   }
 }

@@ -47,7 +47,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   // Items del menú para usuarios autenticados
   privateMenuItems = [
     { label: 'Mis Tareas', route: '/mis-tareas', exact: false },
-    { label: 'Impresora 3D', route: '/impresora3d', exact: false }
+    { label: 'Impresora 3D', route: '/impresora3d', exact: false },
+    { label: 'ActLab', route: '/actlab', exact: false }
   ];
 
   constructor(

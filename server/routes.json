@@ -6,6 +6,7 @@
   "/api/v1/tasks": "/tasks",
   "/api/v1/tasks/:id": "/tasks/:id",
   "/api/v1/printer": "/printer",
+  "/api/v1/laboratory": "/laboratory",
   "/api/v1/reservations": "/reservations",
   "/api/v1/reservations/:id": "/reservations/:id"
 }

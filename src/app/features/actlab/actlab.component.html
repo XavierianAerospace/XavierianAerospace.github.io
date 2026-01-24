@@ -1,0 +1,153 @@
+<div class="actlab-container">
+  <!-- Header -->
+  <div class="actlab-header">
+    <h1 class="actlab-title">Estado del Laboratorio</h1>
+    <span class="current-time">{{ currentTime }}</span>
+  </div>
+
+  <!-- Requiere autenticación -->
+  <div *ngIf="!isAuthenticated" class="auth-required">
+    <div class="auth-message">
+      <p>⚠️ Debes iniciar sesión para ver el estado del laboratorio</p>
+      <p class="text-muted">Por favor, inicia sesión para acceder a esta información</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isAuthenticated && isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Cargando estado del laboratorio...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="isAuthenticated && errorMessage && !isLoading" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <!-- Contenido principal -->
+  <div *ngIf="isAuthenticated && labStatus && !isLoading" class="actlab-content">
+    
+    <!-- Estado del Laboratorio -->
+    <div class="lab-status-card" [ngClass]="getLabStatusClass()">
+      <div class="status-header">
+        <div class="status-indicator" [ngClass]="getLabStatusClass()"></div>
+        <div class="status-info">
+          <h2 class="status-title">{{ labStatus.name }}</h2>
+          <p class="status-location">📍 {{ labStatus.location }}</p>
+        </div>
+      </div>
+
+      <div class="status-details">
+        <div class="detail-item">
+          <span class="detail-label">Estado:</span>
+          <span class="detail-value" [ngClass]="getLabStatusClass()">
+            {{ labStatus.isOpen ? '✓ ABIERTO' : '✗ CERRADO' }}
+          </span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Horario:</span>
+          <span class="detail-value">{{ labStatus.openTime }} - {{ labStatus.closeTime }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Capacidad:</span>
+          <span class="detail-value">{{ labStatus.currentCapacity }}/{{ labStatus.maxCapacity }} personas</span>
+        </div>
+      </div>
+
+      <!-- Barra de capacidad -->
+      <div class="capacity-bar">
+        <div class="capacity-fill" [style.width.%]="getCapacityPercentage()"></div>
+      </div>
+      <p class="capacity-text">{{ getCapacityPercentage() }}% de capacidad</p>
+
+      <!-- Condiciones del laboratorio -->
+      <div *ngIf="labStatus.temperature || labStatus.humidity" class="lab-conditions">
+        <div class="condition-item" *ngIf="labStatus.temperature">
+          <span class="condition-icon">🌡️</span>
+          <span class="condition-value">{{ labStatus.temperature }}°C</span>
+        </div>
+        <div class="condition-item" *ngIf="labStatus.humidity">
+          <span class="condition-icon">💧</span>
+          <span class="condition-value">{{ labStatus.humidity }}% Humedad</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Miembros Activos -->
+    <div class="active-members-section">
+      <h3 class="section-title">
+        👥 Miembros Activos ({{ labStatus.activeMembers.length }})
+      </h3>
+
+      <div *ngIf="labStatus.activeMembers.length === 0" class="no-members">
+        <p>No hay miembros activos en el laboratorio</p>
+      </div>
+
+      <div *ngIf="labStatus.activeMembers.length > 0" class="members-grid">
+        <div *ngFor="let member of labStatus.activeMembers" class="member-card">
+          <div class="member-header">
+            <img [src]="member.avatarUrl" [alt]="member.fullName" class="member-avatar">
+            <div class="member-meta">
+              <h4 class="member-name">{{ member.fullName }}</h4>
+              <span class="member-role">{{ member.role }}</span>
+            </div>
+            <div class="member-status-badge" [ngClass]="getStatusIconClass(member.status)">
+              {{ getMemberStatusLabel(member.status) }}
+            </div>
+          </div>
+
+          <div class="member-details">
+            <div class="detail-row">
+              <span class="label">Entrada:</span>
+              <span class="value">{{ calculateStayTime(member.checkInTime) }}</span>
+            </div>
+            <div class="detail-row" *ngIf="member.currentProject">
+              <span class="label">Proyecto:</span>
+              <span class="value">{{ member.currentProject }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Equipos -->
+    <div *ngIf="labStatus.equipment && labStatus.equipment.length > 0" class="equipment-section">
+      <h3 class="section-title">⚙️ Equipos</h3>
+
+      <div class="equipment-grid">
+        <div *ngFor="let item of labStatus.equipment" class="equipment-card">
+          <div class="equipment-header">
+            <h4 class="equipment-name">{{ item.name }}</h4>
+            <span class="equipment-status" [ngClass]="getEquipmentStatusClass(item.status)">
+              {{ getEquipmentStatusLabel(item.status) }}
+            </span>
+          </div>
+
+          <div class="equipment-details" *ngIf="item.currentUser || item.estimatedAvailableTime">
+            <div class="detail-row" *ngIf="item.currentUser">
+              <span class="label">En uso por:</span>
+              <span class="value">{{ item.currentUser }}</span>
+            </div>
+            <div class="detail-row" *ngIf="item.estimatedAvailableTime">
+              <span class="label">Disponible:</span>
+              <span class="value">{{ item.estimatedAvailableTime }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anuncios -->
+    <div *ngIf="labStatus.announcements" class="announcements-section">
+      <h3 class="section-title">📢 Anuncios</h3>
+      <div class="announcement-box">
+        <p>{{ labStatus.announcements }}</p>
+      </div>
+    </div>
+
+    <!-- Última actualización -->
+    <div class="last-update">
+      <small>Última actualización: {{ labStatus.lastUpdated | date: 'short' }}</small>
+    </div>
+  </div>
+</div>

@@ -69,6 +69,12 @@ export const routes: Routes = [
         title: 'Impresora 3D | XAE'
       },
       {
+        path: 'actlab',
+        loadComponent: () => import('./features/actlab/actlab.component').then(m => m.ActLabComponent),
+        canActivate: [authGuard],
+        title: 'Estado del Laboratorio | XAE'
+      },
+      {
         path: 'perfil',
         loadComponent: () => import('./features/profile/profile.component').then(m => m.ProfileComponent),
         canActivate: [authGuard],
