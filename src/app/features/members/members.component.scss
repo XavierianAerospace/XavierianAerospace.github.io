@@ -15,12 +15,21 @@ $green-dim: rgba(0, 255, 136, 0.3);
 $red: #ff4444;
 $purple: #aa66ff;
 $purple-dim: rgba(170, 102, 255, 0.3);
-$text-primary: #ffffff;
+$text-primary: #fff;
 $text-secondary: rgba(255, 255, 255, 0.7);
 $text-muted: rgba(255, 255, 255, 0.4);
 $border-color: #333344;
 
+// Mixins
+@mixin font-doto($size, $weight: 400) {
+  font-family: 'Doto', sans-serif;
+  font-size: $size;
+  font-weight: $weight;
+}
 
+@mixin transition($props: all, $duration: 0.3s) {
+  transition: $props $duration ease;
+}
 
 .members-container {
   min-height: 100vh;
@@ -29,15 +38,8 @@ $border-color: #333344;
   position: relative;
   overflow: hidden;
 
-  // Móviles grandes (576px-767px): tipografía reducida
-  @media (min-width: 576px) and (max-width: 767px) {
-    padding: 1.5rem;
-  }
-
-  // Móviles pequeños (≤575px)
-  @media (max-width: 575px) {
-    padding: 1rem;
-  }
+  @media (min-width: 576px) and (max-width: 767px) { padding: 1.5rem; }
+  @media (max-width: 575px) { padding: 1rem; }
 }
 
 // ============================================
@@ -57,13 +59,9 @@ $border-color: #333344;
   position: absolute;
   width: 100%;
   height: 100%;
-  background-image: 
-    linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
 }
-
-
 
 // ============================================
 // Header
@@ -88,8 +86,7 @@ $border-color: #333344;
 }
 
 .subtitle-tag {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.75rem;
+  @include font-doto(0.75rem);
   color: $cyan;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -98,10 +95,7 @@ $border-color: #333344;
 }
 
 .page-title {
-  font-family: 'Doto', sans-serif;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: bold;
-  font-weight: 700;
+  @include font-doto(clamp(2rem, 5vw, 3.5rem), 700);
   color: $text-primary;
   margin: 0 0 0.5rem 0;
   text-shadow: 0 0 20px $cyan-dim;
@@ -109,8 +103,7 @@ $border-color: #333344;
 }
 
 .page-description {
-  font-family: 'Doto', sans-serif;
-  font-size: 1rem;
+  @include font-doto(1rem);
   color: $text-secondary;
   margin: 0;
   max-width: 500px;
@@ -132,33 +125,19 @@ $border-color: #333344;
   border-radius: 8px;
   min-width: 80px;
 
-  &.stat-active {
-    border-color: $green-dim;
-    .stat-value { color: $green; }
-  }
-
-  &.stat-leader {
-    border-color: $amber-dim;
-    .stat-value { color: $amber; }
-  }
-
-  &.stat-member {
-    border-color: $cyan-dim;
-    .stat-value { color: $cyan; }
-  }
+  &.stat-active { border-color: $green-dim; .stat-value { color: $green; } }
+  &.stat-leader { border-color: $amber-dim; .stat-value { color: $amber; } }
+  &.stat-member { border-color: $cyan-dim; .stat-value { color: $cyan; } }
 }
 
 .stat-value {
-  font-family: 'Doto', sans-serif;
-  font-size: 1.75rem;
-  font-weight: 700;
+  @include font-doto(1.75rem, 700);
   color: $text-primary;
   display: block;
 }
 
 .stat-label {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.65rem;
+  @include font-doto(0.65rem);
   color: $text-muted;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -221,8 +200,7 @@ $border-color: #333344;
 }
 
 .filter-label {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.7rem;
+  @include font-doto(0.7rem);
   color: $text-muted;
   letter-spacing: 1px;
   display: flex;
@@ -230,20 +208,16 @@ $border-color: #333344;
   gap: 0.5rem;
 }
 
-.label-icon {
-  color: $cyan;
-}
+.label-icon { color: $cyan; }
 
-.filter-input,
-.filter-select {
+.filter-input, .filter-select {
   padding: 0.75rem 1rem;
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid $border-color;
   border-radius: 4px;
   color: $text-primary;
-  font-family: 'Doto', sans-serif;
-  font-size: 0.975rem;
-  transition: all 0.3s ease;
+  @include font-doto(0.975rem);
+  @include transition;
 
   &:focus {
     outline: none;
@@ -251,9 +225,7 @@ $border-color: #333344;
     box-shadow: 0 0 10px $cyan-dim;
   }
 
-  &::placeholder {
-    color: $text-muted;
-  }
+  &::placeholder { color: $text-muted; }
 }
 
 .filter-select {
@@ -267,8 +239,7 @@ $border-color: #333344;
 }
 
 .clear-filters-btn {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.75rem;
+  @include font-doto(0.75rem);
   padding: 0.75rem 1.5rem;
   background: transparent;
   border: 1px solid $amber;
@@ -276,7 +247,7 @@ $border-color: #333344;
   border-radius: 4px;
   cursor: pointer;
   letter-spacing: 1px;
-  transition: all 0.3s ease;
+  @include transition;
 
   &:hover {
     background: $amber;
@@ -286,8 +257,7 @@ $border-color: #333344;
 
 .results-count {
   margin-top: 1rem;
-  font-family: 'Doto', sans-serif;
-  font-size: 1.35rem;
+  @include font-doto(1.35rem);
   color: $text-muted;
 }
 
@@ -306,20 +276,9 @@ $border-color: #333344;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
   
-  // Tablets (768px-991px): 3 columnas
-  @media (min-width: 768px) and (max-width: 991px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  
-  // Móviles grandes (576px-767px): 2 columnas
-  @media (min-width: 576px) and (max-width: 767px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  // Móviles pequeños (≤575px): 1 columna (cards apiladas)
-  @media (max-width: 575px) {
-    grid-template-columns: 1fr;
-  }
+  @media (min-width: 768px) and (max-width: 991px) { grid-template-columns: repeat(3, 1fr); }
+  @media (min-width: 576px) and (max-width: 767px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 575px) { grid-template-columns: 1fr; }
 }
 
 // ============================================
@@ -340,14 +299,9 @@ $border-color: #333344;
     transform: translateY(-4px);
     border-color: $cyan;
     background: $bg-card-hover;
-    box-shadow: 
-      0 8px 32px rgba(0, 255, 255, 0.1),
-      0 0 0 1px rgba(0, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 255, 255, 0.1), 0 0 0 1px rgba(0, 255, 255, 0.1);
 
-    .card-glow {
-      opacity: 1;
-    }
-
+    .card-glow { opacity: 1; }
     .member-avatar .avatar-placeholder {
       border-color: $cyan;
       box-shadow: 0 0 20px $cyan-dim;
@@ -356,10 +310,7 @@ $border-color: #333344;
 
   &.inactive {
     opacity: 0.6;
-
-    &:hover {
-      opacity: 0.8;
-    }
+    &:hover { opacity: 0.8; }
   }
 }
 
@@ -372,19 +323,13 @@ $border-color: #333344;
   border-radius: 12px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  @include transition(opacity);
   box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.05);
 }
 
 @keyframes card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 // Avatar
@@ -411,11 +356,9 @@ $border-color: #333344;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Doto', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
+    @include font-doto(1.5rem, 700);
     color: $cyan;
-    transition: all 0.3s ease;
+    @include transition;
   }
 
   .avatar-status {
@@ -436,65 +379,38 @@ $border-color: #333344;
 }
 
 // Member Info
-.member-info {
-  text-align: center;
-}
+.member-info { text-align: center; }
 
 // Role Badge
 .role-badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  font-family: 'Doto', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
+  @include font-doto(0.85rem, 600);
   text-transform: uppercase;
   letter-spacing: 1px;
   border-radius: 4px;
   margin-bottom: 0.75rem;
 
-  &[data-role="admin"] {
-    background: rgba(255, 68, 68, 0.15);
-    color: $red;
-    border: 1px solid rgba(255, 68, 68, 0.3);
-  }
-
-  &[data-role="leader"] {
-    background: $amber-dim;
-    color: $amber;
-    border: 1px solid $amber;
-  }
-
-  &[data-role="member"] {
-    background: $cyan-dim;
-    color: $cyan;
-    border: 1px solid $cyan;
-  }
-
-  &[data-role="collaborator"] {
-    background: $purple-dim;
-    color: $purple;
-    border: 1px solid $purple;
-  }
+  &[data-role="admin"] { background: rgba(255, 68, 68, 0.15); color: $red; border: 1px solid rgba(255, 68, 68, 0.3); }
+  &[data-role="leader"] { background: $amber-dim; color: $amber; border: 1px solid $amber; }
+  &[data-role="member"] { background: $cyan-dim; color: $cyan; border: 1px solid $cyan; }
+  &[data-role="collaborator"] { background: $purple-dim; color: $purple; border: 1px solid $purple; }
 }
 
 .member-name {
-  font-family: 'Doto', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 600;
+  @include font-doto(1.1rem, 600);
   color: $text-primary;
   margin: 0 0 0.25rem 0;
 }
 
 .member-username {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.95rem;
+  @include font-doto(0.95rem);
   color: $cyan;
   margin: 0 0 0.75rem 0;
 }
 
 .member-bio {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.95rem;
+  @include font-doto(0.95rem);
   color: $text-secondary;
   line-height: 1.5;
   margin: 0 0 1rem 0;
@@ -515,13 +431,12 @@ $border-color: #333344;
 
 .expertise-tag {
   padding: 0.2rem 0.5rem;
-  font-family: 'Doto', sans-serif;
-  font-size: 0.85rem;
+  @include font-doto(0.85rem);
   color: $text-muted;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid $border-color;
   border-radius: 4px;
-  transition: all 0.2s ease;
+  @include transition(all, 0.2s);
 
   &:hover {
     color: $cyan;
@@ -531,15 +446,13 @@ $border-color: #333344;
 
 .expertise-more {
   padding: 0.2rem 0.5rem;
-  font-family: 'Doto', sans-serif;
-  font-size: 0.65rem;
+  @include font-doto(0.65rem);
   color: $cyan;
 }
 
 // Projects
 .member-projects {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.85rem;
+  @include font-doto(0.85rem);
   margin-bottom: 1rem;
   padding: 0.75rem;
   background: rgba(0, 0, 0, 0.2);
@@ -575,34 +488,17 @@ $border-color: #333344;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid $border-color;
   color: $text-muted;
-  transition: all 0.3s ease;
+  @include transition;
   cursor: pointer;
 
-  svg {
-    width: 16px;
-    height: 16px;
-  }
+  svg { width: 16px; height: 16px; }
 
   &:hover {
     transform: translateY(-2px);
 
-    &.github {
-      color: #fff;
-      border-color: #fff;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    &.linkedin {
-      color: #0077b5;
-      border-color: #0077b5;
-      background: rgba(0, 119, 181, 0.1);
-    }
-
-    &.twitter {
-      color: #fff;
-      border-color: #fff;
-      background: rgba(255, 255, 255, 0.1);
-    }
+    &.github { color: #fff; border-color: #fff; background: rgba(255, 255, 255, 0.1); }
+    &.linkedin { color: #0077b5; border-color: #0077b5; background: rgba(0, 119, 181, 0.1); }
+    &.twitter { color: #fff; border-color: #fff; background: rgba(255, 255, 255, 0.1); }
   }
 }
 
@@ -633,37 +529,15 @@ $border-color: #333344;
   border-radius: 50%;
   border: 2px solid transparent;
   
-  &:nth-child(1) {
-    border-top-color: $cyan;
-    animation: spin 1s linear infinite;
-  }
-  
-  &:nth-child(2) {
-    width: 70%;
-    height: 70%;
-    top: 15%;
-    left: 15%;
-    border-right-color: $amber;
-    animation: spin 1.5s linear infinite reverse;
-  }
-  
-  &:nth-child(3) {
-    width: 40%;
-    height: 40%;
-    top: 30%;
-    left: 30%;
-    border-bottom-color: $cyan;
-    animation: spin 2s linear infinite;
-  }
+  &:nth-child(1) { border-top-color: $cyan; animation: spin 1s linear infinite; }
+  &:nth-child(2) { width: 70%; height: 70%; top: 15%; left: 15%; border-right-color: $amber; animation: spin 1.5s linear infinite reverse; }
+  &:nth-child(3) { width: 40%; height: 40%; top: 30%; left: 30%; border-bottom-color: $cyan; animation: spin 2s linear infinite; }
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .loading-text {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.875rem;
+  @include font-doto(0.875rem);
   color: $cyan;
   letter-spacing: 3px;
   animation: text-pulse 1.5s ease-in-out infinite;
@@ -700,22 +574,20 @@ $border-color: #333344;
 }
 
 .error-text {
-  font-family: 'Doto', sans-serif;
-  font-size: 1rem;
+  @include font-doto(1rem);
   color: $red;
   text-align: center;
 }
 
 .retry-btn {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.875rem;
+  @include font-doto(0.875rem);
   padding: 0.75rem 2rem;
   background: transparent;
   border: 1px solid $cyan;
   color: $cyan;
   cursor: pointer;
   letter-spacing: 2px;
-  transition: all 0.3s ease;
+  @include transition;
   border-radius: 4px;
   
   &:hover {
@@ -724,42 +596,6 @@ $border-color: #333344;
     box-shadow: 0 0 20px $cyan-dim;
   }
 }
-
-
-// ============================================
-// Footer
-// ============================================
-.members-footer {
-  position: relative;
-  z-index: 1;
-  margin-top: 4rem;
-  padding-top: 2rem;
-  text-align: center;
-}
-
-.footer-line {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, $cyan-dim, transparent);
-  margin-bottom: 1.5rem;
-}
-
-.footer-text {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.75rem;
-  color: $text-muted;
-  letter-spacing: 2px;
-}
-
-.blink {
-  animation: blink 1s step-start infinite;
-  color: $cyan;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-
 
 // ============================================
 // MODAL
@@ -780,19 +616,12 @@ $border-color: #333344;
   animation: modal-fade-in 0.3s ease;
   overflow-y: auto;
 
-  @media (max-width: 767px) {
-    padding: 1rem;
-    align-items: flex-start;
-  }
+  @media (max-width: 767px) { padding: 1rem; align-items: flex-start; }
 }
 
 @keyframes modal-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .modal-container {
@@ -804,46 +633,23 @@ $border-color: #333344;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 
-    0 20px 60px rgba(0, 255, 255, 0.2),
-    0 0 0 1px rgba(0, 255, 255, 0.1),
-    inset 0 0 60px rgba(0, 255, 255, 0.03);
+  box-shadow: 0 20px 60px rgba(0, 255, 255, 0.2), 0 0 0 1px rgba(0, 255, 255, 0.1), inset 0 0 60px rgba(0, 255, 255, 0.03);
   animation: modal-slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
-  @media (max-width: 767px) {
-    max-height: none;
-    margin: 1rem 0;
-  }
+  @media (max-width: 767px) { max-height: none; margin: 1rem 0; }
 
-  // Custom scrollbar
-  &::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-  }
-
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: 4px; }
   &::-webkit-scrollbar-thumb {
     background: $cyan-dim;
     border-radius: 4px;
-
-    &:hover {
-      background: $cyan;
-    }
+    &:hover { background: $cyan; }
   }
 }
 
 @keyframes modal-slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .modal-close {
@@ -859,33 +665,27 @@ $border-color: #333344;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
+  @include transition;
   z-index: 10;
 
   svg {
     width: 20px;
     height: 20px;
     color: $text-muted;
-    transition: color 0.3s ease;
+    @include transition(color);
   }
 
   &:hover {
     background: rgba(255, 68, 68, 0.1);
     border-color: $red;
     transform: rotate(90deg);
-
-    svg {
-      color: $red;
-    }
+    svg { color: $red; }
   }
 }
 
 .modal-content {
   padding: 2.5rem;
-
-  @media (max-width: 767px) {
-    padding: 2rem 1.5rem;
-  }
+  @media (max-width: 767px) { padding: 2rem 1.5rem; }
 }
 
 // Modal Header
@@ -897,12 +697,7 @@ $border-color: #333344;
   padding-bottom: 2rem;
   border-bottom: 1px solid $border-color;
 
-  @media (max-width: 575px) {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1.5rem;
-  }
+  @media (max-width: 575px) { flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; }
 }
 
 .modal-avatar-section {
@@ -936,9 +731,7 @@ $border-color: #333344;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Doto', sans-serif;
-    font-size: 2.5rem;
-    font-weight: 700;
+    @include font-doto(2.5rem, 700);
     color: $cyan;
   }
 
@@ -961,19 +754,13 @@ $border-color: #333344;
 }
 
 @keyframes pulse-status {
-  0%, 100% {
-    box-shadow: 0 0 12px $green-dim;
-  }
-  50% {
-    box-shadow: 0 0 20px $green;
-  }
+  0%, 100% { box-shadow: 0 0 12px $green-dim; }
+  50% { box-shadow: 0 0 20px $green; }
 }
 
 .modal-status-badge {
   padding: 0.4rem 1rem;
-  font-family: 'Doto', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
+  @include font-doto(0.7rem, 600);
   letter-spacing: 2px;
   text-transform: uppercase;
   border-radius: 4px;
@@ -981,11 +768,7 @@ $border-color: #333344;
   color: $text-muted;
   border: 1px solid $border-color;
 
-  &.active {
-    background: $green-dim;
-    color: $green;
-    border-color: $green;
-  }
+  &.active { background: $green-dim; color: $green; border-color: $green; }
 }
 
 .modal-header-info {
@@ -998,59 +781,31 @@ $border-color: #333344;
 .modal-role-badge {
   display: inline-block;
   padding: 0.4rem 1rem;
-  font-family: 'Doto', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
+  @include font-doto(0.75rem, 600);
   text-transform: uppercase;
   letter-spacing: 2px;
   border-radius: 4px;
   align-self: flex-start;
 
-  @media (max-width: 575px) {
-    align-self: center;
-  }
+  @media (max-width: 575px) { align-self: center; }
 
-  &[data-role="admin"] {
-    background: rgba(255, 68, 68, 0.15);
-    color: $red;
-    border: 1px solid rgba(255, 68, 68, 0.3);
-  }
-
-  &[data-role="leader"] {
-    background: $amber-dim;
-    color: $amber;
-    border: 1px solid $amber;
-  }
-
-  &[data-role="member"] {
-    background: $cyan-dim;
-    color: $cyan;
-    border: 1px solid $cyan;
-  }
-
-  &[data-role="collaborator"] {
-    background: $purple-dim;
-    color: $purple;
-    border: 1px solid $purple;
-  }
+  &[data-role="admin"] { background: rgba(255, 68, 68, 0.15); color: $red; border: 1px solid rgba(255, 68, 68, 0.3); }
+  &[data-role="leader"] { background: $amber-dim; color: $amber; border: 1px solid $amber; }
+  &[data-role="member"] { background: $cyan-dim; color: $cyan; border: 1px solid $cyan; }
+  &[data-role="collaborator"] { background: $purple-dim; color: $purple; border: 1px solid $purple; }
 }
 
 .modal-name {
-  font-family: 'Doto', sans-serif;
-  font-size: 2rem;
-  font-weight: 700;
+  @include font-doto(2rem, 700);
   color: $text-primary;
   margin: 0;
   text-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
 
-  @media (max-width: 575px) {
-    font-size: 1.5rem;
-  }
+  @media (max-width: 575px) { font-size: 1.5rem; }
 }
 
 .modal-username {
-  font-family: 'Doto', sans-serif;
-  font-size: 1.1rem;
+  @include font-doto(1.1rem);
   color: $cyan;
   margin: 0;
 }
@@ -1058,16 +813,11 @@ $border-color: #333344;
 // Modal Sections
 .modal-section {
   margin-bottom: 2rem;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
+  &:last-child { margin-bottom: 0; }
 }
 
 .modal-section-title {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
+  @include font-doto(0.9rem, 600);
   color: $cyan;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -1078,14 +828,11 @@ $border-color: #333344;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid $border-color;
 
-  .section-icon {
-    font-size: 1.2rem;
-  }
+  .section-icon { font-size: 1.2rem; }
 }
 
 .modal-bio {
-  font-family: 'Doto', sans-serif;
-  font-size: 1rem;
+  @include font-doto(1rem);
   color: $text-secondary;
   line-height: 1.8;
   margin: 0;
@@ -1097,21 +844,18 @@ $border-color: #333344;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 0.75rem;
 
-  @media (max-width: 575px) {
-    grid-template-columns: 1fr;
-  }
+  @media (max-width: 575px) { grid-template-columns: 1fr; }
 }
 
 .modal-expertise-tag {
   padding: 0.75rem 1rem;
-  font-family: 'Doto', sans-serif;
-  font-size: 0.85rem;
+  @include font-doto(0.85rem);
   color: $text-primary;
   background: rgba(0, 255, 255, 0.05);
   border: 1px solid $cyan-dim;
   border-radius: 6px;
   text-align: center;
-  transition: all 0.3s ease;
+  @include transition;
 
   &:hover {
     background: $cyan-dim;
@@ -1132,8 +876,7 @@ $border-color: #333344;
 }
 
 .modal-project-item {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.95rem;
+  @include font-doto(0.95rem);
   color: $text-secondary;
   padding: 0.75rem 1rem;
   background: rgba(0, 0, 0, 0.2);
@@ -1142,7 +885,7 @@ $border-color: #333344;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  transition: all 0.3s ease;
+  @include transition;
 
   .project-bullet {
     color: $cyan;
@@ -1161,9 +904,7 @@ $border-color: #333344;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 
-  @media (max-width: 575px) {
-    grid-template-columns: 1fr;
-  }
+  @media (max-width: 575px) { grid-template-columns: 1fr; }
 }
 
 .modal-info-item {
@@ -1176,22 +917,16 @@ $border-color: #333344;
   gap: 0.5rem;
 
   .info-label {
-    font-family: 'Doto', sans-serif;
-    font-size: 0.7rem;
+    @include font-doto(0.7rem);
     color: $text-muted;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
 
   .info-value {
-    font-family: 'Doto', sans-serif;
-    font-size: 1rem;
+    @include font-doto(1rem, 600);
     color: $text-primary;
-    font-weight: 600;
-
-    &.active {
-      color: $green;
-    }
+    &.active { color: $green; }
   }
 }
 
@@ -1213,80 +948,18 @@ $border-color: #333344;
   align-items: center;
   gap: 1rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  @include transition;
   text-decoration: none;
 
-  svg {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-  }
+  svg { width: 24px; height: 24px; flex-shrink: 0; }
+  span { @include font-doto(0.95rem, 500); color: $text-secondary; }
 
-  span {
-    font-family: 'Doto', sans-serif;
-    font-size: 0.95rem;
-    color: $text-secondary;
-    font-weight: 500;
-  }
+  &.github:hover { background: rgba(255, 255, 255, 0.05); border-color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1); svg, span { color: #fff; } }
+  &.linkedin:hover { background: rgba(0, 119, 181, 0.05); border-color: #0077b5; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 119, 181, 0.1); svg, span { color: #0077b5; } }
+  &.twitter:hover { background: rgba(255, 255, 255, 0.05); border-color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1); svg, span { color: #fff; } }
 
-  &.github {
-    &:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
-
-      svg {
-        color: #fff;
-      }
-
-      span {
-        color: #fff;
-      }
-    }
-  }
-
-  &.linkedin {
-    &:hover {
-      background: rgba(0, 119, 181, 0.05);
-      border-color: #0077b5;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 119, 181, 0.1);
-
-      svg {
-        color: #0077b5;
-      }
-
-      span {
-        color: #0077b5;
-      }
-    }
-  }
-
-  &.twitter {
-    &:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
-
-      svg {
-        color: #fff;
-      }
-
-      span {
-        color: #fff;
-      }
-    }
-  }
-
-  @media (max-width: 575px) {
-    min-width: 100%;
-  }
+  @media (max-width: 575px) { min-width: 100%; }
 }
-
-
-
 
 // ============================================
 // Empty State
@@ -1302,21 +975,16 @@ $border-color: #333344;
   gap: 0.5rem;
 }
 
-.empty-icon {
-  font-size: 4rem;
-  opacity: 0.3;
-}
+.empty-icon { font-size: 4rem; opacity: 0.3; }
 
 .empty-text {
-  font-family: 'Doto', sans-serif;
-  font-size: 1.25rem;
+  @include font-doto(1.25rem);
   color: $text-secondary;
   margin: 0;
 }
 
 .empty-subtext {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.875rem;
+  @include font-doto(0.875rem);
   color: $text-muted;
   margin: 0 0 1rem 0;
 }
@@ -1339,8 +1007,7 @@ $border-color: #333344;
 }
 
 .footer-text {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.75rem;
+  @include font-doto(0.75rem);
   color: $text-muted;
   letter-spacing: 2px;
 }
@@ -1350,6 +1017,4 @@ $border-color: #333344;
   color: $cyan;
 }
 
-@keyframes blink {
-  50% { opacity: 0; }
-}
+@keyframes blink { 50% { opacity: 0; } }
