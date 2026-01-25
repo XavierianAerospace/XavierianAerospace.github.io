@@ -1,19 +1,9 @@
-/**
- * ActLab Component - Estado del Laboratorio
- * Componente para mostrar:
- * - Si el laboratorio está abierto o cerrado
- * - Miembros activos en el laboratorio
- * - Estado de equipos
- * - Hora de entrada y proyecto en el que están trabajando
- */
-
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Subject } from 'rxjs';
-import { takeUntil, interval } from 'rxjs';
+import { Subject, interval } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { ApiService } from '../../core/services/api.service';
 import { AuthService } from '../../core/services/auth.service';
-import { LaboratoryStatus, ActiveMember, EquipmentStatus } from '../../core/models';
 
 @Component({
   selector: 'app-actlab',
@@ -23,19 +13,19 @@ import { LaboratoryStatus, ActiveMember, EquipmentStatus } from '../../core/mode
   styleUrl: './actlab.component.scss'
 })
 export class ActLabComponent implements OnInit, OnDestroy {
-  // Estado del laboratorio
-  labStatus: LaboratoryStatus | null = null;
-  isLoading: boolean = true;
-  errorMessage: string = '';
 
-  // Usuario actual
+  labStatus: any = null;
+  isLoading = true;
+  errorMessage = '';
   isAuthenticated = false;
+  currentTime = '';
 
-  // Para limpiar subscripciones
+  /** Configuración lógica del laboratorio */
+  readonly maxCapacity = 20;
+  readonly labSchedule = '24 / 7';
+  readonly accessMessage = 'El laboratorio opera 24/7, pero el acceso está restringido';
+
   private destroy$ = new Subject<void>();
-
-  // Hora actual para actualización dinámica
-  currentTime: string = '';
 
   constructor(
     private apiService: ApiService,
@@ -43,21 +33,21 @@ export class ActLabComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    // Verificar autenticación
+
     this.authService.isAuthenticated$
       .pipe(takeUntil(this.destroy$))
       .subscribe(isAuth => {
         this.isAuthenticated = isAuth;
+
         if (isAuth) {
           this.loadLaboratoryStatus();
-          // Actualizar cada 30 segundos
+
           interval(30000)
             .pipe(takeUntil(this.destroy$))
             .subscribe(() => this.loadLaboratoryStatus());
         }
       });
 
-    // Actualizar hora cada segundo
     interval(1000)
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
@@ -67,12 +57,6 @@ export class ActLabComponent implements OnInit, OnDestroy {
           second: '2-digit'
         });
       });
-
-    this.currentTime = new Date().toLocaleTimeString('es-CO', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    });
   }
 
   ngOnDestroy(): void {
@@ -87,91 +71,73 @@ export class ActLabComponent implements OnInit, OnDestroy {
     this.apiService.get('/laboratory')
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (data: any) => {
+        next: (data) => {
           this.labStatus = data;
           this.isLoading = false;
         },
-        error: (error: any) => {
-          console.error('Error loading laboratory status:', error);
+        error: () => {
           this.errorMessage = 'No se pudo cargar el estado del laboratorio';
           this.isLoading = false;
         }
       });
   }
 
-  // Obtener estado de capacidad del laboratorio
+  /** Estado operativo */
+  getOperationalStatusLabel(): string {
+    return this.labStatus?.isOpen
+      ? '✓ OPERATIVO'
+      : '✗ NO OPERATIVO';
+  }
+
+  /** Capacidad */
   getCapacityPercentage(): number {
     if (!this.labStatus) return 0;
-    return Math.round((this.labStatus.currentCapacity / this.labStatus.maxCapacity) * 100);
+    return Math.round(
+      (this.labStatus.currentCapacity / this.maxCapacity) * 100
+    );
   }
 
-  // Obtener clase CSS para el estado del laboratorio
+  /** Clases de estado */
   getLabStatusClass(): string {
-    if (!this.labStatus) return 'lab-closed';
-    return this.labStatus.isOpen ? 'lab-open' : 'lab-closed';
+    return this.labStatus?.isOpen ? 'lab-open' : 'lab-closed';
   }
 
-  // Obtener clase CSS para el icono de estado
-  getStatusIconClass(status: string): string {
-    const statusMap: { [key: string]: string } = {
-      'active': 'status-active',
-      'idle': 'status-idle',
-      'away': 'status-away'
-    };
-    return statusMap[status] || 'status-idle';
-  }
-
-  // Obtener clase CSS para el estado del equipo
+  /** Equipos */
   getEquipmentStatusClass(status: string): string {
-    const statusMap: { [key: string]: string } = {
+    const map: Record<string, string> = {
       'available': 'equipment-available',
       'in-use': 'equipment-in-use',
       'maintenance': 'equipment-maintenance',
       'offline': 'equipment-offline'
     };
-    return statusMap[status] || 'equipment-offline';
+    return map[status] || 'equipment-offline';
   }
 
-  // Obtener etiqueta de estado del equipo
   getEquipmentStatusLabel(status: string): string {
-    const statusMap: { [key: string]: string } = {
+    const map: Record<string, string> = {
       'available': 'Disponible',
       'in-use': 'En uso',
       'maintenance': 'Mantenimiento',
-      'offline': 'Desconectado'
+      'offline': 'Fuera de servicio'
     };
-    return statusMap[status] || status;
+    return map[status] || status;
   }
 
-  // Obtener etiqueta de estado del miembro
-  getMemberStatusLabel(status: string): string {
-    const statusMap: { [key: string]: string } = {
-      'active': 'Activo',
-      'idle': 'Inactivo',
-      'away': 'Ausente'
-    };
-    return statusMap[status] || status;
-  }
-
-  // Calcular tiempo de permanencia
+  /** Tiempo dentro del laboratorio */
   calculateStayTime(checkInTime: string): string {
     try {
-      const checkIn = new Date(checkInTime);
-      const now = new Date();
-      const diffMs = now.getTime() - checkIn.getTime();
-      const diffMins = Math.floor(diffMs / 60000);
+      const start = new Date(checkInTime).getTime();
+      const now = Date.now();
+      const diffMin = Math.floor((now - start) / 60000);
 
-      if (diffMins < 1) return 'Hace menos de 1 min';
-      if (diffMins === 1) return 'Hace 1 min';
-      if (diffMins < 60) return `Hace ${diffMins} min`;
+      if (diffMin < 1) return 'Menos de 1 min';
+      if (diffMin < 60) return `${diffMin} min`;
 
-      const diffHours = Math.floor(diffMins / 60);
-      if (diffHours === 1) return 'Hace 1 hora';
-      if (diffHours < 24) return `Hace ${diffHours} horas`;
+      const hours = Math.floor(diffMin / 60);
+      if (hours < 24) return `${hours} h`;
 
-      const diffDays = Math.floor(diffHours / 24);
-      if (diffDays === 1) return 'Ayer';
-      return `Hace ${diffDays} días`;
+      const days = Math.floor(hours / 24);
+      return `${days} día(s)`;
     } catch {
       return 'Tiempo desconocido';
     }
