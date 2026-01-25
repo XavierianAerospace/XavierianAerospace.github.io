@@ -19,6 +19,10 @@ export class MembersComponent implements OnInit, OnDestroy {
   isLoading: boolean = true;
   errorMessage: string = '';
 
+  // Modal state
+  selectedMember: Member | null = null;
+  isModalOpen: boolean = false;
+
   // Filtros
   searchTerm: string = '';
   selectedRole: string = 'all';
@@ -43,11 +47,36 @@ export class MembersComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadMembers();
+    this.setupKeyboardListener();
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    this.removeKeyboardListener();
+  }
+
+  /**
+   * Listener para la tecla ESC para cerrar el modal
+   */
+  private setupKeyboardListener(): void {
+    document.addEventListener('keydown', this.handleKeyDown);
+  }
+
+  /**
+   * Remueve el listener del teclado
+   */
+  private removeKeyboardListener(): void {
+    document.removeEventListener('keydown', this.handleKeyDown);
+  }
+
+  /**
+   * Maneja el evento de tecla presionada
+   */
+  private handleKeyDown = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape' && this.isModalOpen) {
+      this.closeModal();
+    }
   }
 
   /**
@@ -185,11 +214,32 @@ export class MembersComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Handler para click en un miembro
+   * Abre el modal con la información del miembro
    */
   onMemberClick(member: Member): void {
-    // TODO: Implementar navegación al perfil del miembro
-    console.log('Miembro seleccionado:', member);
+    this.selectedMember = member;
+    this.isModalOpen = true;
+    // Prevenir scroll del body cuando el modal está abierto
+    document.body.style.overflow = 'hidden';
+  }
+
+  /**
+   * Cierra el modal
+   */
+  closeModal(): void {
+    this.isModalOpen = false;
+    this.selectedMember = null;
+    // Restaurar scroll del body
+    document.body.style.overflow = '';
+  }
+
+  /**
+   * Cierra el modal si se hace click en el backdrop
+   */
+  onBackdropClick(event: MouseEvent): void {
+    if ((event.target as HTMLElement).classList.contains('modal-backdrop')) {
+      this.closeModal();
+    }
   }
 
   /**

@@ -41,7 +41,9 @@ $error-color: var(--color-error, #ff3366);
       linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 50px 50px;
   }
-
+}
+  // ELIMINADO PARA USAR EFECTO GLOBAL
+  /*
   .scanlines {
     position: absolute;
     top: 0;
@@ -63,7 +65,7 @@ $error-color: var(--color-error, #ff3366);
 @keyframes scanline {
   0% { transform: translateY(0); }
   100% { transform: translateY(20px); }
-}
+*/
 
 // Card de login
 .login-card {

@@ -71,6 +71,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Scanlines effect */
+// Cambiado para evitar delay entre el scanline effect y el borde superior
 body::before {
   content: '';
   position: fixed;
@@ -87,10 +88,10 @@ body::before {
   );
   pointer-events: none;
   z-index: 1000;
-  animation: scanlines 20s linear infinite;
+  animation: scanlines 8s linear infinite; //CAMBIADO ***
 }
 
 @keyframes scanlines {
   0% { transform: translateY(0); }
-  100% { transform: translateY(100px); }
+  100% { transform: translateY(4px); } // CAMBIADO ***
 }
