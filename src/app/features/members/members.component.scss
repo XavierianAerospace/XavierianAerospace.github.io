@@ -20,10 +20,7 @@ $text-secondary: rgba(255, 255, 255, 0.7);
 $text-muted: rgba(255, 255, 255, 0.4);
 $border-color: #333344;
 
-// Fuentes
-$font-display: 'Orbitron', monospace;
-$font-mono: 'Roboto Mono', monospace;
-$font-body: 'Montserrat', sans-serif;
+
 
 .members-container {
   min-height: 100vh;
@@ -66,24 +63,7 @@ $font-body: 'Montserrat', sans-serif;
   background-size: 50px 50px;
 }
 
-.scanlines {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.1) 2px,
-    rgba(0, 0, 0, 0.1) 4px
-  );
-  animation: scanline-move 8s linear infinite;
-}
 
-@keyframes scanline-move {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(4px); }
-}
 
 // ============================================
 // Header
@@ -745,38 +725,6 @@ $font-body: 'Montserrat', sans-serif;
   }
 }
 
-// ============================================
-// Empty State
-// ============================================
-.empty-state {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-  gap: 0.5rem;
-}
-
-.empty-icon {
-  font-size: 4rem;
-  opacity: 0.3;
-}
-
-.empty-text {
-  font-family: 'Doto', sans-serif;
-  font-size: 1.25rem;
-  color: $text-secondary;
-  margin: 0;
-}
-
-.empty-subtext {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.875rem;
-  color: $text-muted;
-  margin: 0 0 1rem 0;
-}
 
 // ============================================
 // Footer
@@ -1337,124 +1285,8 @@ $font-body: 'Montserrat', sans-serif;
   }
 }
 
-// ============================================
-// Loading State
-// ============================================
-.loading-state {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-  gap: 2rem;
-}
 
-.loader {
-  position: relative;
-  width: 80px;
-  height: 80px;
-}
 
-.loader-ring {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  
-  &:nth-child(1) {
-    border-top-color: $cyan;
-    animation: spin 1s linear infinite;
-  }
-  
-  &:nth-child(2) {
-    width: 70%;
-    height: 70%;
-    top: 15%;
-    left: 15%;
-    border-right-color: $amber;
-    animation: spin 1.5s linear infinite reverse;
-  }
-  
-  &:nth-child(3) {
-    width: 40%;
-    height: 40%;
-    top: 30%;
-    left: 30%;
-    border-bottom-color: $cyan;
-    animation: spin 2s linear infinite;
-  }
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.loading-text {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.875rem;
-  color: $cyan;
-  letter-spacing: 3px;
-  animation: text-pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes text-pulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-
-// ============================================
-// Error State
-// ============================================
-.error-state {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-  gap: 1rem;
-}
-
-.error-icon {
-  font-size: 3rem;
-  color: $red;
-  animation: error-pulse 1s ease-in-out infinite;
-}
-
-@keyframes error-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-
-.error-text {
-  font-family: 'Doto', sans-serif;
-  font-size: 1rem;
-  color: $red;
-  text-align: center;
-}
-
-.retry-btn {
-  font-family: 'Doto', sans-serif;
-  font-size: 0.875rem;
-  padding: 0.75rem 2rem;
-  background: transparent;
-  border: 1px solid $cyan;
-  color: $cyan;
-  cursor: pointer;
-  letter-spacing: 2px;
-  transition: all 0.3s ease;
-  border-radius: 4px;
-  
-  &:hover {
-    background: $cyan;
-    color: $bg-dark;
-    box-shadow: 0 0 20px $cyan-dim;
-  }
-}
 
 // ============================================
 // Empty State
