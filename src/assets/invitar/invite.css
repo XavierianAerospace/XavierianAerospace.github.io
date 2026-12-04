@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #101220;
+  color: #f2f5ff;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+  margin: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+main {
+  max-inline-size: 30rem;
+  border: 1px solid #394052;
+  background: #171a29;
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+}
+
+h1 { margin: 0; }
+p { line-height: 1.5; }
+
+a:not([hidden]) {
+  display: inline-block;
+  padding: .8rem 1.25rem;
+  border-radius: .5rem;
+  background: #00e5ec;
+  color: #101220;
+  text-decoration: none;
+  font-weight: 700;
+}
