@@ -29,6 +29,11 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "assetlinks.json",
+                "input": "src/.well-known",
+                "output": ".well-known"
               }
             ],
             "styles": [

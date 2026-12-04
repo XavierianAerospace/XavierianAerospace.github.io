@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.xae.mobile",
+      "sha256_cert_fingerprints": [
+        "5C:CF:65:8E:F7:F3:73:BD:13:48:8A:56:EB:07:33:CF:5B:17:0D:CB:95:FC:F9:A9:CA:F7:4D:25:D6:EE:FB:6C"
+      ]
+    }
+  }
+]
