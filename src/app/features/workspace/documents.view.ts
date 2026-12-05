@@ -106,9 +106,9 @@ interface Submission { id: number; form_type: string; storage_path?: string; fil
         @if (draft) { <label class="check"><input name="active" type="checkbox" [(ngModel)]="active">Formulario activo</label> }
         <button type="submit" [disabled]="form.invalid || loading()">Guardar plantilla</button>
       </form>
-      @if (draft) {
-        <form class="portal-card portal-form portal-editor" #form="ngForm" (ngSubmit)="addField()">
-          <h3>Agregar campo</h3>
+      @if (draft; as template) {
+        <form class="portal-card portal-form portal-editor" #form="ngForm" (ngSubmit)="saveField()">
+          <h3>{{ fieldId ? 'Editar campo' : 'Agregar campo' }}</h3>
           <label>Etiqueta<input name="label" required maxlength="120" [(ngModel)]="fieldLabel"></label>
           <label>Tipo<select name="type" [(ngModel)]="fieldType">
             <option value="text">Texto</option><option value="multiline">Texto largo</option>
@@ -116,9 +116,24 @@ interface Submission { id: number; form_type: string; storage_path?: string; fil
           </select></label>
           @if (fieldType === 'radio') { <label>Opciones, una por línea<textarea name="options" required [(ngModel)]="fieldOptions"></textarea></label> }
           <label class="check"><input name="required" type="checkbox" [(ngModel)]="fieldRequired">Campo obligatorio</label>
-          <button type="submit" [disabled]="form.invalid || loading()">Agregar campo</button>
-          @for (item of draftFields(); track item.id) { <p>{{ item.label }} · {{ item.type }}</p> }
+          <button type="submit" [disabled]="form.invalid || loading()">{{ fieldId ? 'Guardar campo' : 'Agregar campo' }}</button>
+          @if (fieldId) { <button type="button" class="secondary" (click)="editField()">Cancelar edición</button> }
+          @for (item of draftFields(); track item.id; let index = $index) {
+            <div class="portal-actions">
+              <span>{{ item.label }} · {{ item.type }}</span>
+              <button type="button" class="secondary" [disabled]="loading()" (click)="editField(item)">Editar</button>
+              <button type="button" class="secondary" [disabled]="loading() || index === 0" (click)="moveField(index, -1)">Subir</button>
+              <button type="button" class="secondary" [disabled]="loading() || index === draftFields().length - 1" (click)="moveField(index, 1)">Bajar</button>
+            </div>
+          }
         </form>
+        @if (template.activo) {
+          <details class="portal-card portal-editor">
+            <summary>Archivar formulario</summary>
+            <p>Se conservarán sus envíos y la plantilla dejará de aceptar respuestas.</p>
+            <button type="button" class="secondary" [disabled]="loading()" (click)="archive(template)">Confirmar archivo</button>
+          </details>
+        }
       }
     }
   `,
@@ -148,6 +163,7 @@ export class DocumentsView extends MemberView implements OnInit {
   frequency = 'ninguna';
   active = false;
   fieldLabel = '';
+  fieldId: number | null = null;
   fieldType = 'text';
   fieldOptions = '';
   fieldRequired = true;
@@ -266,14 +282,19 @@ export class DocumentsView extends MemberView implements OnInit {
   }
   newForm() {
     this.show('forms'); this.selected.set(null); this.draft = null; this.title = ''; this.description = '';
-    this.active = false; this.frequency = 'ninguna'; this.draftFields.set([]); this.editing.set(true);
+    this.active = false; this.frequency = 'ninguna'; this.draftFields.set([]); this.editField(); this.editing.set(true);
   }
   manage(form: Template) {
     void this.run(async () => {
       if (!await this.api.rpc<boolean>('xae_can_manage_form', { p_form_id: form.id })) throw new Error('Tu cuenta no puede gestionar esta plantilla.');
       this.selected.set(null); this.draft = form; this.title = form.title; this.description = form.description;
-      this.active = form.activo; this.editing.set(true);
-      this.draftFields.set(await this.api.rpc<Field[]>('xae_form_fields_with_revision', { p_form_id: form.id }));
+      this.active = form.activo;
+      const [fields, periods] = await Promise.all([
+        this.api.rpc<Field[]>('xae_form_fields_with_revision', { p_form_id: form.id }),
+        this.api.formPeriods<Period>(form.key),
+      ]);
+      this.frequency = periods.find(period => !period.section_key)?.frecuencia ?? 'ninguna';
+      this.draftFields.set(fields); this.editField(); this.editing.set(true);
     });
   }
   saveForm() {
@@ -286,16 +307,39 @@ export class DocumentsView extends MemberView implements OnInit {
       this.notice.set('Plantilla actualizada.');
     });
   }
-  addField() {
+  editField(field?: Field) {
+    this.fieldId = field?.id ?? null; this.fieldLabel = field?.label ?? ''; this.fieldType = field?.type ?? 'text';
+    this.fieldRequired = field?.requerido ?? true; this.fieldOptions = field?.options?.join('\n') ?? '';
+  }
+  saveField() {
     void this.run(async () => {
       if (!this.draft) return;
       const id = this.draft.id;
-      await this.api.addFormField({ form_id: id, key: 'campo_' + newRequest().replaceAll('-', ''),
-        label: this.fieldLabel.trim(), type: this.fieldType, requerido: this.fieldRequired,
-        options: this.fieldType === 'radio' ? this.fieldOptions.split('\n').map(option => option.trim()).filter(Boolean) : [],
-        orden: this.draftFields().length });
-      this.fieldLabel = ''; this.fieldOptions = '';
+      const data = { label: this.fieldLabel.trim(), type: this.fieldType, requerido: this.fieldRequired,
+        options: this.fieldType === 'radio' ? this.fieldOptions.split('\n').map(option => option.trim()).filter(Boolean) : [] };
+      if (this.fieldId) await this.api.updateFormField(id, this.fieldId, data);
+      else await this.api.addFormField({ ...data, form_id: id, key: 'campo_' + newRequest().replaceAll('-', ''), orden: this.draftFields().length });
+      this.editField();
       this.draftFields.set(await this.api.rpc<Field[]>('xae_form_fields_with_revision', { p_form_id: id }));
+    });
+  }
+  moveField(index: number, direction: number) {
+    void this.run(async () => {
+      if (!this.draft) return;
+      const IDs = this.draftFields().map(field => field.id);
+      const next = index + direction;
+      if (next < 0 || next >= IDs.length) return;
+      [IDs[index], IDs[next]] = [IDs[next], IDs[index]];
+      await this.api.rpc('xae_reorder_form_fields', { p_form_id: this.draft.id, p_field_ids: IDs });
+      this.draftFields.set(await this.api.rpc<Field[]>('xae_form_fields_with_revision', { p_form_id: this.draft.id }));
+    });
+  }
+  archive(form: Template) {
+    void this.run(async () => {
+      await this.api.rpc('xae_archive_form', { p_form_id: form.id });
+      this.editing.set(false);
+      this.templates.set(await this.api.forms<Template>());
+      this.notice.set('Formulario archivado.');
     });
   }
 }

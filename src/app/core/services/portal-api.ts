@@ -220,6 +220,12 @@ export class PortalApi {
     if (error) throw error;
   }
 
+  async updateFormField(form: number, field: number, data: Record<string, unknown>) {
+    const result = await (await this.client()).from('form_fields').update(data)
+      .eq('id', field).eq('form_id', form).select('id').single();
+    if (result.error) throw result.error;
+  }
+
   async formPeriods<T>(form: string): Promise<T[]> {
     const result = await (await this.client()).from('form_periods').select('section_key,display_name,instructions,required_files,frecuencia')
       .eq('form_type', form).order('display_order').order('section_key');
