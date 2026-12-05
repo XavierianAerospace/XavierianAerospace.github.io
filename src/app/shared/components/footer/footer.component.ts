@@ -22,18 +22,9 @@ import { bootstrapGithub, bootstrapLinkedin, bootstrapInstagram } from '@ng-icon
 export class FooterComponent {
   currentYear = new Date().getFullYear();
 
-  contactInfo = {
-    email: 'aess@javeriana.edu.co',
-    phone: '+57 xxxxxxx',
-    address: 'Pontificia Universidad Javeriana, Bogotá D.C.'
-  };
-
   quickLinks = [
     { label: 'Inicio', url: '/' },
-    { label: 'Proyectos', url: '/proyectos' },
-    { label: 'Integrantes', url: '/integrantes' },
-    { label: 'Comunicaciones', url: '/comunicaciones' },
-    { label: 'ActLab', url: '/actlab' }
+    { label: 'Portal', url: '/portal' }
   ];
 
   socialLinks = [

@@ -95,3 +95,37 @@ body::before {
   0% { transform: translateY(0); }
   100% { transform: translateY(4px); } // CAMBIADO ***
 }
+
+.portal-form { display:grid; gap:12px; }
+.portal-form label { display:grid; gap:4px; color:#d5dce8; }
+.portal-form input, .portal-form select, .portal-form textarea {
+  background:#10121b; color:#eef5fd; border:1px solid #45485d; border-radius:6px;
+  width:100%; padding:9px 11px; font:inherit;
+}
+.portal-form textarea { min-block-size:86px; resize:vertical; }
+.portal-form input[type="checkbox"] { width:auto; margin-inline-end:6px; }
+.portal-form label.check { display:flex; align-items:center; }
+.portal-form button, .portal-button, button.secondary {
+  display:inline-flex; align-items:center; justify-content:center; min-block-size:42px;
+  padding:8px 14px; border:1px solid var(--color-accent-primary); border-radius:6px;
+  color:#072426; background:var(--color-accent-primary); cursor:pointer; font-weight:700;
+}
+button.secondary, .portal-button.secondary { color:#b9faff; background:transparent; border-color:#456472; }
+.portal-form button:disabled, button.secondary:disabled { opacity:.55; cursor:wait; }
+.portal-error { color:#ff91a9; margin-block:8px; }
+.portal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:14px; }
+.portal-card { min-width:0; display:grid; align-content:start; gap:10px; background:#171a2a; padding:16px;
+  border:1px solid #3b4055; border-radius:8px; overflow-wrap:anywhere; }
+.portal-card h2, .portal-card h3 { line-height:1.25; }
+.portal-card p, .portal-muted { color:#b5c2d5; }
+.portal-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.portal-stack { display:grid; gap:14px; margin-block:14px; }
+.portal-list { display:grid; gap:8px; list-style:none; }
+.portal-list li { padding-block:8px; border-bottom:1px solid #373c52; }
+.portal-editor { max-width:680px; margin-block:14px; }
+.portal-card summary { cursor:pointer; color:#c2faff; }
+.portal-card img { max-width:100%; height:auto; object-fit:contain; }
+.portal-card a:not(.portal-button), .access-links a { color:#8cf7ff; text-decoration:underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline:2px solid var(--color-accent-primary); outline-offset:3px;
+}
