@@ -12,13 +12,13 @@ import { TaskEvidenceView } from './task-evidence.view';
     @if (notice()) { <p role="status">{{ notice() }}</p> }
     <div class="portal-card portal-form">
       <div class="portal-grid">
-        <label>Vista<select [(ngModel)]="view" (ngModelChange)="refresh()">
+        <label>Vista<select [(ngModel)]="view" [disabled]="loading()" (ngModelChange)="refresh()">
           <option value="mine">Asignadas a mí</option><option value="team">Del equipo</option>
         </select></label>
-        <label>Estado<select [(ngModel)]="state" (ngModelChange)="refresh()">
+        <label>Estado<select [(ngModel)]="state" [disabled]="loading()" (ngModelChange)="refresh()">
           <option value="pendiente">Pendientes</option><option value="completada">Completadas</option><option value="">Todas</option>
         </select></label>
-        <label>Apartado<select [(ngModel)]="scope" (ngModelChange)="refresh()">
+        <label>Apartado<select [(ngModel)]="scope" [disabled]="loading()" (ngModelChange)="refresh()">
           <option [ngValue]="null">Todos</option>
           @for (item of allScopes(); track item.id) { <option [ngValue]="item.id">{{ path(item) }}</option> }
         </select></label>
@@ -35,7 +35,7 @@ import { TaskEvidenceView } from './task-evidence.view';
         <h2>Nueva tarea</h2>
         <label>Título<input name="title" required maxlength="150" [(ngModel)]="title"></label>
         <label>Descripción<textarea name="description" required maxlength="4000" [(ngModel)]="description"></textarea></label>
-        <label>Apartado<select name="scope" [(ngModel)]="assignScope" (ngModelChange)="loadCandidates()">
+        <label>Apartado<select name="scope" [(ngModel)]="assignScope" [disabled]="loading()" (ngModelChange)="loadCandidates()">
           <option [ngValue]="null">Seleccionar</option>
           @for (item of taskScopes(); track item.id) { <option [ngValue]="item.id">{{ path(item) }}</option> }
           @if (executive()) { <option [ngValue]="0">General del semillero</option> }

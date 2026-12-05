@@ -122,6 +122,7 @@ export class ActivityView extends MemberView implements OnInit {
   readonly editing = signal(false);
   readonly scanning = signal(false);
   private nfc?: AbortController;
+  private markAttempt?: { token: string; request: string };
   private event?: Appointment;
   private request = newRequest();
   month = this.localDay(new Date()).slice(0, 7);
@@ -187,7 +188,10 @@ export class ActivityView extends MemberView implements OnInit {
           .map(record => new TextDecoder('utf-8').decode(record.data))
           .find(text => /^[a-f0-9]{64}$/.test(text));
         if (!value) throw new Error('Esta etiqueta no corresponde al laboratorio.');
-        await this.api.rpc('xae_mark_lab_attendance', { p_token: value, p_request: newRequest() });
+        const request = this.markAttempt?.token === value ? this.markAttempt.request : newRequest();
+        this.markAttempt = { token: value, request };
+        await this.api.rpc('xae_mark_lab_attendance', { p_token: value, p_request: request });
+        this.markAttempt = undefined;
         await this.readPresence();
         this.notice.set('Marcación registrada.');
       });

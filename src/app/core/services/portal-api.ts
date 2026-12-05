@@ -85,7 +85,10 @@ export class PortalApi {
       await this.signOut();
       return null;
     }
-    return data.session ? this.refreshProfile() : null;
+    if (!data.session) return null;
+    const profile = await this.refreshProfile();
+    if (!profile) await this.signOut();
+    return profile;
   }
 
   async signIn(email: string, password: string) {
@@ -179,7 +182,7 @@ export class PortalApi {
       const result = await temp.auth.updateUser({ password });
       if (result.error) throw result.error;
     } finally {
-      await temp.auth.signOut({ scope: 'local' });
+      await temp.auth.signOut({ scope: 'local' }).catch(() => undefined);
     }
   }
 

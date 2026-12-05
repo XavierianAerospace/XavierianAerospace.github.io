@@ -81,14 +81,14 @@ interface Location { id: number; name: string; label: string; kind: string }
         <h2>{{ editingId ? 'Editar artículo' : 'Nuevo artículo' }}</h2>
         <label>Nombre<input name="name" required maxlength="120" [(ngModel)]="name"></label>
         <label>Tipo<select name="type" [(ngModel)]="kind">
-          <option value="tool">Herramienta</option><option value="material">Material</option><option value="computer">Computador</option><option value="display">Pantalla</option>
+          <option value="tool">Equipo o herramienta</option><option value="material">Material</option>
         </select></label>
         <label>Cantidad<input type="number" name="qty" min="0" required [(ngModel)]="stock"></label>
         <label>Ubicación<select name="loc" required [(ngModel)]="locationId">
           <option [ngValue]="null">Seleccionar</option>
           @for (location of locations(); track location.id) { <option [ngValue]="location.id">{{ location.label }}</option> }
         </select></label>
-        @if (kind === 'computer') { <label>Sistema operativo<input name="os" required maxlength="40" [(ngModel)]="os"></label> }
+        @if (kind === 'tool') { <label>Sistema operativo<input name="os" maxlength="80" [(ngModel)]="os"></label> }
         <button type="submit" [disabled]="loading() || form.invalid">Guardar inventario</button>
         <button type="button" class="secondary" (click)="editing.set(false)">Cancelar</button>
       </form>
