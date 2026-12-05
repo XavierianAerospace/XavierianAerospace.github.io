@@ -42,6 +42,28 @@ $transition-standard: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   gap: 1rem;
 }
 
+.menu-logout {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.auth-movil a {
+  display: block;
+  text-align: center;
+}
+
+.user-name {
+  max-inline-size: 15ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 // ============================================
 // Logo
 // ============================================

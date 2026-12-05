@@ -1,35 +1,38 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PortalApi } from '../../core/services/portal-api';
+import { Scope, scopeKinds } from '../workspace/workspace-data';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [RouterLink],
+  templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
-  template: `
-    <div class="home-container">
-      <section class="hero-banner">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          <h1 class="hero-title">
-            <span class="title-line">Xavierian</span>
-            <span class="title-line">Aerospace</span>
-            <span class="title-line">Engineering</span>
-          </h1>
-          <p class="hero-subtitle">
-            Semillero de investigación aeroespacial de la Pontificia Universidad Javeriana.
-          </p>
-          <div class="hero-actions">
-            <a [routerLink]="api.profile() ? '/portal' : '/login'" class="btn-primary">
-              {{ api.profile() ? 'Abrir portal' : 'Iniciar sesión' }}
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
-  `,
 })
 export class HomeComponent {
   readonly api = inject(PortalApi);
+  readonly projects = signal<Scope[]>([]);
+  readonly loading = signal(false);
+  readonly loadError = signal(false);
+  readonly scopeKinds = scopeKinds;
+
+  constructor() {
+    effect(onCleanup => {
+      const profile = this.api.profile();
+      this.projects.set([]);
+      this.loadError.set(false);
+      this.loading.set(!!profile);
+      if (!profile) return;
+      let current = true;
+      onCleanup(() => { current = false; });
+      void this.api.list<Scope>('xae_scope_catalog', {}, 'id').then(scopes => {
+        if (current) this.projects.set(scopes.filter(scope => scope.kind === 'project' && !scope.parent_id));
+      }).catch(() => {
+        if (current) this.loadError.set(true);
+      }).finally(() => {
+        if (current) this.loading.set(false);
+      });
+    });
+  }
 }

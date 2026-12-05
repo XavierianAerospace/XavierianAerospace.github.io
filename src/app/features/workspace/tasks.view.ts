@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, computed, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { newRequest } from '../../core/services/portal-api';
 import { Member, MemberView, Page, Scope, Task } from './workspace-data';
@@ -7,7 +7,19 @@ import { TaskEvidenceView } from './task-evidence.view';
 @Component({
   selector: 'xae-tasks', standalone: true,
   imports: [FormsModule, TaskEvidenceView],
+  styleUrl: '../tasks/tasks.component.scss',
   template: `
+    <div class="tasks-page">
+    <header class="tasks-header">
+      <h1 class="page-title">Mis tareas</h1>
+      <p class="page-subtitle">Asignaciones y entregas del semillero</p>
+    </header>
+    <section class="stats-section" aria-label="Resumen de las tareas visibles">
+      <div class="stat-card"><span class="stat-value">{{ rows().length }}</span><span class="stat-label">Visibles</span></div>
+      <div class="stat-card pending"><span class="stat-value">{{ counts().pending }}</span><span class="stat-label">Pendientes</span></div>
+      <div class="stat-card completed"><span class="stat-value">{{ counts().done }}</span><span class="stat-label">Completadas</span></div>
+      <div class="stat-card"><span class="stat-value">{{ counts().overdue }}</span><span class="stat-label">Vencidas</span></div>
+    </section>
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
     <div class="portal-card portal-form">
@@ -56,14 +68,27 @@ import { TaskEvidenceView } from './task-evidence.view';
       </form>
     }
     @if (loading()) { <p role="status">Consultando tareas…</p> }
-    <div class="portal-grid portal-stack">
+    <section class="tasks-section portal-stack">
+      <header class="section-header"><h2 class="section-title">Tareas</h2><span class="task-count">{{ rows().length }}</span></header>
+      <div class="tasks-list">
       @for (task of rows(); track task.id) {
-        <article class="portal-card">
-          <h2>{{ task.titulo }}</h2>
-          <p>{{ task.project_path || 'General' }} · {{ task.estado }} · {{ task.fecha }}</p>
-          <p>{{ task.descripcion }}</p>
-          <p>Delega {{ task.delegated_by_name || task.nombreCreador || 'Pendiente de registrar' }}</p>
-          @for (person of task.task_responsables ?? []; track person.user_id) { <p>Responsable {{ person.name }}</p> }
+<article class="task-card" [class.status-done]="task.estado === 'completada'" [class.status-todo]="task.estado === 'pendiente'">
+          <div class="task-header">
+            <span class="task-project">{{ task.project_path || 'General' }}</span>
+            @if (priorities[task.urgencia]; as priority) {
+              <span class="task-priority" [class]="'priority-' + priority.level">{{ priority.label }}</span>
+            }
+          </div>
+          <h3 class="task-title">{{ task.titulo }}</h3>
+          <p class="task-description">{{ task.descripcion }}</p>
+          <div class="task-meta">
+            <span class="meta-item">Delega {{ task.delegated_by_name || task.nombreCreador || 'Pendiente de registrar' }}</span>
+            @for (person of task.task_responsables ?? []; track person.user_id) { <span class="meta-item">Responsable {{ person.name }}</span> }
+          </div>
+          <div class="task-footer">
+            <span class="task-status" [class.status-done]="task.estado === 'completada'" [class.status-todo]="task.estado === 'pendiente'">{{ task.estado }}</span>
+            <span class="task-due" [class.overdue]="task.estado === 'pendiente' && task.fecha && task.fecha < today">{{ task.fecha }}</span>
+          </div>
           <div class="portal-actions">
             <button class="secondary" type="button" (click)="selected.set(selected() === task.id ? null : task.id)">Bitácora e informe</button>
             @if (task.estado === 'pendiente' && task.can_complete && task.task_kind !== 'laboratory') {
@@ -97,14 +122,28 @@ import { TaskEvidenceView } from './task-evidence.view';
           @if (selected() === task.id) { <xae-task-evidence [task]="task" (changed)="refresh()" /> }
         </article>
       } @empty {
-        @if (!loading() && !error()) { <p>No hay tareas en esta selección.</p> }
+        @if (!loading() && !error()) { <p class="empty-state">No hay tareas en esta selección.</p> }
       }
+      </div>
+      @if (more()) { <button type="button" class="secondary" [disabled]="loading()" (click)="loadMore()">Ver más</button> }
+    </section>
     </div>
-    @if (more()) { <button type="button" class="secondary" [disabled]="loading()" (click)="loadMore()">Ver más</button> }
   `,
 })
 export class TasksView extends MemberView implements OnInit {
   readonly rows = signal<Task[]>([]);
+  readonly today = this.localDay(new Date());
+  readonly priorities: Record<string, { label: string; level: string }> = {
+    '!': { label: 'Baja', level: 'low' }, '!!': { label: 'Media', level: 'medium' }, '!!!': { label: 'Alta', level: 'high' },
+  };
+  readonly counts = computed(() => {
+    const pending = this.rows().filter(task => task.estado === 'pendiente');
+    return {
+      pending: pending.length,
+      done: this.rows().filter(task => task.estado === 'completada').length,
+      overdue: pending.filter(task => task.fecha && task.fecha < this.today).length,
+    };
+  });
   readonly allScopes = signal<Scope[]>([]);
   readonly candidates = signal<Member[]>([]);
   readonly editCandidates = signal<Member[]>([]);

@@ -1,0 +1,413 @@
+// Mejorado con IA de acuerdo a la especificación XAE
+// Variables
+$bg-primary: var(--color-bg-primary, #0a0a0f);
+$bg-secondary: var(--color-bg-secondary, #1a1a2e);
+$accent-primary: var(--color-accent-primary, #00ffff);
+$accent-secondary: var(--color-accent-secondary, #ffaa00);
+$text-primary: var(--color-text-primary, #e0e0e0);
+$text-secondary: var(--color-text-secondary, #888888);
+$border-color: var(--color-border, #333344);
+$error-color: #ff3366;
+$success-color: #66ff66;
+$warning-color: #ffaa00;
+
+.tasks-page {
+  min-height: 100vh;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// Header
+.tasks-header {
+  margin-bottom: 2rem;
+
+  .page-title {
+    font-family: 'Doto', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $text-primary;
+    letter-spacing: 3px;
+    margin: 0 0 0.5rem 0;
+
+    &::before {
+      content: '// ';
+      color: $accent-primary;
+    }
+  }
+
+  .page-subtitle {
+    font-family: 'Doto', sans-serif;
+    font-size: 1.2rem;
+    color: $accent-primary;
+    margin: 0;
+  }
+}
+
+// Stats Section
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: rgba(26, 26, 46, 0.8);
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: $accent-primary;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  }
+
+  .stat-value {
+    display: block;
+    font-family: 'Doto', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-family: 'Doto', sans-serif;
+    font-size: 0.95rem;
+    color: $text-secondary;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  &.pending .stat-value { color: $warning-color; }
+  &.in-progress .stat-value { color: $accent-primary; }
+  &.completed .stat-value { color: $success-color; }
+}
+
+// Loading State
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  color: $text-secondary;
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid $border-color;
+    border-top-color: $accent-primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-family: 'Doto', sans-serif;
+    font-size: 0.9rem;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Tasks Section
+.tasks-section {
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid $border-color;
+
+  .section-title {
+    font-family: 'Doto', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $accent-secondary;
+    letter-spacing: 2px;
+    margin: 0;
+  }
+
+  .task-count {
+    font-family: 'Doto', sans-serif;
+    font-size: 1.4rem;
+    color: $text-secondary;
+  }
+}
+
+// Tasks List
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.task-card {
+  background: rgba(26, 26, 46, 0.9);
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 1.25rem;
+  transition: all 0.3s ease;
+  border-left: 4px solid $border-color;
+
+  &:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  &.status-pending { border-left-color: $warning-color; }
+  &.status-in-progress { border-left-color: $accent-primary; }
+  &.status-completed { border-left-color: $success-color; opacity: 0.8; }
+  // Nuevos estados para Task model
+  &.status-todo { border-left-color: $warning-color; }
+  &.status-in_progress { border-left-color: $accent-primary; }
+  &.status-review { border-left-color: #9b59b6; }
+  &.status-blocked { border-left-color: $error-color; }
+  &.status-done { border-left-color: $success-color; opacity: 0.8; }
+  &.status-cancelled { border-left-color: $text-secondary; opacity: 0.6; }
+
+  .task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .task-project {
+    font-family: 'Doto', sans-serif;
+    font-size: 1.7rem;
+    color: $accent-primary;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .task-priority {
+    font-family: 'Doto', sans-serif;
+    font-size: 0.95rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    &.priority-low {
+      background: rgba(102, 255, 102, 0.1);
+      color: $success-color;
+    }
+    &.priority-medium {
+      background: rgba(0, 255, 255, 0.1);
+      color: $accent-primary;
+    }
+    &.priority-high {
+      background: rgba(255, 170, 0, 0.1);
+      color: $warning-color;
+    }
+    &.priority-urgent,
+    &.priority-critical {
+      background: rgba(255, 51, 102, 0.1);
+      color: $error-color;
+    }
+  }
+
+  .task-title {
+    font-family: 'Doto', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .task-description {
+    font-family: 'Doto', sans-serif;
+    font-size: 1.09rem;
+    color: $text-secondary;
+    margin: 0 0 1rem 0;
+    line-height: 1.5;
+  }
+
+  .task-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    .tag {
+      font-family: 'Doto', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.5rem;
+      background: rgba(0, 255, 255, 0.1);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      border-radius: 3px;
+      color: $accent-primary;
+    }
+  }
+
+  .task-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+
+    .meta-item {
+      font-family: 'Doto', sans-serif;
+      font-size: 1.1rem;
+      color: $text-secondary;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+
+      .meta-icon {
+        font-size: 0.85rem;
+      }
+    }
+  }
+
+  .task-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .task-status {
+    font-family: 'Doto', sans-serif;
+    font-size: 1.0rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    &.status-pending, &.status-todo { color: $warning-color; }
+    &.status-in-progress, &.status-in_progress { color: $accent-primary; }
+    &.status-review { color: #9b59b6; }
+    &.status-blocked { color: $error-color; }
+    &.status-completed, &.status-done { color: $success-color; }
+    &.status-cancelled { color: $text-secondary; }
+  }
+
+  .task-due,
+  .task-completed {
+    font-family: 'Doto', sans-serif;
+    font-size: 1.10rem;
+    color: $text-secondary;
+
+    &.overdue {
+      color: $error-color;
+    }
+  }
+}
+
+// Empty State
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: rgba(26, 26, 46, 0.5);
+  border: 1px dashed $border-color;
+  border-radius: 8px;
+
+  .empty-icon {
+    font-size: 3rem;
+    color: $border-color;
+    margin-bottom: 1rem;
+  }
+
+  .empty-title {
+    font-family: 'Doto', sans-serif;
+    font-size: 1rem;
+    color: $text-primary;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .empty-text {
+    font-family: 'Doto', sans-serif;
+    font-size: 0.85rem;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+// Info Banner
+.info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(255, 170, 0, 0.05);
+  border: 1px solid rgba(255, 170, 0, 0.2);
+  border-radius: 8px;
+
+  .info-icon {
+    font-size: 1.25rem;
+    color: $accent-secondary;
+    flex-shrink: 0;
+  }
+
+  p {
+    font-family: 'Doto', sans-serif;
+    font-size: 0.8rem;
+    color: $text-secondary;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+// ============================================
+// Responsive - Según especificación XAE
+// ============================================
+
+// Tablets (768px-991px): 3 columnas stats
+@media (min-width: 768px) and (max-width: 991px) {
+  .stats-section {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Móviles grandes (576px-767px): 2 columnas, tipografía reducida
+@media (min-width: 576px) and (max-width: 767px) {
+  .tasks-page {
+    padding: 1.5rem;
+  }
+
+  .tasks-header .page-title {
+    font-size: 1.75rem;
+  }
+
+  .stats-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .task-card .task-title {
+    font-size: 1rem;
+  }
+}
+
+// Móviles pequeños (≤575px): cards apiladas, menú hamburguesa
+@media (max-width: 575px) {
+  .tasks-page {
+    padding: 1rem;
+  }
+
+  .tasks-header .page-title {
+    font-size: 1.5rem;
+  }
+
+  .stats-section {
+    grid-template-columns: 1fr;
+  }
+
+  .task-card {
+    .task-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+}

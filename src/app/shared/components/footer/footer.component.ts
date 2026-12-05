@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { bootstrapGithub, bootstrapLinkedin, bootstrapInstagram } from '@ng-icons/bootstrap-icons';
@@ -8,7 +9,7 @@ import { bootstrapGithub, bootstrapLinkedin, bootstrapInstagram } from '@ng-icon
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, NgIconComponent],
+  imports: [CommonModule, NgIconComponent, RouterLink],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
   providers: [
@@ -24,7 +25,9 @@ export class FooterComponent {
 
   quickLinks = [
     { label: 'Inicio', url: '/' },
-    { label: 'Portal', url: '/portal' }
+    { label: 'Proyectos', url: '/proyectos' },
+    { label: 'Integrantes', url: '/integrantes' },
+    { label: 'ActLab', url: '/actlab' },
   ];
 
   socialLinks = [

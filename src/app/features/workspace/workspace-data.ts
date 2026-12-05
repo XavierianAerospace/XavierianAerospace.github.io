@@ -1,7 +1,10 @@
 import { inject, signal } from '@angular/core';
 import { messageOf, PortalApi } from '../../core/services/portal-api';
 
-export interface Member { id: number; nombre: string; apellidos: string; subsistemas?: string[]; role?: string }
+export interface Member {
+  id: number; nombre: string; apellidos: string; subsistemas?: string[]; role?: string;
+  liderSubsistema?: string | null;
+}
 export interface Scope {
   id: number; parent_id?: number; kind: string; name: string;
   can_manage: boolean; can_create_task: boolean; child_kinds: string[];

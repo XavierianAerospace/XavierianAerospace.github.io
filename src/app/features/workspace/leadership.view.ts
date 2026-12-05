@@ -22,7 +22,13 @@ interface Governance {
 
 @Component({
   selector: 'xae-leadership', standalone: true, imports: [FormsModule, TaskEvidenceView],
+  styleUrl: '../admin/admin.component.scss',
   template: `
+    <div class="admin-page">
+      <header class="admin-header">
+        <h1 class="page-title">{{ canLead() ? 'Liderazgo' : 'Mis entregas' }}</h1>
+        <p class="page-subtitle">Seguimiento de tareas, informes y revisiones</p>
+      </header>
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
     <div class="portal-card portal-form">
@@ -53,12 +59,12 @@ interface Governance {
     @if (mode() !== 'roles') {
       @if (mode() === 'board') {
         @if (board()?.metrics; as metrics) {
-          <div class="portal-grid portal-stack">
-            <p class="portal-card"><strong>{{ metrics.total }}</strong>Entregas</p>
-            <p class="portal-card"><strong>{{ metrics.completed }}</strong>Completadas</p>
-            <p class="portal-card"><strong>{{ metrics.on_time }}</strong>A tiempo</p>
-            <p class="portal-card"><strong>{{ metrics.overdue }}</strong>Vencidas</p>
-            <p class="portal-card"><strong>{{ metrics.to_review }}</strong>Por revisar</p>
+          <div class="stats-section portal-stack">
+            @for (stat of [{ value: metrics.total, label: 'Entregas' }, { value: metrics.completed, label: 'Completadas' },
+              { value: metrics.on_time, label: 'A tiempo' }, { value: metrics.overdue, label: 'Vencidas' },
+              { value: metrics.to_review, label: 'Por revisar' }]; track stat.label) {
+              <div class="stat-card"><div class="stat-info"><strong class="stat-value">{{ stat.value }}</strong><span class="stat-label">{{ stat.label }}</span></div></div>
+            }
           </div>
         }
         <details class="portal-card portal-stack"><summary>Rendimiento por persona</summary>
@@ -133,6 +139,7 @@ interface Governance {
         }
       </form>
     }
+    </div>
   `,
 })
 export class LeadershipView extends MemberView implements OnInit {

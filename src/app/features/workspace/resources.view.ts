@@ -17,11 +17,20 @@ interface Location { id: number; name: string; label: string; kind: string }
 
 @Component({
   selector: 'xae-resources', standalone: true, imports: [DatePipe, FormsModule], schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  styleUrl: '../printer/printer.component.scss',
   template: `
+    <div class="printer-page">
+    <header class="printer-header">
+      <h1 class="page-title">Inventario</h1>
+      <p class="page-subtitle">Equipos, materiales y apartados del laboratorio</p>
+    </header>
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
-    <div class="portal-card portal-form">
-      <div class="portal-actions">
+    <div class="status-section">
+      <div class="status-card">
+        <div class="printer-icon" aria-hidden="true">◇</div>
+        <div class="printer-info portal-form">
+          <div class="portal-actions">
         <button type="button" class="secondary" [disabled]="loading()" (click)="load()">Inventario</button>
         <button type="button" class="secondary" [disabled]="loading()" (click)="reservations(false)">Mis apartados</button>
         <button type="button" class="secondary" [disabled]="loading()" (click)="reservations(true)">Calendario de apartados</button>
@@ -29,8 +38,13 @@ interface Location { id: number; name: string; label: string; kind: string }
       </div>
       @if (mode() === 'catalog') { <label>Buscar por nombre o QR<input type="search" [(ngModel)]="query"></label> }
       @if (mode() === 'calendar') { <label>Mes<input type="month" [(ngModel)]="month" (ngModelChange)="reservations(true)"></label> }
+        </div>
+      </div>
     </div>
     @if (loading()) { <p role="status">Consultando inventario…</p> }
+    <div class="content-grid">
+    <section class="calendar-section">
+      <h2 class="section-title">{{ mode() === 'catalog' ? 'Artículos' : mode() === 'calendar' ? 'Calendario de apartados' : 'Mis apartados' }}</h2>
     @if (mode() === 'catalog') {
       <div class="portal-grid portal-stack">
         @for (asset of filtered(); track asset.id) {
@@ -58,8 +72,11 @@ interface Location { id: number; name: string; label: string; kind: string }
         } @empty { @if (!loading() && !error()) { <li>No hay apartados.</li> } }
       </ul>
     }
+    </section>
+    <aside class="reservation-section">
+    <h2 class="section-title">Detalle y reserva</h2>
     @if (selected(); as item) {
-      <section class="portal-card portal-editor">
+      <section class="portal-card">
         <div class="portal-actions"><h2>{{ item.nombre }}</h2><button type="button" class="secondary" (click)="selected.set(null)">Cerrar detalle</button></div>
         @if (photo()) { <img [src]="photo()" [alt]="item.nombre" width="280"> }
         @if (model()) {
@@ -75,7 +92,11 @@ interface Location { id: number; name: string; label: string; kind: string }
         }
         @if (canPhoto()) { <label class="portal-form">Cambiar foto<input type="file" accept="image/jpeg,image/png" (change)="uploadPhoto($event, item.id)"></label> }
       </section>
+    } @else {
+      <p class="no-selection">Selecciona un artículo del inventario para ver sus detalles.</p>
     }
+    </aside>
+    </div>
     @if (editing()) {
       <form class="portal-card portal-form portal-editor" #form="ngForm" (ngSubmit)="save()">
         <h2>{{ editingId ? 'Editar artículo' : 'Nuevo artículo' }}</h2>
@@ -93,8 +114,17 @@ interface Location { id: number; name: string; label: string; kind: string }
         <button type="button" class="secondary" (click)="editing.set(false)">Cancelar</button>
       </form>
     }
+    </div>
   `,
-  styles: `model-viewer { width:100%; height:260px; background:#101322; }`,
+  styles: `
+    model-viewer { width: 100%; height: 260px; background: #101322; }
+    .content-grid > * { min-width: 0; }
+    .calendar-section .portal-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    @media (max-width: 540px) {
+      .status-card { padding: 1rem; }
+      .printer-icon { display: none !important; }
+    }
+  `,
 })
 export class ResourcesView extends MemberView implements OnInit {
   readonly mode = signal('catalog');
