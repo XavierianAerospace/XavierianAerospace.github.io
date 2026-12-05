@@ -86,6 +86,11 @@ import { TaskEvidenceView } from './task-evidence.view';
                   </select></label>
                   <button type="button" [disabled]="loading()" (click)="assign(task, +person.value)">Confirmar delegación</button>
                 }
+                <details>
+                  <summary>Eliminar tarea</summary>
+                  <p>Confirma que quieres eliminar esta tarea de XAE.</p>
+                  <button type="button" class="secondary" [disabled]="loading()" (click)="remove(task)">Confirmar eliminación</button>
+                </details>
               </div>
             </details>
           }
@@ -198,6 +203,7 @@ export class TasksView extends MemberView implements OnInit {
   }
 
   complete(task: Task) { this.mutate('xae_complete_task', { p_task_id: task.id }); }
+  remove(task: Task) { this.mutate('xae_delete_task', { p_task_id: task.id }); }
   reschedule(task: Task, due: string) { this.mutate('xae_reschedule_task', { p_task: task.id, p_due: due }); }
   assign(task: Task, person: number) {
     if (person > 0) this.mutate('xae_set_task_assignees', { p_task: task.id, p_people: [person] });

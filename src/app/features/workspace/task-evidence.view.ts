@@ -55,6 +55,9 @@ interface Issue { status: string; issue_url?: string }
     <div class="portal-actions">
       @if (report()?.published_at) { <button type="button" class="secondary" [disabled]="loading()" (click)="pdf()">Ver PDF</button> }
       @if (issue()?.status; as issueState) { <span>GitHub · {{ issueState }}</span> }
+      @if (task().task_kind === 'laboratory' && task().can_complete && task().estado === 'pendiente' && entries().length) {
+        <button type="button" class="secondary" [disabled]="loading()" (click)="completeFromLog()">Completar con bitácora</button>
+      }
       @if (editable()) { <button type="button" class="secondary" [disabled]="loading()" (click)="editor.set(!editor())">
         {{ report()?.published_at ? 'Editar informe' : 'Generar informe' }}
       </button> }
@@ -191,6 +194,13 @@ export class TaskEvidenceView extends MemberView implements OnInit {
       this.reportRequest = newRequest();
       this.editor.set(false);
       this.notice.set('Informe publicado.');
+      this.changed.emit();
+    });
+  }
+  completeFromLog() {
+    void this.run(async () => {
+      await this.api.rpc('xae_complete_task', { p_task_id: this.task().id });
+      this.notice.set('Tarea completada.');
       this.changed.emit();
     });
   }

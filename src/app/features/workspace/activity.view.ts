@@ -65,12 +65,21 @@ type NfcRecord = { recordType: string; encoding?: string; data?: DataView };
     }
     @if (mode() === 'calendar') {
       <div class="portal-card portal-form">
-        <label>Mes<input type="month" [(ngModel)]="month" (ngModelChange)="refresh()"></label>
+        <label>Mes<input type="month" [(ngModel)]="month" (ngModelChange)="refresh()" [disabled]="loading()"></label>
         @if (calendar()?.configured && (calendar()?.manage_general || calendar()?.scope_ids?.length)) {
           <button type="button" (click)="edit()">Agregar evento</button>
         }
         @if (calendar() && !calendar()?.configured) { <p>El calendario de Outlook aún no está conectado.</p> }
       </div>
+      <article class="portal-card portal-stack">
+        <h2>Mis fechas límite</h2>
+        <ul class="portal-list">
+          @for (task of calendarTasks(); track task.id) {
+            <li><strong>{{ task.fecha }}</strong> · {{ task.titulo }}</li>
+          } @empty { @if (!loading()) { <li>No hay pendientes con fecha límite este mes.</li> } }
+        </ul>
+        <a routerLink="/portal/tareas">Abrir tareas</a>
+      </article>
       <div class="portal-grid portal-stack">
         @for (event of calendar()?.events ?? []; track event.id) {
           <article class="portal-card"><h2>{{ event.title }}</h2>
@@ -119,6 +128,7 @@ export class ActivityView extends MemberView implements OnInit {
   readonly notices = signal<Notice[]>([]);
   readonly noticeMore = signal(false);
   readonly calendarScopes = signal<Scope[]>([]);
+  private readonly assignedDeadlines = signal<Task[] | null>(null);
   readonly editing = signal(false);
   readonly scanning = signal(false);
   private nfc?: AbortController;
@@ -138,7 +148,10 @@ export class ActivityView extends MemberView implements OnInit {
   refresh() {
     void this.run(async () => {
       const mode = this.mode();
-      if (mode === 'calendar') return this.readCalendar();
+      if (mode === 'calendar') {
+        await Promise.all([this.readCalendar(), this.readDeadlines()]);
+        return;
+      }
       if (mode === 'notices') return this.readNotices(false);
       const jobs: Promise<unknown>[] = [];
       if (mode === 'home' || mode === 'lab') jobs.push(this.readPresence());
@@ -202,6 +215,24 @@ export class ActivityView extends MemberView implements OnInit {
   private async readCalendar() {
     const result = await this.api.functions<Calendar>('organization-calendar', { action: 'list', month: this.month });
     this.calendar.set(result);
+  }
+  private async readDeadlines() {
+    if (this.assignedDeadlines()) return;
+    const rows: Task[] = [];
+    let last: number | null = null;
+    while (true) {
+      const page: Page<Task> = await this.api.rpc('xae_assigned_task_page', {
+        p_scope: null, p_team: null, p_state: 'pendiente', p_kind: null, p_after: last,
+      });
+      rows.push(...page.items);
+      if (!page.more || !page.items.length) break;
+      last = page.items[page.items.length - 1].id;
+    }
+    this.assignedDeadlines.set(rows);
+  }
+  calendarTasks() {
+    return (this.assignedDeadlines() ?? []).filter(task => task.fecha.startsWith(this.month))
+      .sort((a, b) => a.fecha.localeCompare(b.fecha));
   }
   edit(event?: Appointment) {
     void this.run(async () => {
