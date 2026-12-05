@@ -1,0 +1,68 @@
+<main [class]="mode === 'invite' ? 'register-container' : 'login-container'">
+  <div [class]="mode === 'invite' ? 'register-background' : 'login-background'" aria-hidden="true"><div class="grid-overlay"></div></div>
+  <div [class]="mode === 'invite' ? 'register-card' : 'login-card'">
+    <span class="corner-decoration top-left" aria-hidden="true"></span>
+    <span class="corner-decoration top-right" aria-hidden="true"></span>
+    <span class="corner-decoration bottom-left" aria-hidden="true"></span>
+    <span class="corner-decoration bottom-right" aria-hidden="true"></span>
+    <header [class]="mode === 'invite' ? 'register-header' : 'login-header'">
+      <a class="logo-container" routerLink="/" aria-label="Inicio de XAE"><img class="logo" src="assets/images/logo.svg" alt="" width="80" height="80"></a>
+      <h1 [class]="mode === 'invite' ? 'register-title' : 'login-title'">{{ title }}</h1>
+      <p [class]="mode === 'invite' ? 'register-subtitle' : 'login-subtitle'">Xavierian Aerospace Engineering</p>
+    </header>
+    @if (error()) { <p class="error-message" role="alert">{{ error() }}</p> }
+    @if (notice()) { <p class="access-notice" role="status">{{ notice() }}</p> }
+    @if (mode !== 'invite' || validInvite()) {
+      <form #f="ngForm" (ngSubmit)="submit()" [class]="mode === 'invite' ? 'register-form' : 'login-form'">
+        <label class="form-group"><span class="form-label">Correo electrónico</span>
+          <input class="form-input" name="email" type="email" required email autocomplete="email" [(ngModel)]="email">
+        </label>
+        @if (mode === 'invite' && !confirming) {
+          <label class="form-group"><span class="form-label">Nombre</span>
+            <input class="form-input" name="first" required maxlength="100" autocomplete="given-name" [(ngModel)]="first">
+          </label>
+          <label class="form-group"><span class="form-label">Apellidos</span>
+            <input class="form-input" name="last" required maxlength="100" autocomplete="family-name" [(ngModel)]="last">
+          </label>
+        }
+        @if (confirming) {
+          <label class="form-group"><span class="form-label">Código recibido por correo</span>
+            <input class="form-input" name="code" required pattern="[0-9]{6,10}" inputmode="numeric" autocomplete="one-time-code" [(ngModel)]="code">
+          </label>
+        }
+        @if (mode === 'login' || confirming) {
+          <div class="form-group">
+            <label class="form-label" for="access-password">Contraseña</label>
+            <div class="input-container">
+              <input class="form-input" id="access-password" name="password" [type]="reveal() ? 'text' : 'password'" required
+                [attr.autocomplete]="confirming ? 'new-password' : 'current-password'" [(ngModel)]="password">
+              <button type="button" class="toggle-password" [attr.aria-pressed]="reveal()" (click)="reveal.set(!reveal())">
+                {{ reveal() ? 'Ocultar' : 'Mostrar' }}
+              </button>
+            </div>
+          </div>
+        }
+        @if (confirming) {
+          <label class="form-group"><span class="form-label">Confirmar contraseña</span>
+            <input class="form-input" name="confirmation" type="password" required autocomplete="new-password" [(ngModel)]="confirmation">
+          </label>
+        }
+        <div class="form-options">
+          @if (mode === 'login') { <a class="forgot-password" routerLink="/recuperar">¿Olvidaste tu contraseña?</a> }
+          @else {
+            <button type="button" class="mode-link" [disabled]="busy()" (click)="confirming = !confirming; reveal.set(false); notice.set(''); error.set('')">
+              {{ confirming ? 'Solicitar otro código' : 'Ya tengo un código' }}
+            </button>
+          }
+        </div>
+        <button [class]="mode === 'invite' ? 'btn-submit' : 'btn-login'" type="submit" [disabled]="busy() || f.invalid">
+          <span class="btn-text">{{ busy() ? 'Procesando…' : submitLabel }}</span>
+        </button>
+      </form>
+    } @else if (busy()) { <p role="status">Verificando invitación…</p> }
+    <footer [class]="mode === 'invite' ? 'register-footer' : 'login-footer'">
+      @if (mode !== 'login') { <a class="back-link" routerLink="/login">Ir al inicio de sesión</a> }
+      <a class="back-link" routerLink="/">← Volver al inicio</a>
+    </footer>
+  </div>
+</main>

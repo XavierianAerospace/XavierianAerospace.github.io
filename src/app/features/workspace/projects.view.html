@@ -1,0 +1,150 @@
+@if (scopeId()) {
+  <div class="project-detail-container">
+    <header class="project-header">
+      <a class="btn-back" [routerLink]="current()?.parent_id ? ['/proyectos', current()?.parent_id] : ['/proyectos']">← Volver a proyectos</a>
+      @if (current(); as parent) {
+        <div class="header-content">
+          <div class="title-section">
+            @if (logo()) { <img [src]="logo()" alt="" width="80" height="80"> }
+            <h1 class="project-title">{{ parent.name }}</h1>
+          </div>
+          <div class="project-tags"><span class="tag">{{ kinds[parent.kind] || parent.kind }}</span></div>
+        </div>
+      }
+    </header>
+    <ng-container [ngTemplateOutlet]="feedback" />
+    @if (current(); as parent) {
+      <div class="content-grid">
+        <div class="main-column">
+          <section class="section portal-card">
+            <h2 class="section-title">Apartados</h2>
+            <div class="section-border"></div>
+            <ng-container [ngTemplateOutlet]="cards" />
+          </section>
+          <section class="section portal-card">
+            <h2 class="section-title">Documentos del apartado</h2>
+            <div class="section-border"></div>
+            @for (report of reportRows(); track report.id) {
+              <div class="portal-actions"><span>{{ report.title }}</span>
+                <button type="button" class="secondary" [disabled]="loading()" (click)="pdf(report)">Ver PDF</button>
+              </div>
+            } @empty { @if (!loading()) { <p>No hay informes publicados en este apartado.</p> } }
+            <a [routerLink]="['/documentos', parent.id]">Ver y editar documentos</a>
+          </section>
+          @if (parent.can_manage && parent.child_kinds.length) {
+            <form class="section portal-card portal-form" #form="ngForm" (ngSubmit)="create(parent.id)">
+              <h2 class="section-title">Agregar apartado</h2>
+              <label>Tipo<select name="kind" [(ngModel)]="childKind" required>
+                @for (kind of parent.child_kinds; track kind) { <option [value]="kind">{{ kinds[kind] || kind }}</option> }
+              </select></label>
+              <label>Nombre<input name="name" required maxlength="120" [(ngModel)]="childName"></label>
+              <button type="submit" [disabled]="loading() || form.invalid">Crear apartado</button>
+            </form>
+          }
+        </div>
+        <aside class="sidebar-column">
+          <section class="section portal-card">
+            <h2 class="sidebar-title">Integrantes del apartado</h2>
+            <div class="members-list">
+              @for (person of people(); track person.id) {
+                <div class="member-item"><div class="member-info">
+                  <p class="member-name">{{ memberName(person) }}</p>
+                  <p class="member-role">{{ person.role === 'lead' ? 'Líder' : 'Miembro' }}</p>
+                </div></div>
+              } @empty { @if (!loading()) { <p class="no-members">No hay personas asignadas.</p> } }
+            </div>
+            @if (parent.can_manage) {
+              <button type="button" class="secondary" [disabled]="loading()" (click)="loadDirectory()">Asignar rol</button>
+              @if (directory().length) {
+                <div class="portal-form">
+                  <label>Persona<select [(ngModel)]="personId"><option [ngValue]="null">Seleccionar</option>
+                    @for (person of directory(); track person.id) { <option [ngValue]="person.id">{{ memberName(person) }}</option> }
+                  </select></label>
+                  <label>Rol<select [(ngModel)]="role"><option value="member">Miembro</option><option value="lead">Líder</option><option value="">Retirar</option></select></label>
+                  <button type="button" [disabled]="loading() || !personId" (click)="assign(parent.id)">Guardar rol</button>
+                </div>
+              }
+            }
+          </section>
+          <section class="section portal-card">
+            <h2 class="sidebar-title">Recursos del proyecto</h2>
+            <a routerLink="/calendario">Calendario del semillero</a>
+            @if (parent.can_manage) {
+              <div class="portal-form portal-stack">
+                <label>Cambiar logo<input type="file" accept="image/png,image/jpeg" (change)="updateLogo($event, parent.id)"></label>
+              </div>
+            }
+          </section>
+        </aside>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="projects-container">
+    <div class="background-effects" aria-hidden="true"><div class="grid-overlay"></div></div>
+    <header class="projects-header">
+      <div class="header-content">
+        <div class="title-section">
+          <span class="subtitle-tag">// PORTAFOLIO XAE</span>
+          <h1 class="page-title">Proyectos</h1>
+          <p class="page-description">Explora los proyectos y equipos del semillero.</p>
+        </div>
+        @if (profile() && !loading() && !error()) {
+          <div class="stats-section">
+            <div class="stat-item"><span class="stat-value">{{ count('project') }}</span><span class="stat-label">Proyectos</span></div>
+            <div class="stat-item"><span class="stat-value">{{ count('group') }}</span><span class="stat-label">Grupos</span></div>
+          </div>
+        }
+      </div>
+      <div class="header-line"><div class="line-glow"></div></div>
+    </header>
+    <ng-container [ngTemplateOutlet]="feedback" />
+    @if (profile()) {
+      <section class="filters-section" aria-label="Filtrar proyectos">
+        <div class="filters-container">
+          <label class="filter-group"><span class="filter-label">Nombre</span>
+            <input class="filter-input" type="search" [(ngModel)]="query" placeholder="Buscar proyecto o grupo">
+          </label>
+          <label class="filter-group"><span class="filter-label">Tipo</span>
+            <select class="filter-select" [(ngModel)]="kindFilter">
+              <option value="">Todos</option><option value="project">Proyectos</option><option value="group">Grupos</option>
+            </select>
+          </label>
+        </div>
+        <div class="results-count"><strong class="count-number">{{ visible().length }}</strong> resultados</div>
+      </section>
+      <ng-container [ngTemplateOutlet]="cards" />
+    } @else {
+      <div class="empty-state">
+        <p class="empty-text">Proyectos y equipos</p>
+        <a class="retry-btn" routerLink="/login" [queryParams]="{ volver: '/proyectos' }">Inicia sesión para consultar el catálogo</a>
+      </div>
+    }
+  </div>
+}
+
+<ng-template #feedback>
+  @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
+  @if (notice()) { <p role="status">{{ notice() }}</p> }
+  @if (loading()) { <p class="loading-state" role="status">Consultando proyectos…</p> }
+</ng-template>
+
+<ng-template #cards>
+  <div class="projects-grid">
+    @for (scope of visible(); track scope.id) {
+      <a class="project-card" [routerLink]="['/proyectos', scope.id]">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="project-header">
+          <div class="project-icon" aria-hidden="true">◇</div>
+          <span class="project-id">#{{ scope.id }}</span>
+        </div>
+        <div class="project-content">
+          <h2 class="project-name">{{ scope.name }}</h2>
+          <div class="project-tags"><span class="tag">{{ kinds[scope.kind] || scope.kind }}</span></div>
+        </div>
+      </a>
+    } @empty {
+      @if (!loading() && !error()) { <p class="empty-state">No hay apartados en esta selección.</p> }
+    }
+  </div>
+</ng-template>

@@ -1,0 +1,87 @@
+<div class="members-container">
+  <div class="background-effects" aria-hidden="true"><div class="grid-overlay"></div></div>
+  <header class="members-header">
+    <div class="header-content">
+      <div class="title-section">
+        <span class="subtitle-tag">// EQUIPO XAE</span>
+        <h1 class="page-title">Integrantes</h1>
+        <p class="page-description">Conoce a las personas que forman parte del semillero.</p>
+      </div>
+      @if (profile() && !loading() && !error()) {
+        <div class="stats-section">
+          <div class="stat-item"><span class="stat-value">{{ people().length }}</span><span class="stat-label">Integrantes</span></div>
+          <div class="stat-item"><span class="stat-value">{{ areas().length }}</span><span class="stat-label">Áreas</span></div>
+        </div>
+      }
+    </div>
+    <div class="header-line"><div class="line-glow"></div></div>
+  </header>
+  @if (profile()) {
+    <section class="filters-section" aria-label="Filtrar integrantes">
+      <div class="filters-container">
+        <label class="filter-group"><span class="filter-label">Nombre</span>
+          <input class="filter-input" type="search" [ngModel]="query()" (ngModelChange)="query.set($event)" placeholder="Buscar integrante">
+        </label>
+        <label class="filter-group"><span class="filter-label">Rol</span>
+          <select class="filter-select" [ngModel]="onlyLeads()" (ngModelChange)="onlyLeads.set($event)">
+            <option [ngValue]="false">Todos</option><option [ngValue]="true">Líderes</option>
+          </select>
+        </label>
+        <label class="filter-group"><span class="filter-label">Área</span>
+          <select class="filter-select" [ngModel]="area()" (ngModelChange)="area.set($event)">
+            <option value="">Todas las áreas</option>
+            @for (name of areas(); track name) { <option [value]="name">{{ name }}</option> }
+          </select>
+        </label>
+      </div>
+      <div class="results-count"><strong class="count-number">{{ visible().length }}</strong> resultados</div>
+    </section>
+    @if (loading()) { <p class="loading-state" role="status">Consultando integrantes…</p> }
+    @if (error()) { <p class="error-state" role="alert">{{ error() }}</p> }
+    <div class="members-grid">
+      @for (person of visible(); track person.id) {
+        <article class="member-card">
+          <div class="card-glow"></div>
+          <div class="member-avatar"><span class="avatar-placeholder" aria-hidden="true">{{ initials(person) }}</span></div>
+          <div class="member-info">
+            <span class="role-badge" [attr.data-role]="person.liderSubsistema ? 'leader' : 'member'">
+              {{ person.liderSubsistema ? 'Líder de apartado' : 'Integrante' }}
+            </span>
+            <h2 class="member-name">{{ memberName(person) }}</h2>
+            @if (person.subsistemas?.length) {
+              <div class="member-projects">
+                <div class="projects-label">Áreas</div>
+                <p class="projects-list">{{ person.subsistemas?.join(' · ') }}</p>
+              </div>
+            }
+            <button class="secondary" type="button" (click)="selected.set(person); memberDialog.showModal()">Ver integrante</button>
+          </div>
+        </article>
+      } @empty {
+        @if (!loading() && !error()) { <p class="empty-state">No hay integrantes que coincidan.</p> }
+      }
+    </div>
+    <dialog #memberDialog class="modal-container" aria-labelledby="member-card-name" (close)="selected.set(null)">
+      @if (selected(); as person) {
+        <div class="modal-content">
+          <button class="modal-close" type="button" (click)="memberDialog.close()" aria-label="Cerrar ficha">×</button>
+          <span class="modal-role-badge">{{ person.liderSubsistema ? 'Líder de apartado' : 'Integrante' }}</span>
+          <h2 class="modal-name" id="member-card-name">{{ memberName(person) }}</h2>
+          @if (person.liderSubsistema) { <p>Coordina {{ person.liderSubsistema }}</p> }
+          <div class="modal-section">
+            <h3 class="modal-section-title">Áreas del semillero</h3>
+            <ul class="portal-list">
+              @for (area of person.subsistemas ?? []; track $index) { <li>{{ area }}</li> }
+              @empty { <li>Sin áreas asignadas.</li> }
+            </ul>
+          </div>
+        </div>
+      }
+    </dialog>
+  } @else {
+    <div class="empty-state">
+      <p class="empty-text">Directorio del semillero</p>
+      <a class="retry-btn" routerLink="/login" [queryParams]="{ volver: '/integrantes' }">Inicia sesión para consultar el directorio</a>
+    </div>
+  }
+</div>

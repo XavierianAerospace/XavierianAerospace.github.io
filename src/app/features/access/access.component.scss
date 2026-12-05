@@ -1,0 +1,25 @@
+@use 'sass:meta';
+
+:host(:not(.invite-access)) {
+  @include meta.load-css('../auth/login/login.component');
+}
+
+:host(.invite-access) {
+  @include meta.load-css('../auth/register/register.component');
+}
+
+.logo-container { display: inline-block; }
+#access-password { padding-inline-end: 76px; }
+.mode-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--color-accent-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.access-notice {
+  color: var(--color-accent-primary);
+  margin-bottom: 1rem;
+}
+footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }

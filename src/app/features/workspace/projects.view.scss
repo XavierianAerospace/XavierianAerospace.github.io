@@ -1,0 +1,32 @@
+@use 'sass:meta';
+
+:host {
+  display: block;
+}
+
+:host(.projects-catalog) {
+  @include meta.load-css('../projects/projects.component');
+}
+
+:host(.project-details) {
+  @include meta.load-css('../projects/project-detail/project-detail.component');
+
+  .projects-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  }
+
+  .project-card {
+    display: block;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1rem;
+
+    &:hover, &:focus-visible { border-color: var(--color-accent-primary); }
+  }
+
+  .project-header { overflow-wrap: anywhere; }
+  .project-icon, .project-id { color: var(--color-accent-primary); }
+  .project-name { font-size: 1rem; }
+}

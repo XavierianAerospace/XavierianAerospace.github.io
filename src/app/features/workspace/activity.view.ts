@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, inject, DestroyRef, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -15,19 +15,50 @@ type NfcReader = EventTarget & { scan(options: { signal: AbortSignal }): Promise
 type NfcRecord = { recordType: string; encoding?: string; data?: DataView };
 
 @Component({
-  selector: 'xae-activity', standalone: true, imports: [DatePipe, FormsModule, RouterLink],
+  selector: 'xae-activity', standalone: true, imports: [DatePipe, FormsModule, NgTemplateOutlet, RouterLink],
+  styleUrl: '../actlab/actlab.component.scss',
   template: `
+    @if (mode() === 'lab') {
+      <div class="actlab-container">
+        <header class="actlab-header"><h1 class="actlab-title">ActLab</h1></header>
+        <div class="actlab-content">
+          <ng-container [ngTemplateOutlet]="feedback" />
+          <section class="lab-status-card">
+            <div class="status-header"><div class="status-info">
+              <h2 class="status-title">Actividad del laboratorio</h2>
+              @if (attendance(); as marker) {
+                <p class="status-location">{{ marker.inside ? 'Tu entrada está activa' : 'Estás fuera del laboratorio' }}</p>
+              }
+            </div></div>
+            <ng-container [ngTemplateOutlet]="attendanceActions" />
+          </section>
+          <section class="active-members-section">
+            <h2 class="section-title">Integrantes en el laboratorio</h2>
+            <div class="members-grid">
+              @for (member of presence(); track member.id) {
+                <article class="member-card"><strong class="member-name">{{ member.nombre }}</strong></article>
+              } @empty {
+                @if (!loading() && !error()) { <p class="no-members">No hay entradas activas.</p> }
+              }
+            </div>
+          </section>
+        </div>
+      </div>
+    }
+    <ng-template #feedback>
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
     @if (loading()) { <p role="status">Actualizando…</p> }
-    @if (mode() === 'home' || mode() === 'lab') {
+    </ng-template>
+    @if (mode() !== 'lab') { <ng-container [ngTemplateOutlet]="feedback" /> }
+    @if (mode() === 'home') {
       <div class="portal-grid">
         @if (mode() === 'home') {
           <article class="portal-card"><h2>Mis pendientes</h2>
             <ul class="portal-list">
               @for (task of tasks(); track task.id) { <li>{{ task.titulo }} · {{ task.fecha }}</li> }
               @empty { @if (!loading()) { <li>No tienes pendientes en esta selección.</li> } }
-            </ul><a routerLink="/portal/tareas">Abrir tareas</a>
+            </ul><a routerLink="/mis-tareas">Abrir tareas</a>
           </article>
         }
         <article class="portal-card"><h2>En el laboratorio</h2>
@@ -36,16 +67,21 @@ type NfcRecord = { recordType: string; encoding?: string; data?: DataView };
             @empty { @if (!loading()) { <li>No hay entradas activas.</li> } }
           </ul>
           @if (attendance(); as marker) { <p>{{ marker.inside ? 'Tu entrada está activa' : 'Estás fuera del laboratorio' }}</p> }
-          @if (supportsNfc()) {
-            <button type="button" class="secondary" [disabled]="scanning()" (click)="scan()">Marcar con NFC</button>
-            @if (scanning()) { <button type="button" class="secondary" (click)="cancelScan()">Cancelar lectura</button> }
-          } @else { <p>Para marcar entrada o salida con NFC, abre XAEApp en tu teléfono.</p> }
+          <ng-container [ngTemplateOutlet]="attendanceActions" />
         </article>
       </div>
     }
+    <ng-template #attendanceActions>
+      @if (supportsNfc()) {
+        <div class="portal-actions">
+          <button type="button" class="secondary" [disabled]="scanning()" (click)="scan()">Marcar con NFC</button>
+          @if (scanning()) { <button type="button" class="secondary" (click)="cancelScan()">Cancelar lectura</button> }
+        </div>
+      } @else { <p>Para marcar entrada o salida con NFC, abre XAEApp en tu teléfono.</p> }
+    </ng-template>
     @if (mode() === 'home' || mode() === 'launches') {
       <div class="portal-stack">
-        @if (mode() === 'home') { <h2>Lanzamientos de hoy</h2><a routerLink="/portal/lanzamientos">Ver lanzamientos mundiales</a> }
+        @if (mode() === 'home') { <h2>Lanzamientos de hoy</h2><a routerLink="/lanzamientos">Ver lanzamientos mundiales</a> }
         @if (launchError()) { <p role="alert" class="portal-error">{{ launchError() }}</p> }
         <div class="portal-grid">
           @for (launch of visibleLaunches(); track launch.id || launch.code) {
@@ -78,7 +114,7 @@ type NfcRecord = { recordType: string; encoding?: string; data?: DataView };
             <li><strong>{{ task.fecha }}</strong> · {{ task.titulo }}</li>
           } @empty { @if (!loading()) { <li>No hay pendientes con fecha límite este mes.</li> } }
         </ul>
-        <a routerLink="/portal/tareas">Abrir tareas</a>
+        <a routerLink="/mis-tareas">Abrir tareas</a>
       </article>
       <div class="portal-grid portal-stack">
         @for (event of calendar()?.events ?? []; track event.id) {

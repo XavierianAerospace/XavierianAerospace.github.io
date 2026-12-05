@@ -14,11 +14,18 @@
       <h4 class="section-title">Enlaces Rápidos</h4>
       <ul class="footer-links">
         <li *ngFor="let link of quickLinks">
-          <a [href]="link.url">{{ link.label }}</a>
+          <a [routerLink]="link.url">{{ link.label }}</a>
         </li>
       </ul>
     </div>
 
+    <div class="footer-section">
+      <h4 class="section-title">Contacto</h4>
+      <ul class="contact-list">
+        <li><a href="https://www.javeriana.edu.co/">Pontificia Universidad Javeriana</a></li>
+        <li>Bogotá, Colombia</li>
+      </ul>
+    </div>
     <div class="footer-section">
       <h4 class="section-title">Síguenos</h4>
       <div class="social-links">

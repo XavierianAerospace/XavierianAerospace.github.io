@@ -1,0 +1,68 @@
+<nav class="navbar" aria-label="Navegación principal">
+  <div class="navbar-container">
+    <div class="navbar-logo">
+      <a routerLink="/" (click)="close()" aria-label="Inicio de XAE">
+        <img src="assets/images/logo.svg" alt="XAE" width="50" height="50">
+      </a>
+      <span class="logo-text" aria-hidden="true">XAE</span>
+    </div>
+    <ul class="navbar-menu">
+      @for (item of main(); track item.route) {
+        <li><a [routerLink]="item.route" routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact }" (click)="close()">{{ item.label }}</a></li>
+      }
+    </ul>
+    <div class="navbar-auth">
+      @if (user(); as profile) {
+        <button type="button" class="user-menu" [attr.aria-expanded]="accountOpen()"
+          aria-controls="xae-account-menu" (click)="accountOpen.set(!accountOpen())">
+          <span class="user-avatar"><span class="avatar-initials">{{ initials() }}</span></span>
+          <span class="user-info"><span class="user-name">{{ name() }}</span><span class="user-role">{{ profile.rango }}</span></span>
+          <span class="dropdown-arrow" aria-hidden="true" [class.open]="accountOpen()">&#9662;</span>
+        </button>
+        <div id="xae-account-menu" class="user-dropdown" [class.open]="accountOpen()" [inert]="!accountOpen()">
+          <ul class="dropdown-menu">
+            <li><a routerLink="/perfil" (click)="close()">Mi Perfil</a></li>
+            @for (item of more(); track item.route) {
+              <li><a [routerLink]="item.route" (click)="close()">{{ item.label }}</a></li>
+            }
+            <li class="dropdown-divider"></li>
+            <li><button type="button" class="logout-item menu-logout" (click)="logout()">Cerrar Sesión</button></li>
+          </ul>
+        </div>
+      } @else {
+        <a class="btn-login" routerLink="/login" (click)="close()">Iniciar Sesión</a>
+      }
+    </div>
+    <button type="button" class="hamburger" [class.active]="menuOpen()" aria-controls="xae-mobile-menu"
+      [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="menuOpen.set(!menuOpen())"><span></span><span></span><span></span></button>
+  </div>
+
+  <div class="menu-movil" id="xae-mobile-menu" [class.open]="menuOpen()" [inert]="!menuOpen()">
+    <ul>
+      @for (item of main(); track item.route) {
+        <li><a [routerLink]="item.route" routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact }" (click)="close()">{{ item.label }}</a></li>
+      }
+      @if (user()) {
+        @for (item of more(); track item.route) {
+          <li><a [routerLink]="item.route" (click)="close()">{{ item.label }}</a></li>
+        }
+      }
+    </ul>
+    <div class="auth-movil">
+      @if (user(); as profile) {
+        <div class="user-info-movil">
+          <span class="user-avatar-movil"><span class="avatar-initials">{{ initials() }}</span></span>
+          <span class="user-details-movil"><span class="user-name-movil">{{ name() }}</span><span class="user-role-movil">{{ profile.rango }}</span></span>
+        </div>
+        <a class="btn-profile-movil" routerLink="/perfil" (click)="close()">Mi Perfil</a>
+        <button type="button" class="btn-logout-movil" (click)="logout()">Cerrar Sesión</button>
+      } @else {
+        <a class="btn-login-movil" routerLink="/login" (click)="close()">Iniciar Sesión</a>
+      }
+    </div>
+  </div>
+  <div class="overlay-movil" [class.open]="menuOpen()" (click)="close()"></div>
+</nav>

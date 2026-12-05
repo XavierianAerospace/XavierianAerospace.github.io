@@ -1,0 +1,127 @@
+    <div class="profile-page">
+    <header class="profile-header"><h1 class="page-title">Mi perfil</h1></header>
+    @if (error()) { <p role="alert" class="portal-error">{{ error() }}</p> }
+    @if (notice()) { <p role="status">{{ notice() }}</p> }
+    @if (profile(); as user) {
+      <div class="profile-card">
+        <span class="corner-decoration top-left" aria-hidden="true"></span>
+        <span class="corner-decoration top-right" aria-hidden="true"></span>
+        <span class="corner-decoration bottom-left" aria-hidden="true"></span>
+        <span class="corner-decoration bottom-right" aria-hidden="true"></span>
+        <div class="avatar-section">
+          <div class="avatar-container">
+            @if (photo()) { <img class="avatar-image" [src]="photo()" alt="Foto de perfil"> }
+            @else { <span class="avatar-placeholder" aria-hidden="true">{{ user.nombre.charAt(0) }}{{ user.apellidos.charAt(0) }}</span> }
+          </div>
+          <div class="user-info">
+            <h2 class="user-name">{{ user.nombre }} {{ user.apellidos }}</h2>
+            <p class="user-role" [class.role-admin]="user.executive_overview || user.role === 'superuser'"
+              [class.role-leader]="!user.executive_overview && user.role !== 'superuser' && !!user.liderSubsistema"
+              [class.role-member]="!user.executive_overview && user.role !== 'superuser' && !user.liderSubsistema">{{ user.rango }}</p>
+            <p class="user-email">{{ user.email }}</p>
+          </div>
+          <button type="button" class="coin" (click)="credentialQr()" [disabled]="loading()"
+            [attr.aria-expanded]="!!credential()" aria-label="Mostrar u ocultar credencial digital">
+            <img src="assets/images/logo.svg" width="48" height="48" alt="">
+          </button>
+        </div>
+        @if (credential(); as card) {
+          <section class="credential-panel">
+            <h3>Credencial digital · XAE-{{ (card.member_number || user.id).toString().padStart(6, '0') }}</h3>
+            <img [src]="card.qr" alt="Código QR de la credencial" width="168" height="168">
+            <p>Vence {{ card.expires_at | date:'short' }}</p>
+          </section>
+        }
+        <div class="stats-row">
+          <div class="mini-stat"><strong class="mini-stat-value">{{ user.tareasCompletadas ?? '—' }}</strong><span class="mini-stat-label">Tareas completadas</span></div>
+          <div class="mini-stat"><strong class="mini-stat-value">{{ user.tareasCreadas ?? '—' }}</strong><span class="mini-stat-label">Tareas creadas</span></div>
+          <div class="mini-stat"><strong class="mini-stat-value">{{ user.horasTrabajadas ?? '—' }}</strong><span class="mini-stat-label">Horas registradas</span></div>
+        </div>
+        <div class="divider"></div>
+        @if (personal(); as details) {
+          <div class="profile-details">
+            <div class="detail-group"><span class="detail-label">Ingreso al semillero</span><p class="detail-value">{{ user.fechaUnion || 'Pendiente de registrar' }}</p></div>
+            <div class="detail-group"><span class="detail-label">Fecha de nacimiento</span><p class="detail-value">{{ details.birth_date || 'Pendiente de registrar' }}</p></div>
+            <div class="detail-group">
+              <span class="detail-label">Carreras y semestres</span>
+              @for (program of details.programs; track $index) {
+                <p class="detail-value">{{ program.name }} · Semestre {{ program.semester }}</p>
+              } @empty { <p class="detail-value">Pendiente de registrar</p> }
+            </div>
+          </div>
+          @if (editing()) {
+        <form class="profile-form portal-form" #profileForm="ngForm" (ngSubmit)="save()">
+          <h3>Ficha del miembro</h3>
+          <label>Nombre<input name="first" required maxlength="100" [(ngModel)]="first"></label>
+          <label>Apellidos<input name="last" required maxlength="100" [(ngModel)]="last"></label>
+          <label>Fecha de nacimiento<input type="date" name="birth" [(ngModel)]="birth"></label>
+          @for (program of programs; track $index; let i = $index) {
+            <div class="portal-grid">
+              <label>Carrera<input [name]="'degree'+i" required maxlength="120" [(ngModel)]="program.name"></label>
+              <label>Semestre<input type="number" [name]="'semester'+i" required min="1" max="20" [(ngModel)]="program.semester"></label>
+            </div>
+            <button type="button" class="secondary" (click)="programs.splice(i, 1)">Quitar carrera</button>
+          }
+          <button type="button" class="secondary" [disabled]="programs.length >= 8" (click)="programs.push({name:'',semester:1})">Agregar carrera</button>
+          <label>Foto de perfil<input type="file" accept="image/jpeg,image/png" (change)="upload($event)"></label>
+          <button type="submit" [disabled]="loading() || profileForm.invalid">Guardar perfil</button>
+          <button type="button" class="secondary" (click)="editing.set(false)">Cancelar</button>
+        </form>
+          } @else {
+            <button type="button" class="btn-edit" [disabled]="loading()" (click)="editProfile()">Editar perfil</button>
+          }
+        } @else if (loading()) { <p role="status">Consultando ficha del miembro…</p> }
+      </div>
+      <section class="projects-section">
+        <h2 class="section-title">Proyectos y equipos</h2>
+        <div class="projects-grid">
+          @for (area of user.subsistemas ?? []; track $index) {
+            <div class="project-mini-card"><h3 class="project-mini-name">{{ area }}</h3></div>
+          } @empty { <p>No tienes equipos asignados.</p> }
+        </div>
+      </section>
+      <div class="account-section">
+        <h2 class="section-title">Mi cuenta</h2>
+        <div class="portal-stack">
+          <form class="portal-card portal-form" (ngSubmit)="hours()">
+            <h3>Registrar horas</h3>
+            <label>Fecha<input type="date" name="day" required [(ngModel)]="workedOn"></label>
+            <label>Horas<input type="number" name="hours" min="1" max="24" required [(ngModel)]="workedHours"></label>
+            <label>Nota<textarea name="notes" required maxlength="500" [(ngModel)]="workNotes"></textarea></label>
+            <button type="submit" [disabled]="loading()">Registrar</button>
+          </form>
+          <section class="portal-card portal-form">
+            <h3>GitHub</h3>
+            @if (github()?.login) { <p>{{ github()?.login }}</p> }
+            @if (github()?.user_code; as code) {
+              <p>Código de GitHub <strong>{{ code }}</strong></p>
+              <a href="https://github.com/login/device" target="_blank" rel="noopener noreferrer">Autorizar en GitHub</a>
+              <button type="button" class="secondary" [disabled]="loading()" (click)="githubAction('poll')">Verificar autorización</button>
+            } @else {
+              <button type="button" class="secondary" [disabled]="loading()" (click)="githubAction(github()?.enabled ? 'begin' : 'status')">
+                {{ github()?.enabled ? 'Vincular GitHub' : 'Consultar cuenta de GitHub' }}
+              </button>
+            }
+            <a routerLink="/recuperar">Cambiar contraseña por código</a>
+          </section>
+          <form class="portal-card portal-form" (ngSubmit)="verify()">
+            <h3>Verificar credencial</h3>
+            <label>Código de la credencial<input name="credential" required maxlength="80" [(ngModel)]="lookup"></label>
+            <button type="submit" class="secondary" [disabled]="loading()">Verificar</button>
+            @if (verified(); as valid) { <p>{{ valid.name }} · {{ valid.rank }}</p> }
+          </form>
+        </div>
+      </div>
+      @if (user.can_issue_member_invites) {
+        <form class="portal-card portal-form portal-stack" (ngSubmit)="invite()">
+          <h3>Invitaciones</h3>
+          <label>Número de personas<input type="number" name="capacity" required min="1" max="2147483647" [(ngModel)]="capacity"></label>
+          <button type="submit" [disabled]="loading()">Generar enlace</button>
+          @if (invitation()) {
+            <label>Enlace<input readonly [value]="invitation()"></label>
+            <button type="button" class="secondary" (click)="copyInvite()">Copiar enlace</button>
+          }
+        </form>
+      }
+    }
+    </div>

@@ -6,50 +6,9 @@ import { messageOf, PortalApi } from '../../core/services/portal-api';
 @Component({
   standalone: true,
   imports: [FormsModule, RouterLink],
-  template: `
-    <main class="access">
-      <a routerLink="/" aria-label="Inicio de XAE"><img src="assets/images/logo.svg" alt="XAE" width="64" height="64"></a>
-      <h1>{{ title }}</h1>
-      @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
-      @if (notice()) { <p role="status">{{ notice() }}</p> }
-      @if (mode !== 'invite' || validInvite()) {
-        <form #f="ngForm" (ngSubmit)="submit()" class="portal-form">
-          <label>Correo electrónico<input name="email" type="email" required email autocomplete="email" [(ngModel)]="email"></label>
-          @if (mode === 'invite' && !confirming) {
-            <label>Nombre<input name="first" required maxlength="100" autocomplete="given-name" [(ngModel)]="first"></label>
-            <label>Apellidos<input name="last" required maxlength="100" autocomplete="family-name" [(ngModel)]="last"></label>
-          }
-          @if (confirming) {
-            <label>Código recibido por correo<input name="code" required pattern="[0-9]{6,10}" inputmode="numeric" autocomplete="one-time-code" [(ngModel)]="code"></label>
-          }
-          @if (mode === 'login' || confirming) {
-            <label>Contraseña<input name="password" type="password" required [attr.autocomplete]="confirming ? 'new-password' : 'current-password'" [(ngModel)]="password"></label>
-          }
-          @if (confirming) {
-            <label>Confirmar contraseña<input name="confirmation" type="password" required autocomplete="new-password" [(ngModel)]="confirmation"></label>
-          }
-          <button type="submit" [disabled]="busy() || f.invalid">{{ busy() ? 'Procesando…' : submitLabel }}</button>
-        </form>
-        @if (mode === 'invite' || mode === 'recovery') {
-          <button type="button" class="secondary" [disabled]="busy()" (click)="confirming = !confirming; notice.set(''); error.set('')">
-            {{ confirming ? 'Solicitar otro código' : 'Ya tengo un código' }}
-          </button>
-        }
-      } @else if (busy()) { <p role="status">Verificando invitación…</p> }
-      <p class="access-links">
-        @if (mode === 'login') { <a routerLink="/recuperar">Recuperar contraseña</a> }
-        @else { <a routerLink="/login">Ir al inicio de sesión</a> }
-      </p>
-    </main>
-  `,
-  styles: `
-    :host { min-height:100dvh; display:grid; place-items:center; padding:24px; }
-    .access { width:min(100%, 440px); padding:clamp(20px,5vw,36px);
-      background:var(--color-bg-secondary); border:1px solid var(--color-border); border-radius:12px; }
-    h1 { margin-block:8px 20px; line-height:1.2; }
-    .access-links { margin-top:18px; }
-    .secondary { margin-top:14px; }
-  `,
+  templateUrl: './access.component.html',
+  styleUrl: './access.component.scss',
+  host: { '[class.invite-access]': "mode === 'invite'" },
 })
 export class AccessComponent {
   private readonly api = inject(PortalApi);
@@ -57,6 +16,7 @@ export class AccessComponent {
   private readonly router = inject(Router);
   readonly mode = this.route.snapshot.data['mode'] as 'login' | 'invite' | 'recovery';
   readonly busy = signal(false);
+  readonly reveal = signal(false);
   readonly error = signal('');
   readonly notice = signal('');
   readonly validInvite = signal(false);
@@ -103,7 +63,7 @@ export class AccessComponent {
       if (this.mode === 'login') {
         await this.api.signIn(email, this.password);
         const next = this.route.snapshot.queryParamMap.get('volver');
-        await this.router.navigateByUrl(next && /^\/(portal|proyectos|integrantes|perfil|mis-tareas|impresora3d|actlab|admin)(\/|\?|$)/.test(next)
+        await this.router.navigateByUrl(next && /^\/(portal|proyectos|integrantes|perfil|mis-tareas|inventario|impresora3d|actlab|admin|documentos|calendario|lanzamientos|notificaciones)(\/|\?|$)/.test(next)
           ? next : '/portal');
         return;
       }

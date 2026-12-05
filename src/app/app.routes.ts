@@ -10,6 +10,9 @@ const requireMember: CanActivateFn = async (_route, state) => {
 };
 const access = () => import('./features/access/access.component').then(m => m.AccessComponent);
 const workspace = () => import('./features/workspace/workspace.component').then(m => m.WorkspaceComponent);
+const memberPage = (path: string, section: string, title: string) => ({
+  path, canActivate: [requireMember], loadComponent: workspace, data: { section }, title: title + ' | XAE',
+});
 
 export const routes: Routes = [
   { path: 'login', loadComponent: access, data: { mode: 'login' }, title: 'Iniciar sesión | XAE' },
@@ -21,14 +24,20 @@ export const routes: Routes = [
     children: [
       { path: '', loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent), title: 'Inicio | XAE' },
       { path: 'portal', canActivate: [requireMember], loadComponent: workspace, title: 'Portal | XAE' },
-      { path: 'proyectos', redirectTo: 'portal/proyectos', pathMatch: 'full' },
-      { path: 'proyectos/:id', redirectTo: 'portal/proyectos/:id' },
-      { path: 'integrantes', redirectTo: 'portal/integrantes' },
-      { path: 'mis-tareas', redirectTo: 'portal/tareas' },
-      { path: 'impresora3d', redirectTo: 'portal/inventario' },
-      { path: 'actlab', redirectTo: 'portal/laboratorio' },
-      { path: 'perfil', redirectTo: 'portal/perfil' },
-      { path: 'admin', redirectTo: 'portal/liderazgo' },
+      { path: 'proyectos', loadComponent: workspace, data: { section: 'proyectos' }, title: 'Proyectos | XAE' },
+      { path: 'integrantes', loadComponent: workspace, data: { section: 'integrantes' }, title: 'Integrantes | XAE' },
+      memberPage('proyectos/:id', 'proyectos', 'Proyecto'),
+      memberPage('mis-tareas', 'tareas', 'Mis tareas'),
+      memberPage('inventario', 'inventario', 'Inventario'),
+      { path: 'impresora3d', redirectTo: 'inventario' },
+      memberPage('actlab', 'laboratorio', 'ActLab'),
+      memberPage('perfil', 'perfil', 'Perfil'),
+      memberPage('admin', 'liderazgo', 'Entregas'),
+      memberPage('documentos', 'documentos', 'Documentos'),
+      memberPage('documentos/:id', 'documentos', 'Documentos del proyecto'),
+      memberPage('calendario', 'calendario', 'Calendario'),
+      memberPage('lanzamientos', 'lanzamientos', 'Lanzamientos'),
+      memberPage('notificaciones', 'notificaciones', 'Notificaciones'),
       { path: 'portal/:section', canActivate: [requireMember], loadComponent: workspace, title: 'Portal | XAE' },
       { path: 'portal/:section/:id', canActivate: [requireMember], loadComponent: workspace, title: 'Portal | XAE' },
     ],

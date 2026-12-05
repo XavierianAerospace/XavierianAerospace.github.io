@@ -1,0 +1,76 @@
+<div class="home-container">
+  <section class="hero-banner">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="title-line">Xavierian</span>
+        <span class="title-line">Aerospace</span>
+        <span class="title-line">Engineering</span>
+      </h1>
+      <p class="hero-subtitle">
+        Desarrollando el futuro de la exploración espacial desde la Pontificia Universidad Javeriana
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/proyectos" class="btn-primary">Explorar Proyectos</a>
+        <a routerLink="/integrantes" class="btn-secondary">Conoce al Equipo</a>
+      </div>
+    </div>
+    <div class="hero-scanlines"></div>
+  </section>
+
+  <section class="stats-section" aria-label="Accesos y actividad">
+    <div class="stats-container">
+      @if (api.profile(); as profile) {
+        <a class="stat-card" routerLink="/proyectos"><div class="stat-value">{{ loading() || loadError() ? '—' : projects().length }}</div><div class="stat-label">Proyectos visibles</div></a>
+        <a class="stat-card" routerLink="/perfil"><div class="stat-value">{{ profile.subsistemas?.length ?? '—' }}</div><div class="stat-label">Mis equipos</div></a>
+        <a class="stat-card" routerLink="/mis-tareas"><div class="stat-value">{{ profile.tareasCompletadas ?? '—' }}</div><div class="stat-label">Tareas completadas</div></a>
+        <a class="stat-card" routerLink="/perfil"><div class="stat-value">{{ profile.horasTrabajadas ?? '—' }}</div><div class="stat-label">Horas registradas</div></a>
+      } @else {
+        <a class="stat-card" routerLink="/proyectos"><div class="stat-value" aria-hidden="true">◇</div><div class="stat-label">Proyectos</div></a>
+        <a class="stat-card" routerLink="/integrantes"><div class="stat-value" aria-hidden="true">◎</div><div class="stat-label">Integrantes</div></a>
+        <a class="stat-card" routerLink="/actlab"><div class="stat-value" aria-hidden="true">⌁</div><div class="stat-label">Laboratorio</div></a>
+        <a class="stat-card" routerLink="/login"><div class="stat-value" aria-hidden="true">→</div><div class="stat-label">Acceso al semillero</div></a>
+      }
+    </div>
+  </section>
+
+  <section class="welcome-section">
+    <div class="section-content">
+      <h2 class="section-title">Bienvenido a XAE</h2>
+      <div class="section-border"></div>
+      <p class="section-text">
+        Xavierian Aerospace Engineering (XAE) es un semillero de investigación y desarrollo conformado por estudiantes, investigadores y profesionales de la Facultad de Ingeniería de la Pontificia Universidad Javeriana. Nuestro propósito es impulsar el desarrollo de la ingeniería aeroespacial en Colombia mediante iniciativas lideradas por estudiantes, con proyección y reconocimiento a nivel nacional e internacional.
+      </p>
+      <p class="section-text">
+        Nos enfocamos en fortalecer la formación técnica, investigativa y humana de nuestros miembros a través de proyectos reales, mentoría continua y espacios de intercambio académico. De esta manera, contribuimos al avance del conocimiento, al desarrollo tecnológico del país y a la formación de profesionales capaces de enfrentar los retos del sector aeroespacial global.
+      </p>
+    </div>
+  </section>
+
+  <section class="featured-section">
+    <div class="section-content">
+      <h2 class="section-title">Proyectos Destacados</h2>
+      <div class="section-border"></div>
+      @if (loading()) {
+        <p class="section-subtitle" role="status">Cargando proyectos…</p>
+      } @else if (loadError()) {
+        <p class="section-subtitle" role="alert">No se pudieron consultar los proyectos.</p>
+      } @else if (projects().length) {
+        <div class="projects-grid">
+          @for (project of projects().slice(0, 3); track project.id) {
+            <a [routerLink]="['/proyectos', project.id]" class="project-card">
+              <div class="project-status status-active">{{ scopeKinds[project.kind] }}</div>
+              <div class="project-image project-emblem"><img src="assets/images/logo.svg" alt="" loading="lazy"><div class="image-overlay"></div></div>
+              <div class="project-info"><h3 class="project-name">{{ project.name }}</h3></div>
+              <div class="card-glow"></div>
+            </a>
+          }
+        </div>
+        <div class="view-all-container"><a routerLink="/proyectos" class="btn-view-all">Ver todos los proyectos <span class="arrow" aria-hidden="true">→</span></a></div>
+      } @else {
+        <p class="section-subtitle">{{ api.profile() ? 'No hay proyectos visibles para tu cuenta.' : 'Explora los proyectos del semillero.' }}</p>
+        <div class="view-all-container"><a routerLink="/proyectos" class="btn-view-all">Explorar proyectos <span class="arrow" aria-hidden="true">→</span></a></div>
+      }
+    </div>
+  </section>
+</div>
