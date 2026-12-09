@@ -1,4 +1,13 @@
 
+.quick-tools {
+  padding: 1rem;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  background: #101021;
+  border-bottom: 1px solid var(--color-border);
+}
+
 .home-container {
   width: 100%;
 }

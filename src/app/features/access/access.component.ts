@@ -63,7 +63,7 @@ export class AccessComponent {
       if (this.mode === 'login') {
         await this.api.signIn(email, this.password);
         const next = this.route.snapshot.queryParamMap.get('volver');
-        await this.router.navigateByUrl(next && /^\/(portal|proyectos|integrantes|perfil|mis-tareas|inventario|impresora3d|actlab|admin|documentos|calendario|lanzamientos|notificaciones)(\/|\?|$)/.test(next)
+        await this.router.navigateByUrl(next && /^\/(portal|qr|proyectos|integrantes|perfil|mis-tareas|inventario|impresora3d|actlab|admin|documentos|calendario|lanzamientos|notificaciones)(\/|\?|$)/.test(next)
           ? next : '/portal');
         return;
       }

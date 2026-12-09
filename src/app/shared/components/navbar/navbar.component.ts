@@ -31,6 +31,7 @@ export class NavbarComponent {
   readonly main = computed(() => this.user() ? [...publicLinks, ...memberLinks] : publicLinks);
   readonly more = computed(() => [
     { label: 'Resumen', route: '/portal' },
+    { label: 'Escanear QR', route: '/qr' },
     { label: 'Documentos', route: '/documentos' },
     { label: 'Calendario', route: '/calendario' },
     { label: 'Lanzamientos', route: '/lanzamientos' },

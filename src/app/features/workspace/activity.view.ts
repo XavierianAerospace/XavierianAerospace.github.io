@@ -1,5 +1,6 @@
+import { LabMark } from '../../shared/components/lab-mark';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import { Component, inject, DestroyRef, input, OnInit, signal } from '@angular/core';
+import { Component, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { newRequest } from '../../core/services/portal-api';
@@ -11,11 +12,8 @@ interface Launch { id: string; code: string; net: string; precision?: string; na
 interface Appointment { id: string; title: string; scope: number | null; start: string; end: string; all_day: boolean; location: string; version: string; can_edit: boolean }
 interface Calendar { configured: boolean; manage_general: boolean; scope_ids: number[]; events: Appointment[] }
 interface Notice { id: number; task_id: number; title: string; kind: string; due: string; read_at?: string }
-type NfcReader = EventTarget & { scan(options: { signal: AbortSignal }): Promise<void> };
-type NfcRecord = { recordType: string; encoding?: string; data?: DataView };
-
 @Component({
-  selector: 'xae-activity', standalone: true, imports: [DatePipe, FormsModule, NgTemplateOutlet, RouterLink],
+  selector: 'xae-activity', standalone: true, imports: [LabMark, DatePipe, FormsModule, NgTemplateOutlet, RouterLink],
   styleUrl: '../actlab/actlab.component.scss',
   template: `
     @if (mode() === 'lab') {
@@ -71,14 +69,7 @@ type NfcRecord = { recordType: string; encoding?: string; data?: DataView };
         </article>
       </div>
     }
-    <ng-template #attendanceActions>
-      @if (supportsNfc()) {
-        <div class="portal-actions">
-          <button type="button" class="secondary" [disabled]="scanning()" (click)="scan()">Marcar con NFC</button>
-          @if (scanning()) { <button type="button" class="secondary" (click)="cancelScan()">Cancelar lectura</button> }
-        </div>
-      } @else { <p>Para marcar entrada o salida con NFC, abre XAEApp en tu teléfono.</p> }
-    </ng-template>
+    <ng-template #attendanceActions><xae-lab-mark (marked)="refreshPresence()" /></ng-template>
     @if (mode() === 'home' || mode() === 'launches') {
       <div class="portal-stack">
         @if (mode() === 'home') { <h2>Lanzamientos de hoy</h2><a routerLink="/lanzamientos">Ver lanzamientos mundiales</a> }
@@ -166,9 +157,6 @@ export class ActivityView extends MemberView implements OnInit {
   readonly calendarScopes = signal<Scope[]>([]);
   private readonly assignedDeadlines = signal<Task[] | null>(null);
   readonly editing = signal(false);
-  readonly scanning = signal(false);
-  private nfc?: AbortController;
-  private markAttempt?: { token: string; request: string };
   private event?: Appointment;
   private request = newRequest();
   month = this.localDay(new Date()).slice(0, 7);
@@ -179,7 +167,6 @@ export class ActivityView extends MemberView implements OnInit {
   end = '';
   allDay = false;
 
-  constructor() { super(); inject(DestroyRef).onDestroy(() => this.nfc?.abort()); }
   ngOnInit() { this.refresh(); }
   refresh() {
     void this.run(async () => {
@@ -219,35 +206,7 @@ export class ActivityView extends MemberView implements OnInit {
     ]);
     this.presence.set(presence); this.attendance.set(attendance);
   }
-  supportsNfc() { return 'NDEFReader' in window; }
-  cancelScan() { this.nfc?.abort(); this.scanning.set(false); }
-  async scan() {
-    if (this.scanning()) return;
-    const NDEFReader = (window as unknown as { NDEFReader?: new () => NfcReader }).NDEFReader;
-    if (!NDEFReader) return;
-    const controller = this.nfc = new AbortController();
-    const reader = new NDEFReader();
-    this.scanning.set(true);
-    this.notice.set('Acerca el teléfono a la etiqueta del laboratorio.');
-    reader.addEventListener('reading', event => {
-      const records = (event as Event & { message: { records: NfcRecord[] } }).message.records;
-      this.cancelScan();
-      void this.run(async () => {
-        const value = records.filter(record => record.recordType === 'xaeapp:attendance' && record.data?.byteLength === 64)
-          .map(record => new TextDecoder('utf-8').decode(record.data))
-          .find(text => /^[a-f0-9]{64}$/.test(text));
-        if (!value) throw new Error('Esta etiqueta no corresponde al laboratorio.');
-        const request = this.markAttempt?.token === value ? this.markAttempt.request : newRequest();
-        this.markAttempt = { token: value, request };
-        await this.api.rpc('xae_mark_lab_attendance', { p_token: value, p_request: request });
-        this.markAttempt = undefined;
-        await this.readPresence();
-        this.notice.set('Marcación registrada.');
-      });
-    }, { once: true, signal: controller.signal });
-    try { await reader.scan({ signal: controller.signal }); }
-    catch { this.cancelScan(); this.error.set('No se pudo iniciar la lectura NFC. Revisa los permisos del navegador.'); }
-  }
+  refreshPresence() { void this.run(() => this.readPresence()); }
   private async readCalendar() {
     const result = await this.api.functions<Calendar>('organization-calendar', { action: 'list', month: this.month });
     this.calendar.set(result);

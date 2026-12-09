@@ -1,4 +1,6 @@
 import { Component, effect, inject, signal } from '@angular/core';
+import { LabMark } from '../../shared/components/lab-mark';
+import { Feedback } from '../../core/services/feedback';
 import { RouterLink } from '@angular/router';
 import { PortalApi } from '../../core/services/portal-api';
 import { Scope, scopeKinds } from '../workspace/workspace-data';
@@ -6,12 +8,13 @@ import { Scope, scopeKinds } from '../workspace/workspace-data';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink],
+  imports: [LabMark, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
   readonly api = inject(PortalApi);
+  readonly feedback = inject(Feedback);
   readonly projects = signal<Scope[]>([]);
   readonly loading = signal(false);
   readonly loadError = signal(false);

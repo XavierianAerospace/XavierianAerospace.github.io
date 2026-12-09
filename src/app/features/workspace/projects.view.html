@@ -26,6 +26,7 @@
             <div class="section-border"></div>
             @for (report of reportRows(); track report.id) {
               <div class="portal-actions"><span>{{ report.title }}</span>
+                <xae-record-qr kind="report" [recordId]="report.id" [title]="report.title" />
                 <button type="button" class="secondary" [disabled]="loading()" (click)="pdf(report)">Ver PDF</button>
               </div>
             } @empty { @if (!loading()) { <p>No hay informes publicados en este apartado.</p> } }
