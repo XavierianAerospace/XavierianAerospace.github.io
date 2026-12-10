@@ -6,6 +6,7 @@
   text-align: center;
   background: #101021;
   border-bottom: 1px solid var(--color-border);
+  animation: xae-rise 270ms ease-out both;
 }
 
 .home-container {
@@ -21,6 +22,15 @@
   
   overflow: hidden;
   padding: 2rem;
+
+  .hero-scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 44%, #00ffff10 50%, transparent 56%);
+    translate: 0 -100%;
+    animation: hero-sweep 9s linear infinite;
+  }
 
   .hero-overlay {
     position: absolute;
@@ -112,6 +122,18 @@
       }
     }
   }
+}
+
+@keyframes hero-sweep {
+  0%, 12% { translate: 0 -100%; }
+  85%, 100% { translate: 0 100%; }
+}
+
+.stats-container .stat-card {
+  animation: xae-rise 380ms ease-out backwards;
+  &:nth-child(2) { animation-delay: 60ms; }
+  &:nth-child(3) { animation-delay: 120ms; }
+  &:nth-child(4) { animation-delay: 180ms; }
 }
 
 @keyframes fadeInUp {

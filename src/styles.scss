@@ -97,6 +97,54 @@ body::before {
 }
 
 .portal-form { display:grid; gap:12px; }
+
+@keyframes xae-rise {
+  from { opacity: 0.25; translate: 0 9px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes xae-radio {
+  from { opacity: .7; scale: 1; }
+  to { opacity: 0; scale: 2.2; }
+}
+
+:where(.login-card, .register-card, .profile-card, .lab-status-card, .portal-editor) {
+  animation: xae-rise 280ms ease-out backwards;
+}
+
+:where(.tasks-header, .printer-header, .profile-header, .admin-header, .actlab-header, .reader-header) {
+  animation: xae-rise 240ms ease-out backwards;
+}
+
+:where(.portal-grid, .tasks-list, .stats-section, .calendar-section, .active-members-section)
+> :where(.portal-card, .task-card, .stat-card, .calendar-grid, .member-card) {
+  animation: xae-rise 290ms ease-out backwards;
+  &:nth-child(2) { animation-delay: 45ms; }
+  &:nth-child(3) { animation-delay: 90ms; }
+  &:nth-child(n+4) { animation-delay: 135ms; }
+}
+
+.lab-signal {
+  position: relative;
+  inline-size: 10px;
+  block-size: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-text-secondary);
+
+  &.active {
+    background: var(--color-success);
+    box-shadow: 0 0 12px #00ff8860;
+    &::after {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--color-success);
+      border-radius: inherit;
+      content: '';
+      animation: xae-radio 1.8s ease-out infinite;
+    }
+  }
+}
 .portal-button, button.secondary {
   transition: transform 125ms ease-out, box-shadow 150ms ease-out;
   &:active:enabled { transform: scale(.975); }

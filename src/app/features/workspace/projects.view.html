@@ -127,7 +127,16 @@
 <ng-template #feedback>
   @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
   @if (notice()) { <p role="status">{{ notice() }}</p> }
-  @if (loading()) { <p class="loading-state" role="status">Consultando proyectos…</p> }
+  @if (loading()) {
+      <div class="loading-state" role="status">
+        @if (!scopeId()) {
+      <div class="loader" aria-hidden="true">
+        <span class="loader-ring"></span><span class="loader-ring"></span><span class="loader-ring"></span>
+      </div>
+        }
+      <p class="loading-text">Consultando proyectos…</p>
+    </div>
+  }
 </ng-template>
 
 <ng-template #cards>
