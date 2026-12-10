@@ -97,6 +97,21 @@ body::before {
 }
 
 .portal-form { display:grid; gap:12px; }
+.portal-button, button.secondary {
+  transition: transform 125ms ease-out, box-shadow 150ms ease-out;
+  &:active:enabled { transform: scale(.975); }
+  &:focus-visible, &:hover { box-shadow: 0 0 14px #00ffff33; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 .portal-form label { display:grid; gap:4px; color:#d5dce8; }
 .portal-form input, .portal-form select, .portal-form textarea {
   background:#10121b; color:#eef5fd; border:1px solid #45485d; border-radius:6px;

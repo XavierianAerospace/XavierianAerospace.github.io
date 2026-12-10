@@ -1,10 +1,11 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit, signal } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, input, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { RecordQr } from './record-qr';
 import { FormsModule } from '@angular/forms';
 import { localDay, newRequest } from '../../core/services/portal-api';
 import { MemberView } from './workspace-data';
 
-interface Asset {
+export interface Asset {
   id: number; nombre: string; cantidad: number; kind?: string; has_photo?: boolean;
   available?: number; location_id?: number; location_label?: string; operating_system?: string;
   model_path?: string; qr_code?: string;
@@ -16,7 +17,7 @@ interface Reservation {
 interface Location { id: number; name: string; label: string; kind: string }
 
 @Component({
-  selector: 'xae-resources', standalone: true, imports: [DatePipe, FormsModule], schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  selector: 'xae-resources', standalone: true, imports: [DatePipe, FormsModule, RecordQr], schemas: [CUSTOM_ELEMENTS_SCHEMA],
   styleUrl: '../printer/printer.component.scss',
   template: `
     <div class="printer-page">
@@ -26,6 +27,7 @@ interface Location { id: number; name: string; label: string; kind: string }
     </header>
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
+    @if (!scanned()) {
     <div class="status-section">
       <div class="status-card">
         <div class="printer-icon" aria-hidden="true">◇</div>
@@ -41,6 +43,7 @@ interface Location { id: number; name: string; label: string; kind: string }
         </div>
       </div>
     </div>
+    }
     @if (loading()) { <p role="status">Consultando inventario…</p> }
     <div class="content-grid">
     <section class="calendar-section">
@@ -53,6 +56,7 @@ interface Location { id: number; name: string; label: string; kind: string }
             @if (asset.operating_system) { <p>{{ asset.operating_system }}</p> }
             @if (asset.available !== null && asset.available !== undefined) { <p>{{ asset.available }} disponibles para apartar</p> }
             <div class="portal-actions">
+              <xae-record-qr kind="item" [recordId]="asset.id" [title]="asset.nombre" />
               <button type="button" class="secondary" [disabled]="loading()" (click)="show(asset)">Ver detalle</button>
               @if (admin()) { <button type="button" class="secondary" (click)="edit(asset)">Editar</button> }
             </div>
@@ -147,7 +151,13 @@ export class ResourcesView extends MemberView implements OnInit {
   locationId: number | null = null;
   editingId: number | null = null;
   private request = newRequest();
-  ngOnInit() { this.load(); }
+  readonly scanned = input<Asset>();
+  ngOnInit() {
+    const asset = this.scanned();
+    if (!asset) return this.load();
+    this.catalog.set([asset]);
+    this.show(asset);
+  }
   admin() { return this.api.profile()?.role === 'superuser'; }
   canPhoto() { return this.admin() || this.api.profile()?.can_manage_inventory_photos; }
   filtered() {
@@ -155,7 +165,11 @@ export class ResourcesView extends MemberView implements OnInit {
     return this.catalog().filter(row => row.nombre.toLowerCase().includes(query) || row.qr_code?.toLowerCase().includes(query));
   }
   load() { void this.run(async () => { this.mode.set('catalog'); await this.read(); }); }
-  private async read() { this.catalog.set(await this.api.list<Asset>('xae_inventory_catalog', {}, 'id')); }
+  private async read() {
+    const rows = await this.api.list<Asset>('xae_inventory_catalog', {}, 'id');
+    const scanned = this.scanned();
+    this.catalog.set(scanned ? rows.filter(item => item.id === scanned.id) : rows);
+  }
   show(item: Asset) {
     void this.run(async () => {
       this.selected.set(item); this.photo.set(''); this.model.set(''); this.request = newRequest();

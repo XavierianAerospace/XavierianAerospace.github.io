@@ -27,6 +27,8 @@ export const routes: Routes = [
       { path: 'proyectos', loadComponent: workspace, data: { section: 'proyectos' }, title: 'Proyectos | XAE' },
       { path: 'integrantes', loadComponent: workspace, data: { section: 'integrantes' }, title: 'Integrantes | XAE' },
       memberPage('proyectos/:id', 'proyectos', 'Proyecto'),
+      { path: 'qr', canActivate: [requireMember], loadComponent: () => import('./features/workspace/qr.view').then(m => m.QrView), title: 'Escanear QR | XAE' },
+      { path: 'qr/:code', canActivate: [requireMember], loadComponent: () => import('./features/workspace/qr.view').then(m => m.QrView), title: 'Ficha QR | XAE' },
       memberPage('mis-tareas', 'tareas', 'Mis tareas'),
       memberPage('inventario', 'inventario', 'Inventario'),
       { path: 'impresora3d', redirectTo: 'inventario' },

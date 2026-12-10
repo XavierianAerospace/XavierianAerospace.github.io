@@ -1,19 +1,21 @@
 import { Component, input, OnInit, signal } from '@angular/core';
+import { RecordQr } from './record-qr';
 import { FormsModule } from '@angular/forms';
 import { newRequest } from '../../core/services/portal-api';
 import { MemberView, Page, Scope, TaskReport } from './workspace-data';
 import { reportSections } from './task-evidence.view';
 
-interface Template { id: number; key: string; title: string; description: string; icon: string; activo: boolean; orden: number }
+export interface Template { id: number; key: string; title: string; description: string; icon: string; activo: boolean; orden: number }
 interface Field { id: number; key: string; label: string; type: string; options?: string[]; requerido: boolean; revision?: string; requiredFiles?: number }
 interface Period { section_key: string; display_name?: string; instructions?: string; required_files: number; frecuencia: string }
 interface Submission { id: number; form_type: string; storage_path?: string; file_name?: string; submitted_at?: string; answers?: Record<string, unknown> }
 
 @Component({
-  selector: 'xae-documents', standalone: true, imports: [FormsModule],
+  selector: 'xae-documents', standalone: true, imports: [FormsModule, RecordQr],
   template: `
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
+    @if (!scannedForm() && !scannedReport()) {
     <div class="portal-card portal-form">
       <div class="portal-actions">
         <button type="button" class="secondary" [disabled]="loading()" (click)="show('reports')">Informes</button>
@@ -28,12 +30,14 @@ interface Submission { id: number; form_type: string; storage_path?: string; fil
         </select></label>
       }
     </div>
+    }
     @if (loading()) { <p role="status">Consultando documentos…</p> }
     @if (mode() === 'reports') {
       <div class="portal-grid portal-stack">
         @for (report of reports(); track report.id) {
           <article class="portal-card"><h2>{{ report.title }}</h2><p>{{ report.code }} · {{ report.project_path }}</p>
             <div class="portal-actions">
+              <xae-record-qr kind="report" [recordId]="report.id" [title]="report.title" />
               <button type="button" class="secondary" [disabled]="loading()" (click)="pdf(report)">Ver PDF</button>
               <button type="button" class="secondary" [disabled]="loading()" (click)="openReport(report)">Revisar informe</button>
             </div>
@@ -57,6 +61,7 @@ interface Submission { id: number; form_type: string; storage_path?: string; fil
         @for (form of templates(); track form.id) {
           <article class="portal-card">
             <h2>{{ form.title }}</h2><p>{{ form.description }}</p>
+            <xae-record-qr kind="form" [recordId]="form.id" [title]="form.title" />
             @if (form.activo) { <button type="button" class="secondary" [disabled]="loading()" (click)="open(form)">Llenar formulario</button> }
             @if (canAuthor()) { <button type="button" class="secondary" [disabled]="loading()" (click)="manage(form)">Gestionar plantilla</button> }
           </article>
@@ -89,6 +94,7 @@ interface Submission { id: number; form_type: string; storage_path?: string; fil
       <ul class="portal-list portal-card portal-stack">
         @for (item of history(); track item.form_type + ':' + item.id + ':' + !!item.storage_path) {
           <li><strong>{{ item.file_name || templateName(item.form_type) }}</strong><p>{{ item.submitted_at }}</p>
+            <xae-record-qr [kind]="item.storage_path ? 'document' : 'submission'" [recordId]="item.id" [title]="item.file_name || templateName(item.form_type)" />
             @if (item.storage_path) { <button type="button" class="secondary" (click)="submittedFile(item)">Abrir documento</button> }
           </li>
         } @empty { @if (!loading() && !error()) { <li>No hay envíos.</li> } }
@@ -140,6 +146,8 @@ interface Submission { id: number; form_type: string; storage_path?: string; fil
 })
 export class DocumentsView extends MemberView implements OnInit {
   readonly initialScope = input<number | null>(null);
+  readonly scannedForm = input<Template>();
+  readonly scannedReport = input<TaskReport>();
   readonly mode = signal('reports');
   readonly scopeRows = signal<Scope[]>([]);
   readonly reports = signal<TaskReport[]>([]);
@@ -169,6 +177,20 @@ export class DocumentsView extends MemberView implements OnInit {
   fieldRequired = true;
 
   ngOnInit() {
+    const form = this.scannedForm();
+    const report = this.scannedReport();
+    if (form) {
+      this.mode.set('forms');
+      this.templates.set([form]);
+      if (form.activo) this.open(form);
+      return;
+    }
+    if (report) {
+      this.reports.set([report]);
+      this.reportDetail.set(report);
+      this.sections = { ...report.sections };
+      return;
+    }
     this.scope = this.initialScope();
     void this.run(async () => {
       const [scopes] = await Promise.all([this.scopes(), this.readReports(false)]);
@@ -213,7 +235,10 @@ export class DocumentsView extends MemberView implements OnInit {
         baseRevision: report.revision, sections: this.sections });
       this.notice.set('Revisión guardada.');
       this.reportDetail.set(null);
-      await this.readReports(false);
+      if (this.scannedReport()) {
+        const updated = await this.api.rpc<TaskReport>('xae_review_task_report', { p_report: report.id });
+        this.reports.set(updated ? [updated] : []);
+      } else await this.readReports(false);
     });
   }
   submittedFile(item: Submission) { if (item.storage_path) void this.run(() => this.openFile('form-files', item.storage_path!)); }

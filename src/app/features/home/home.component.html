@@ -1,4 +1,13 @@
 <div class="home-container">
+  @if (api.profile()) {
+    <section class="quick-tools portal-actions" aria-label="Accesos de laboratorio">
+      <xae-lab-mark />
+      <a class="portal-button secondary" routerLink="/qr">Escanear QR</a>
+      <button class="secondary" data-audio-toggle type="button" [attr.aria-pressed]="feedback.enabled()" (click)="feedback.toggle()">
+        {{ feedback.enabled() ? 'Sonido activado' : 'Sonido apagado' }}
+      </button>
+    </section>
+  }
   <section class="hero-banner">
     <div class="hero-overlay"></div>
     <div class="hero-content">

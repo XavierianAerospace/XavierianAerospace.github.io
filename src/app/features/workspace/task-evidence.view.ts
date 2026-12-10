@@ -1,4 +1,5 @@
 import { Component, input, OnInit, output, signal } from '@angular/core';
+import { RecordQr } from './record-qr';
 import { FormsModule } from '@angular/forms';
 import { newRequest } from '../../core/services/portal-api';
 import { MemberView, Page, Task, TaskReport } from './workspace-data';
@@ -19,7 +20,7 @@ interface ReportEditor extends TaskReport { can_edit?: boolean }
 interface Issue { status: string; issue_url?: string }
 
 @Component({
-  selector: 'xae-task-evidence', standalone: true, imports: [FormsModule],
+  selector: 'xae-task-evidence', standalone: true, imports: [FormsModule, RecordQr],
   template: `
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
@@ -53,7 +54,7 @@ interface Issue { status: string; issue_url?: string }
       }
     }
     <div class="portal-actions">
-      @if (report()?.published_at) { <button type="button" class="secondary" [disabled]="loading()" (click)="pdf()">Ver PDF</button> }
+      @if (report()?.published_at) { <xae-record-qr kind="report" [recordId]="report()!.id" [title]="report()!.title" /><button type="button" class="secondary" [disabled]="loading()" (click)="pdf()">Ver PDF</button> }
       @if (issue()?.status; as issueState) { <span>GitHub · {{ issueState }}</span> }
       @if (task().task_kind === 'laboratory' && task().can_complete && task().estado === 'pendiente' && entries().length) {
         <button type="button" class="secondary" [disabled]="loading()" (click)="completeFromLog()">Completar con bitácora</button>

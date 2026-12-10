@@ -1,4 +1,5 @@
 import { Component, computed, OnInit, signal } from '@angular/core';
+import { RecordQr } from './record-qr';
 import { FormsModule } from '@angular/forms';
 import { newRequest } from '../../core/services/portal-api';
 import { Member, MemberView, Page, Scope, Task } from './workspace-data';
@@ -6,7 +7,7 @@ import { TaskEvidenceView } from './task-evidence.view';
 
 @Component({
   selector: 'xae-tasks', standalone: true,
-  imports: [FormsModule, TaskEvidenceView],
+  imports: [FormsModule, TaskEvidenceView, RecordQr],
   styleUrl: '../tasks/tasks.component.scss',
   template: `
     <div class="tasks-page">
@@ -90,6 +91,7 @@ import { TaskEvidenceView } from './task-evidence.view';
             <span class="task-due" [class.overdue]="task.estado === 'pendiente' && task.fecha && task.fecha < today">{{ task.fecha }}</span>
           </div>
           <div class="portal-actions">
+            <xae-record-qr kind="task" [recordId]="task.id" [title]="task.titulo" />
             <button class="secondary" type="button" (click)="selected.set(selected() === task.id ? null : task.id)">Bitácora e informe</button>
             @if (task.estado === 'pendiente' && task.can_complete && task.task_kind !== 'laboratory') {
               <button class="secondary" type="button" [disabled]="loading()" (click)="complete(task)">Completar</button>

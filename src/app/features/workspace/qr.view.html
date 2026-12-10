@@ -1,0 +1,72 @@
+<div class="reader">
+  <div class="reader-header">
+    <h1>{{ code ? 'Ficha QR' : 'Escanear QR' }}</h1>
+    @if (code) { <a class="portal-button secondary" routerLink="/qr">Escanear otro</a> }
+  </div>
+  @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
+  @if (loading()) { <p role="status">Consultando…</p> }
+  @if (!code) {
+    <section class="scanner portal-card">
+      <div class="viewport" [class.active]="scanning()">
+        <video #video muted playsinline [hidden]="!scanning()" aria-label="Vista de cámara"></video>
+        @if (!scanning()) {
+          <button type="button" class="portal-button" [disabled]="loading()" (click)="scan()">Abrir cámara</button>
+        }
+      </div>
+      @if (scanning()) {
+        <p role="status">Centra el código en la cámara.</p>
+        <button type="button" class="secondary" (click)="stop()">Detener cámara</button>
+      }
+      <input #upload type="file" accept="image/png,image/jpeg,image/webp" hidden (change)="image(upload)">
+      <button class="secondary" type="button" [disabled]="loading()" (click)="upload.click()">Leer desde una imagen</button>
+      <form class="portal-form" (submit)="$event.preventDefault(); submit(text.value)">
+        <label>Enlace o código XAE<input type="text" #text required maxlength="160" autocomplete="off" spellcheck="false"></label>
+        <button type="submit" [disabled]="loading()">Abrir registro</button>
+      </form>
+    </section>
+  } @else if (result(); as item) {
+    <article class="result portal-card">
+      <div class="reader-header">
+        <div>
+          <p>{{ labels[item.kind] }}</p>
+          <h2>{{ item.title }}</h2>
+        </div>
+        <div class="portal-actions">
+          <xae-record-qr [kind]="item.kind" [recordId]="item.id" [title]="item.title" />
+          @if (ios) { <button type="button" class="secondary" (click)="openApp(item)">Abrir en XAEApp</button> }
+        </div>
+      </div>
+      @if (item.detail) { <p>{{ item.detail }}</p> }
+      @switch (item.kind) {
+        @case ('task') {
+          @let task = asTask(item);
+          <p>{{ task.project_path }} · {{ task.estado }} · {{ task.fecha }}</p>
+          @if (task.descripcion !== item.detail) { <p>{{ task.descripcion }}</p> }
+          @if (task.delegated_by_name || task.nombreCreador) { <p>Delega {{ task.delegated_by_name || task.nombreCreador }}</p> }
+          @for (person of task.task_responsables ?? []; track person.user_id) { <p>Responsable {{ person.name }}</p> }
+          <xae-task-evidence [task]="task" (changed)="resolve()" />
+          <a routerLink="/mis-tareas">Ir a tareas</a>
+        }
+        @case ('item') { <xae-resources [scanned]="asAsset(item)" /> }
+        @case ('form') { <xae-documents [scannedForm]="asForm(item)" /> }
+        @case ('report') { <xae-documents [scannedReport]="asReport(item)" /> }
+        @case ('document') {
+          @if (asDocument(item).storage_path; as path) {
+            <button type="button" class="secondary" [disabled]="loading()" (click)="openDocument(path)">Abrir documento</button>
+          }
+        }
+        @case ('submission') {
+          <dl>
+            @for (row of answers(item); track row.field) {
+              <dt>{{ row.field }}</dt>
+              <dd>
+                @if (row.path) { <button type="button" class="secondary" (click)="openDocument(row.path)">{{ row.text }}</button> }
+                @else { {{ row.text }} }
+              </dd>
+            }
+          </dl>
+        }
+      }
+    </article>
+  } @else if (!loading()) { <button type="button" class="secondary" (click)="resolve()">Reintentar</button> }
+</div>
