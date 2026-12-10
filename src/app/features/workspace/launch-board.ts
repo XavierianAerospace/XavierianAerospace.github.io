@@ -1,6 +1,7 @@
 import { afterNextRender, Component, computed, ElementRef, inject, Injector, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Motion } from '../../core/services/motion';
+import { Reveal } from '../../core/services/reveal';
 
 export interface Launch {
   id: string;
@@ -25,7 +26,7 @@ const knownDay = new Set(['MIN', 'HR', 'DAY']);
 
 @Component({
   selector: 'xae-launch-board',
-  imports: [RouterLink],
+  imports: [RouterLink, Reveal],
   templateUrl: './launch-board.html',
   styleUrl: './launch-board.scss',
 })
