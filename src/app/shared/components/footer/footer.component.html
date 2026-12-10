@@ -47,6 +47,14 @@
 
   <div class="footer-bottom">
     <div class="footer-border"></div>
+    <label class="motion-preference">
+      Animaciones
+      <select #motionMode [value]="motion.preference()" (change)="motion.set(motionMode.value)">
+        <option value="system">Según el sistema</option>
+        <option value="full">Activadas</option>
+        <option value="reduced">Reducidas</option>
+      </select>
+    </label>
     <p class="copyright">
       © {{ currentYear }} Xaverian Aerospace Engineering (XAE) - Pontificia Universidad Javeriana. Todos los derechos
       reservados.

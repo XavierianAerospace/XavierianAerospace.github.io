@@ -1,3 +1,4 @@
+import { Reveal } from '../../core/services/reveal';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { newRequest } from '../../core/services/portal-api';
@@ -21,7 +22,7 @@ interface Governance {
 }
 
 @Component({
-  selector: 'xae-leadership', standalone: true, imports: [FormsModule, TaskEvidenceView],
+  selector: 'xae-leadership', standalone: true, imports: [Reveal, FormsModule, TaskEvidenceView],
   styleUrl: '../admin/admin.component.scss',
   template: `
     <div class="admin-page">
@@ -31,7 +32,7 @@ interface Governance {
       </header>
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
-    <div class="portal-card portal-form">
+    <div xaeReveal class="portal-card portal-form">
       <div class="portal-actions">
         <button type="button" class="secondary" [disabled]="loading()" (click)="select('mine')">Mis entregas</button>
         @if (canLead()) { <button type="button" class="secondary" [disabled]="loading()" (click)="select('board')">Tablero de liderazgo</button> }

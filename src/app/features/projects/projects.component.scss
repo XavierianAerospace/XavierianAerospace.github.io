@@ -170,23 +170,6 @@ $font-body: 'Montserrat', sans-serif;
   position: relative;
 }
 
-.line-glow {
-  position: absolute;
-  left: 0;
-  top: -4px;
-  width: 100px;
-  height: 10px;
-  background: $cyan;
-  filter: blur(8px);
-  opacity: 0.5;
-  animation: glow-slide 3s ease-in-out infinite;
-}
-
-@keyframes glow-slide {
-  0%, 100% { left: 0; opacity: 0.5; }
-  50% { left: calc(100% - 100px); opacity: 0.8; }
-}
-
 // ============================================
 // Filters Section
 // ============================================

@@ -1,3 +1,4 @@
+import { Reveal } from '../../core/services/reveal';
 import { Component, DestroyRef, ElementRef, HostListener, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Feedback } from '../../core/services/feedback';
@@ -15,7 +16,7 @@ interface Resolved {
 
 @Component({
   standalone: true,
-  imports: [RouterLink, RecordQr, ResourcesView, DocumentsView, TaskEvidenceView],
+  imports: [Reveal, RouterLink, RecordQr, ResourcesView, DocumentsView, TaskEvidenceView],
   templateUrl: './qr.view.html',
   styleUrl: './qr.view.scss',
 })

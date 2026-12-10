@@ -6,7 +6,7 @@
   @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
   @if (loading()) { <p role="status">Consultando…</p> }
   @if (!code) {
-    <section class="scanner portal-card">
+    <section xaeReveal class="scanner portal-card">
       <div class="viewport" [class.active]="scanning()">
         <video #video muted playsinline [hidden]="!scanning()" aria-label="Vista de cámara"></video>
         @if (!scanning()) {

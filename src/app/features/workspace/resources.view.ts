@@ -1,3 +1,4 @@
+import { Reveal } from '../../core/services/reveal';
 import { Component, CUSTOM_ELEMENTS_SCHEMA, input, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RecordQr } from './record-qr';
@@ -17,7 +18,7 @@ interface Reservation {
 interface Location { id: number; name: string; label: string; kind: string }
 
 @Component({
-  selector: 'xae-resources', standalone: true, imports: [DatePipe, FormsModule, RecordQr], schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  selector: 'xae-resources', standalone: true, imports: [Reveal, DatePipe, FormsModule, RecordQr], schemas: [CUSTOM_ELEMENTS_SCHEMA],
   styleUrl: '../printer/printer.component.scss',
   template: `
     <div class="printer-page">
@@ -28,7 +29,7 @@ interface Location { id: number; name: string; label: string; kind: string }
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
     @if (!scanned()) {
-    <div class="status-section">
+    <div xaeReveal class="status-section">
       <div class="status-card">
         <div class="printer-icon" aria-hidden="true">◇</div>
         <div class="printer-info portal-form">
@@ -77,7 +78,7 @@ interface Location { id: number; name: string; label: string; kind: string }
       </ul>
     }
     </section>
-    <aside class="reservation-section">
+    <aside xaeReveal class="reservation-section">
     <h2 class="section-title">Detalle y reserva</h2>
     @if (selected(); as item) {
       <section class="portal-card">
