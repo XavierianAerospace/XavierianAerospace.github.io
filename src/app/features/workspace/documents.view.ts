@@ -1,3 +1,4 @@
+import { Reveal } from '../../core/services/reveal';
 import { Component, input, OnInit, signal } from '@angular/core';
 import { RecordQr } from './record-qr';
 import { FormsModule } from '@angular/forms';
@@ -11,12 +12,12 @@ interface Period { section_key: string; display_name?: string; instructions?: st
 interface Submission { id: number; form_type: string; storage_path?: string; file_name?: string; submitted_at?: string; answers?: Record<string, unknown> }
 
 @Component({
-  selector: 'xae-documents', standalone: true, imports: [FormsModule, RecordQr],
+  selector: 'xae-documents', standalone: true, imports: [Reveal, FormsModule, RecordQr],
   template: `
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
     @if (!scannedForm() && !scannedReport()) {
-    <div class="portal-card portal-form">
+    <div xaeReveal class="portal-card portal-form">
       <div class="portal-actions">
         <button type="button" class="secondary" [disabled]="loading()" (click)="show('reports')">Informes</button>
         <button type="button" class="secondary" [disabled]="loading()" (click)="show('forms')">Formularios</button>
@@ -91,7 +92,7 @@ interface Submission { id: number; form_type: string; storage_path?: string; fil
       }
     }
     @if (mode() === 'history') {
-      <ul class="portal-list portal-card portal-stack">
+      <ul xaeReveal class="portal-list portal-card portal-stack">
         @for (item of history(); track item.form_type + ':' + item.id + ':' + !!item.storage_path) {
           <li><strong>{{ item.file_name || templateName(item.form_type) }}</strong><p>{{ item.submitted_at }}</p>
             <xae-record-qr [kind]="item.storage_path ? 'document' : 'submission'" [recordId]="item.id" [title]="item.file_name || templateName(item.form_type)" />

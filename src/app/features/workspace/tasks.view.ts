@@ -1,3 +1,4 @@
+import { Reveal } from '../../core/services/reveal';
 import { Component, computed, OnInit, signal } from '@angular/core';
 import { RecordQr } from './record-qr';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { TaskEvidenceView } from './task-evidence.view';
 
 @Component({
   selector: 'xae-tasks', standalone: true,
-  imports: [FormsModule, TaskEvidenceView, RecordQr],
+  imports: [Reveal, FormsModule, TaskEvidenceView, RecordQr],
   styleUrl: '../tasks/tasks.component.scss',
   template: `
     <div class="tasks-page">
@@ -23,7 +24,7 @@ import { TaskEvidenceView } from './task-evidence.view';
     </section>
     @if (error()) { <p class="portal-error" role="alert">{{ error() }}</p> }
     @if (notice()) { <p role="status">{{ notice() }}</p> }
-    <div class="portal-card portal-form">
+    <div xaeReveal class="portal-card portal-form">
       <div class="portal-grid">
         <label>Vista<select [(ngModel)]="view" [disabled]="loading()" (ngModelChange)="refresh()">
           <option value="mine">Asignadas a mí</option><option value="team">Del equipo</option>
@@ -121,7 +122,7 @@ import { TaskEvidenceView } from './task-evidence.view';
               </div>
             </details>
           }
-          @if (selected() === task.id) { <xae-task-evidence [task]="task" (changed)="refresh()" /> }
+          @if (selected() === task.id) { <xae-task-evidence xaeReveal [task]="task" (changed)="refresh()" /> }
         </article>
       } @empty {
         @if (!loading() && !error()) { <p class="empty-state">No hay tareas en esta selección.</p> }

@@ -1,0 +1,106 @@
+@if (featured(); as current) {
+  <section class="launch-board" aria-label="Lanzamientos espaciales">
+    @if (todayOnly()) {
+      <header class="launch-heading">
+        <h2>Lanzamientos de hoy</h2>
+        <a class="portal-button secondary" routerLink="/lanzamientos">Ver lanzamientos mundiales <span aria-hidden="true">↗</span></a>
+      </header>
+    }
+    <div class="launch-overview">
+      @for (launch of [current]; track key(launch)) {
+        <article #featuredCard class="mission-card featured" id="lanzamiento-seleccionado" aria-label="Lanzamiento seleccionado">
+          <div class="mission-media">
+            @if (image(launch.rocket_image); as photo) {
+              <img class="rocket-image" [src]="photo" alt="" referrerpolicy="no-referrer"
+                (error)="hideImage($event)">
+            }
+            @if (launch.status) { <span class="mission-status">{{ launch.status }}</span> }
+          </div>
+          <div class="mission-body">
+            <div class="mission-date">
+              <span>{{ day(launch) }}</span>
+              @if (time(launch); as hour) { <time [attr.datetime]="launch.net">{{ hour }} · Hora local</time> }
+            </div>
+            <h3>{{ title(launch) }}</h3>
+            <div class="provider">
+              @if (image(launch.provider_logo); as logo) {
+                <img [src]="logo" alt="" width="36" height="36" referrerpolicy="no-referrer"
+                  (error)="hideImage($event)">
+              }
+              <div>
+                @if (launch.provider; as provider) { <p>{{ provider }}</p> }
+                @if (launch.rocket && launch.rocket !== title(launch)) { <p>{{ launch.rocket }}</p> }
+              </div>
+            </div>
+            @if (launch.location) { <p class="mission-location">{{ launch.location }}</p> }
+            <details class="mission-details">
+              <summary>Datos de la misión</summary>
+              <dl>
+                @if (launch.purpose) { <dt>Finalidad</dt><dd>{{ launch.purpose }}</dd> }
+                <dt>Código de lanzamiento</dt><dd>{{ launch.code }}</dd>
+              </dl>
+              @if (launch.description) { <p>{{ launch.description }}</p> }
+            </details>
+          </div>
+        </article>
+      }
+      <aside class="mission-card agenda">
+        <div class="agenda-heading">
+          <h3>Agenda</h3>
+          <p>{{ launches().length }} {{ launches().length === 1 ? 'lanzamiento' : 'lanzamientos' }}</p>
+        </div>
+        <ul class="agenda-list">
+          @for (launch of agenda(); track key(launch)) {
+            <li>
+              <button class="agenda-button" type="button" [attr.aria-pressed]="launch === current"
+                aria-controls="lanzamiento-seleccionado" (click)="select(launch)">
+                <span class="agenda-date">{{ day(launch) }}</span>
+                <span class="agenda-title">{{ title(launch) }}</span>
+                @if (time(launch); as hour) { <span class="agenda-time">{{ hour }}</span> }
+              </button>
+            </li>
+          }
+        </ul>
+      </aside>
+    </div>
+    @if (related().length) {
+      <section class="launch-more">
+        <h3>Más lanzamientos</h3>
+        <div class="launch-list">
+          @for (launch of related(); track key(launch)) {
+            <article class="mission-card compact">
+              <div class="mission-media">
+                @if (image(launch.rocket_image); as photo) {
+                  <img class="rocket-image" [src]="photo" alt="" loading="lazy" referrerpolicy="no-referrer"
+                    (error)="hideImage($event)">
+                }
+                @if (launch.status) { <span class="mission-status">{{ launch.status }}</span> }
+              </div>
+              <div class="mission-body">
+                <p class="mission-date">{{ day(launch) }} @if (time(launch); as hour) { <time [attr.datetime]="launch.net">{{ hour }}</time> }</p>
+                <h4>{{ title(launch) }}</h4>
+                <div class="provider">
+                  @if (image(launch.provider_logo); as logo) {
+                    <img [src]="logo" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer"
+                      (error)="hideImage($event)">
+                  }
+                  @if (launch.provider; as provider) { <p>{{ provider }}</p> }
+                </div>
+                <details class="mission-details">
+                  <summary>Datos de la misión</summary>
+                  <dl>
+                    @if (launch.rocket) { <dt>Cohete</dt><dd>{{ launch.rocket }}</dd> }
+                    @if (launch.location) { <dt>Lugar</dt><dd>{{ launch.location }}</dd> }
+                    @if (launch.purpose) { <dt>Finalidad</dt><dd>{{ launch.purpose }}</dd> }
+                    <dt>Código de lanzamiento</dt><dd>{{ launch.code }}</dd>
+                  </dl>
+                  @if (launch.description) { <p>{{ launch.description }}</p> }
+                </details>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+  </section>
+}

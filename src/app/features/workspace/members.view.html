@@ -17,7 +17,7 @@
     <div class="header-line"><div class="line-glow"></div></div>
   </header>
   @if (profile()) {
-    <section class="filters-section" aria-label="Filtrar integrantes">
+    <section xaeReveal class="filters-section" aria-label="Filtrar integrantes">
       <div class="filters-container">
         <label class="filter-group"><span class="filter-label">Nombre</span>
           <input class="filter-input" type="search" [ngModel]="query()" (ngModelChange)="query.set($event)" placeholder="Buscar integrante">

@@ -108,6 +108,29 @@ body::before {
   to { opacity: 0; scale: 2.2; }
 }
 
+@keyframes xae-line-glow {
+  0%, 100% { left: 0; opacity: .55; }
+  50% { left: calc(100% - var(--glow-width)); opacity: .95; }
+}
+
+.line-glow {
+  --glow-width: min(100px, 28%);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--glow-width);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #a9ffff, transparent);
+  box-shadow: 0 0 9px 2px #00ffff88;
+  opacity: .55;
+  animation: xae-line-glow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+details[open] > :not(summary) {
+  animation: xae-rise 260ms ease-out backwards;
+}
+
 :where(.login-card, .register-card, .profile-card, .lab-status-card, .portal-editor) {
   animation: xae-rise 280ms ease-out backwards;
 }
@@ -151,14 +174,18 @@ body::before {
   &:focus-visible, &:hover { box-shadow: 0 0 14px #00ffff33; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+@mixin xae-reduced-motion {
+  &, *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
+}
+html[data-motion='reduced'] { @include xae-reduced-motion; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) { @include xae-reduced-motion; }
 }
 .portal-form label { display:grid; gap:4px; color:#d5dce8; }
 .portal-form input, .portal-form select, .portal-form textarea {

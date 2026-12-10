@@ -1,3 +1,4 @@
+import { Reveal } from '../../core/services/reveal';
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, effect, input, signal, untracked } from '@angular/core';
 import { RecordQr } from './record-qr';
@@ -6,7 +7,7 @@ import { RouterLink } from '@angular/router';
 import { Member, MemberView, Page, Scope, scopeKinds, TaskReport } from './workspace-data';
 
 @Component({
-  selector: 'xae-projects', standalone: true, imports: [FormsModule, RouterLink, NgTemplateOutlet, RecordQr],
+  selector: 'xae-projects', standalone: true, imports: [Reveal, FormsModule, RouterLink, NgTemplateOutlet, RecordQr],
   templateUrl: './projects.view.html',
   styleUrl: './projects.view.scss',
   host: { '[class.projects-catalog]': '!scopeId()', '[class.project-details]': '!!scopeId()' },

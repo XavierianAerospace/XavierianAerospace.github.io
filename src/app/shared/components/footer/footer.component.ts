@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { Motion } from '../../../core/services/motion';
 
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { bootstrapGithub, bootstrapLinkedin, bootstrapInstagram } from '@ng-icons/bootstrap-icons';
@@ -21,6 +22,7 @@ import { bootstrapGithub, bootstrapLinkedin, bootstrapInstagram } from '@ng-icon
   ]
 })
 export class FooterComponent {
+  readonly motion = inject(Motion);
   currentYear = new Date().getFullYear();
 
   quickLinks = [

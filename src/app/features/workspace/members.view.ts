@@ -1,10 +1,11 @@
+import { Reveal } from '../../core/services/reveal';
 import { Component, computed, effect, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Member, MemberView } from './workspace-data';
 
 @Component({
-  selector: 'xae-members', standalone: true, imports: [FormsModule, RouterLink],
+  selector: 'xae-members', standalone: true, imports: [Reveal, FormsModule, RouterLink],
   templateUrl: './members.view.html',
   styleUrl: '../members/members.component.scss',
   styles: `

@@ -1,3 +1,4 @@
+import { Reveal } from '../../core/services/reveal';
 import { Component, effect, inject, signal } from '@angular/core';
 import { LabMark } from '../../shared/components/lab-mark';
 import { Feedback } from '../../core/services/feedback';
@@ -8,7 +9,7 @@ import { Scope, scopeKinds } from '../workspace/workspace-data';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [LabMark, RouterLink],
+  imports: [Reveal, LabMark, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })

@@ -1,3 +1,4 @@
+import { Reveal } from '../../core/services/reveal';
 import { LabMark } from '../../shared/components/lab-mark';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, input, OnInit, signal } from '@angular/core';
@@ -5,15 +6,14 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { newRequest } from '../../core/services/portal-api';
 import { MemberView, Page, Scope, Task } from './workspace-data';
+import { Launch, LaunchBoard } from './launch-board';
 
 interface Presence { id: number; nombre: string }
-interface Launch { id: string; code: string; net: string; precision?: string; name?: string; provider?: string; rocket?: string;
-  provider_logo?: string; rocket_image?: string; purpose?: string; status?: string; location?: string }
 interface Appointment { id: string; title: string; scope: number | null; start: string; end: string; all_day: boolean; location: string; version: string; can_edit: boolean }
 interface Calendar { configured: boolean; manage_general: boolean; scope_ids: number[]; events: Appointment[] }
 interface Notice { id: number; task_id: number; title: string; kind: string; due: string; read_at?: string }
 @Component({
-  selector: 'xae-activity', standalone: true, imports: [LabMark, DatePipe, FormsModule, NgTemplateOutlet, RouterLink],
+  selector: 'xae-activity', standalone: true, imports: [Reveal, LabMark, DatePipe, FormsModule, NgTemplateOutlet, RouterLink, LaunchBoard],
   styleUrl: '../actlab/actlab.component.scss',
   template: `
     @if (mode() === 'lab') {
@@ -34,7 +34,7 @@ interface Notice { id: number; task_id: number; title: string; kind: string; due
             </div></div>
             <ng-container [ngTemplateOutlet]="attendanceActions" />
           </section>
-          <section class="active-members-section">
+          <section xaeReveal class="active-members-section">
             <h2 class="section-title">Integrantes en el laboratorio</h2>
             <div class="members-grid">
               @for (member of presence(); track member.id) {
@@ -75,27 +75,20 @@ interface Notice { id: number; task_id: number; title: string; kind: string; due
     }
     <ng-template #attendanceActions><xae-lab-mark (marked)="refreshPresence()" /></ng-template>
     @if (mode() === 'home' || mode() === 'launches') {
-      <div class="portal-stack">
-        @if (mode() === 'home') { <h2>Lanzamientos de hoy</h2><a routerLink="/lanzamientos">Ver lanzamientos mundiales</a> }
-        @if (launchError()) { <p role="alert" class="portal-error">{{ launchError() }}</p> }
-        <div class="portal-grid">
-          @for (launch of visibleLaunches(); track launch.id || launch.code) {
-            <article class="portal-card">
-              @if (launch.rocket_image) { <img [src]="httpsImage(launch.rocket_image)" referrerpolicy="no-referrer" alt="" width="420" loading="lazy"> }
-              <h3>{{ launch.rocket || launch.name || launch.code }}</h3>
-              @if (launch.provider_logo) { <img [src]="httpsImage(launch.provider_logo)" referrerpolicy="no-referrer" alt="" width="72" loading="lazy"> }
-              <p>{{ launch.provider }} · {{ launch.code }}</p><p>{{ launch.purpose }}</p>
-              @if (includesDay(launch)) {
-                <p>{{ launch.net | date:(launch.precision === 'MIN' ? 'medium' : 'longDate') }}{{launch.precision === 'MIN' ? ' · Hora local' : ''}}</p>
-              } @else { <p>Fecha exacta por confirmar</p> }
-              <p>{{ launch.status }} {{ launch.location }}</p>
-            </article>
-          } @empty { @if (!loading() && !launchError()) { <p>No hay lanzamientos en esta selección.</p> } }
-        </div>
-      </div>
+      @if (launchError()) { <p role="alert" class="portal-error">{{ launchError() }}</p> }
+      @if (visibleLaunches(); as visible) {
+        @if (visible.length) {
+          <xae-launch-board [launches]="visible" [todayOnly]="mode() === 'home'" />
+        } @else if (!loading() && !launchError()) {
+          <section class="portal-card portal-stack" aria-label="Lanzamientos">
+            <p>{{ mode() === 'home' ? 'Hoy no hay lanzamientos con fecha confirmada.' : 'No hay lanzamientos en la agenda.' }}</p>
+            @if (mode() === 'home') { <a routerLink="/lanzamientos">Ver lanzamientos mundiales</a> }
+          </section>
+        }
+      }
     }
     @if (mode() === 'calendar') {
-      <div class="portal-card portal-form">
+      <div xaeReveal class="portal-card portal-form">
         <label>Mes<input type="month" [(ngModel)]="month" (ngModelChange)="refresh()" [disabled]="loading()"></label>
         @if (calendar()?.configured && (calendar()?.manage_general || calendar()?.scope_ids?.length)) {
           <button type="button" (click)="edit()">Agregar evento</button>
@@ -202,7 +195,6 @@ export class ActivityView extends MemberView implements OnInit {
       : this.launches();
   }
   includesDay(item: Launch) { return ['MIN', 'HR', 'DAY'].includes(item.precision ?? ''); }
-  httpsImage(value: string) { return value.startsWith('https://') ? value : ''; }
   private async readPresence() {
     const [presence, attendance] = await Promise.all([
       this.api.list<Presence>('xae_lab_members_today', {}, 'id'),
