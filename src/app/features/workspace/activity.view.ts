@@ -22,7 +22,11 @@ interface Notice { id: number; task_id: number; title: string; kind: string; due
         <div class="actlab-content">
           <ng-container [ngTemplateOutlet]="feedback" />
           <section class="lab-status-card">
-            <div class="status-header"><div class="status-info">
+            <div class="status-header">
+              @if (attendance(); as marker) {
+                <span aria-hidden="true" class="lab-signal" [class.active]="marker.inside"></span>
+              }
+              <div class="status-info">
               <h2 class="status-title">Actividad del laboratorio</h2>
               @if (attendance(); as marker) {
                 <p class="status-location">{{ marker.inside ? 'Tu entrada está activa' : 'Estás fuera del laboratorio' }}</p>

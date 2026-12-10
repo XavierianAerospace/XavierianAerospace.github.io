@@ -62,6 +62,13 @@
       <div class="section-border"></div>
       @if (loading()) {
         <p class="section-subtitle" role="status">Cargando proyectos…</p>
+        <div class="projects-grid" aria-hidden="true">
+          @for (slot of [1, 2, 3]; track slot) {
+            <div class="project-placeholder loading-placeholder">
+              <div class="placeholder-shimmer"></div>
+            </div>
+          }
+        </div>
       } @else if (loadError()) {
         <p class="section-subtitle" role="alert">No se pudieron consultar los proyectos.</p>
       } @else if (projects().length) {

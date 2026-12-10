@@ -36,7 +36,14 @@
       </div>
       <div class="results-count"><strong class="count-number">{{ visible().length }}</strong> resultados</div>
     </section>
-    @if (loading()) { <p class="loading-state" role="status">Consultando integrantes…</p> }
+    @if (loading()) {
+      <div class="loading-state" role="status">
+        <div class="loader" aria-hidden="true">
+          <span class="loader-ring"></span><span class="loader-ring"></span><span class="loader-ring"></span>
+        </div>
+        <p class="loading-text">Consultando integrantes…</p>
+      </div>
+    }
     @if (error()) { <p class="error-state" role="alert">{{ error() }}</p> }
     <div class="members-grid">
       @for (person of visible(); track person.id) {
