@@ -5,11 +5,13 @@ import { inject, Injectable, signal } from '@angular/core';
 export class Motion {
   private readonly document = inject(DOCUMENT);
   private readonly storageKey = 'xae-motion';
-  readonly preference = signal('system');
+  readonly preference = signal('full');
 
   constructor() {
-    try { this.apply(this.document.defaultView?.localStorage.getItem(this.storageKey)); }
-    catch { /* The operating-system preference remains available. */ }
+    let saved: string | null | undefined;
+    try { saved = this.document.defaultView?.localStorage.getItem(this.storageKey); }
+    catch { /* Use the portal default when storage is unavailable. */ }
+    this.apply(saved);
   }
 
   set(value: string) {
@@ -25,7 +27,7 @@ export class Motion {
   }
 
   private apply(value: string | null | undefined) {
-    const mode = value === 'full' || value === 'reduced' ? value : 'system';
+    const mode = value === 'system' || value === 'reduced' ? value : 'full';
     this.preference.set(mode);
     this.document.documentElement.dataset['motion'] = mode;
   }

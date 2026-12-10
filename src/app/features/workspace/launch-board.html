@@ -1,7 +1,7 @@
 @if (featured(); as current) {
   <section class="launch-board" aria-label="Lanzamientos espaciales">
     @if (todayOnly()) {
-      <header class="launch-heading">
+      <header xaeReveal class="launch-heading">
         <h2>Lanzamientos de hoy</h2>
         <a class="portal-button secondary" routerLink="/lanzamientos">Ver lanzamientos mundiales <span aria-hidden="true">↗</span></a>
       </header>
@@ -15,6 +15,7 @@
                 (error)="hideImage($event)">
             }
             @if (launch.status) { <span class="mission-status">{{ launch.status }}</span> }
+            <span class="line-glow media-sweep" aria-hidden="true"></span>
           </div>
           <div class="mission-body">
             <div class="mission-date">
@@ -44,7 +45,7 @@
           </div>
         </article>
       }
-      <aside class="mission-card agenda">
+      <aside xaeReveal class="mission-card agenda">
         <div class="agenda-heading">
           <h3>Agenda</h3>
           <p>{{ launches().length }} {{ launches().length === 1 ? 'lanzamiento' : 'lanzamientos' }}</p>
@@ -64,7 +65,7 @@
       </aside>
     </div>
     @if (related().length) {
-      <section class="launch-more">
+      <section xaeReveal class="launch-more">
         <h3>Más lanzamientos</h3>
         <div class="launch-list">
           @for (launch of related(); track key(launch)) {

@@ -44,27 +44,29 @@
     radial-gradient(ellipse at 70% 40%, #17415a, transparent 65%),
     repeating-linear-gradient(0deg, transparent 0 17px, #00ffff10 17px 18px),
     #101322;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(180deg, #0a0a0f44, transparent 45%, #10132288);
-    z-index: -1;
-  }
 }
 
-.mission-media:has(.rocket-image:not([hidden])) { aspect-ratio: 16 / 8; }
+.mission-media:has(.rocket-image:not([hidden])) {
+  block-size: clamp(7.5rem, 20svh, 10rem);
+}
+
+.featured .mission-media:has(.rocket-image:not([hidden])) {
+  block-size: clamp(10rem, 32svh, 18rem);
+}
 
 .rocket-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 40%;
-  z-index: -2;
+  object-fit: contain;
+  object-position: center;
+  z-index: -1;
+}
+
+.media-sweep {
+  top: auto;
+  bottom: 1px;
 }
 
 .mission-status {
@@ -155,14 +157,15 @@
   gap: 1rem;
   align-items: start;
 }
-.featured, .agenda, .compact {
+.featured, .compact {
   animation: xae-rise 390ms ease-out backwards;
 }
-.agenda { animation-delay: 90ms; }
 .compact:nth-child(2) { animation-delay: 45ms; }
 .compact:nth-child(3) { animation-delay: 90ms; }
 
 @media (max-width: 760px) {
   .launch-overview { grid-template-columns: minmax(0, 1fr); }
-  .featured .mission-media:has(.rocket-image:not([hidden])) { aspect-ratio: 4 / 3; }
+  .featured .mission-media:has(.rocket-image:not([hidden])) {
+    block-size: clamp(9rem, 28svh, 13.5rem);
+  }
 }
